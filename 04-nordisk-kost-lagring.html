@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>4. Nordisk kost &amp; lagring — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#4-1-kaloribudget-per-arstid-och-arbetsbelastning">4.1 Kaloribudget per årstid och arbetsbelastning</a></li><li class="toc-item"><a class="toc-link" href="#4-2-svensk-salt-och-jodforsorjning-utan-import">4.2 Svensk salt- och jodförsörjning utan import</a></li><li class="toc-item"><a class="toc-link" href="#4-3-d-vitamin-och-c-vitamin-under-den-svenska-vintern">4.3 D-vitamin och C-vitamin under den svenska vintern</a></li><li class="toc-item"><a class="toc-link" href="#4-4-langtidslagring-av-torrvaror-och-skadedjursskydd">4.4 Långtidslagring av torrvaror och skadedjursskydd</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="current-article">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 4 / 19</span>
+          <span>~1 184 ord</span>
+          <span>·</span>
+          <span>ca 6 min läsning</span>
+        </div>
+        <h1 class="article-title">4. Nordisk kost, näringsförsörjning vintertid och långtidslagring</h1>
+        <p class="article-subtitle">Kaloribudget, svensk salt-/jodförsörjning, D-/C-vitamin vintertid, torrvaror och jordkällare.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 4 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 184 ord (ca 6 min)</td></tr>
+            <tr><th>Avsnitt</th><td>4 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>SVG: Jordkällare</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>I en långvarig kris är svält sällan bara brist på kalorier. På svenska breddgrader (55–69 °N) utan livsmedelsimport slår <strong>fettbrist, D-vitaminbrist, C-vitaminbrist (skörbjugg) och jodbrist (struma/kretinism)</strong> hårt under senvinter och vårvinter om kostplanen inte byggs kring nordiska förutsättningar.</p>
+<h3 id="4-1-kaloribudget-per-arstid-och-arbetsbelastning">4.1 Kaloribudget per årstid och arbetsbelastning</h3>
+<p>Energibehovet styrs av kroppsvikt, kön, ålder, kyla och fysiskt arbete <sup class="fn-ref"><a href="19-kallor.html#src-nnr-2023" data-ref-tag="NNR-2023" title="[49] NNR-2023">[49]</a></sup>. Ett mekaniserat kontorsliv kräver ca 2 000–2 500 kcal/dygn, men ett manuellt självhushåll med vedhuggning, vattenbärning, slåtter och jordbearbetning kräver betydligt mer <span class="ep-badge ep-est">uppskattning, bygger på <sup class="fn-ref"><a href="19-kallor.html#src-nnr-2023" data-ref-tag="NNR-2023" title="[49] NNR-2023">[49]</a></sup></span>:</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Grupp / aktivitetsnivå</th><th>Uppskattat energibehov (kcal/dygn)</th><th>Proteinmål (ca 0,8–1,2 g/kg/dygn)</th><th>Fettmål (minst 25–35 E%)</th></tr></thead><tbody><tr><td><strong>Barn 4–10 år</strong></td><td>1 400–2 000</td><td>25–40 g</td><td>45–75 g</td></tr><tr><td><strong>Vuxen, lätt arbete / vintervila</strong></td><td>2 000–2 500</td><td>55–75 g</td><td>60–90 g</td></tr><tr><td><strong>Vuxen, tungt manuellt arbete (ved, slåtter, grävning)</strong></td><td>3 000–4 200</td><td>75–110 g</td><td>95–150 g</td></tr><tr><td><strong>Gravid / ammande kvinna</strong></td><td>2 500–3 100</td><td>70–95 g</td><td>75–110 g</td></tr></tbody></table></div>
+<p><strong>Fettfällan ("rabbit starvation"):</strong> Att försöka leva enbart på magert vilt (t.ex. hare, mager fisk) och rotfrukter utan tillräckligt med fett och kolhydrater leder till proteinförgiftning, utmattning och hormonella störningar <span class="ep-badge ep-gen">allmän kunskap</span>. I Sverige måste fett säkras genom:</p>
+<ul><li><strong>Växtfett:</strong> Oljeväxter — främst <strong>höstraps/vårraps</strong> (2 460–3 810 kg/ha <sup class="fn-ref"><a href="19-kallor.html#src-jbv-slutlig-2025" data-ref-tag="JBV-slutlig-2025" title="[28] JBV-slutlig-2025">[28]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-jbv-eko-2025" data-ref-tag="JBV-eko-2025" title="[27] JBV-eko-2025">[27]</a></sup>, ca 40–45 % oljeinnehåll), oljelin, hampa och solros i södra Sverige. En enkel manuell oljepress (skruvpress) blir en av byns värdefullaste maskiner.</li><li><strong>Animaliskt fett:</strong> Fet fisk (strömming/sill, makrill, lax, ål, sik), tamgris (ister/späck), mjölk/smör/ost från ko eller get, får-/nöttalg samt ägg.</li><li><strong>Nötter och frön:</strong> Hasselnötter (växer vilt upp till södra Norrland), pumpakärnor och solrosfrön.</li></ul>
+<h3 id="4-2-svensk-salt-och-jodforsorjning-utan-import">4.2 Svensk salt- och jodförsörjning utan import</h3>
+<p>Sverige har inga stora brytbara bergssaltfyndigheter i drift; nästan allt koksalt importeras. Salt är livsnödvändigt både fysiologiskt (ca 2–5 g/person/dygn, mer vid kraftig svettning och diarré) och för <strong>mjölksyrning, fisk-/köttkonservering och hudgarvning</strong> (en gård på 4 personer gör lätt av med <strong>15–30 kg salt/år</strong> inklusive konservering och djur) <span class="ep-badge ep-est">uppskattning</span>.</p>
+<ol><li><strong>Saltutvinning ur svenska hav <sup class="fn-ref"><a href="19-kallor.html#src-smhi-salt" data-ref-tag="SMHI-salt" title="[85] SMHI-salt">[85]</a></sup>:</strong></li><li>Salthalten varierar dramatiskt runt Sveriges kust enligt SMHI <sup class="fn-ref"><a href="19-kallor.html#src-smhi-salt" data-ref-tag="SMHI-salt" title="[85] SMHI-salt">[85]</a></sup>:</li><li><strong>Bottenviken:</strong> ca 0,2–0,4 % (2–4 PSU) — praktiskt taget sötvatten, olämpligt för saltkokning.</li><li><strong>Egentliga Östersjön (t.ex. Stockholms/Gotlands kust):</strong> ca 0,6–0,8 % (6–8 PSU) — kräver att man kokar bort ~130–160 liter vatten för 1 kg salt!</li><li><strong>Kattegat / Skagerrak (Västkusten):</strong> ca 2,0–3,3 % (20–33 PSU, djupare vatten saltare än ytvatten) — kräver ca 30–50 liter vatten per kg salt.</li><li><strong>Praktisk konsekvens:</strong> Långsiktigt blir <strong>Västkusten</strong> (Bohuslän, Halland) en strategisk bytesvara-leverantör av havssalt för hela Sverige. Vedåtgången kan sänkas kraftigt genom <strong>frys-koncentrering på vintern</strong> (när saltvatten delvis fryser blir isen nästan sötvatten och den kvarvarande laken blir saltare, allmän fysik) eller vind-/solavdunstning i grunda kar på sommaren innan slutkokning.</li><li><strong>Jodbrist — Sveriges bortglömda folksjukdom <sup class="fn-ref"><a href="19-kallor.html#src-slv-jod" data-ref-tag="SLV-jod" title="[80] SLV-jod">[80]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-l-kartidningen-jod" data-ref-tag="Läkartidningen-jod" title="[37] Läkartidningen-jod">[37]</a></sup>:</strong></li><li>Svenska jordar är urlakade efter istiden och fattiga på jod. Före den nationella joderingen av bordssalt år <strong>1936</strong> var endemisk <strong>struma</strong> (förstorad sköldkörtel) och jodbristrelaterade fosterskador utbredda i stora delar av Sverige, särskilt i inlandet ("strumagördeln" i Dalarna, Västmanland, Småland m.fl.) <sup class="fn-ref"><a href="19-kallor.html#src-l-kartidningen-jod" data-ref-tag="Läkartidningen-jod" title="[37] Läkartidningen-jod">[37]</a></sup>.</li><li><strong>Dagligt behov (AI enligt NNR 2023) <sup class="fn-ref"><a href="19-kallor.html#src-slv-jod" data-ref-tag="SLV-jod" title="[80] SLV-jod">[80]</a></sup>:</strong> Vuxna &gt;18 år <strong>150 µg/dag</strong>, barn 1–10 år <strong>100 µg/dag</strong>, flickor 11–17 år <strong>120 µg</strong>, pojkar 11–14 år <strong>130 µg</strong>, pojkar 15–17 år <strong>140 µg</strong>, och ännu högre för gravida och ammande (175–200 µg).</li><li><strong>Hur jod säkras utan fabrikssalt:</strong></li><li>Lagra <strong>joderat salt</strong> (50 µg jod/g salt <sup class="fn-ref"><a href="19-kallor.html#src-slv-jod" data-ref-tag="SLV-jod" title="[80] SLV-jod">[80]</a></sup>) i lufttäta kärl — observera att jod (kaliumjodid) kan avdunsta/oxidera långsamt i fukt och ljus, så mörk och torr förvaring är viktig.</li><li><strong>Naturliga källor:</strong> Mager havsfisk (torsk, sej, kolja), skaldjur, ägg, mejeriprodukter <sup class="fn-ref"><a href="19-kallor.html#src-slv-jod" data-ref-tag="SLV-jod" title="[80] SLV-jod">[80]</a></sup> samt torkade <strong>havsalger/blåstång/sockertång</strong> från Västkusten (OBS: algers jodhalt varierar kraftigt — överdosering kan skada sköldkörteln, använd små, försiktiga mängder som krydda <sup class="fn-ref"><a href="19-kallor.html#src-slv-jod" data-ref-tag="SLV-jod" title="[80] SLV-jod">[80]</a></sup>).</li></ol>
+<h3 id="4-3-d-vitamin-och-c-vitamin-under-den-svenska-vintern">4.3 D-vitamin och C-vitamin under den svenska vintern</h3>
+<ol><li><strong>D-vitamin (oktober–april) <sup class="fn-ref"><a href="19-kallor.html#src-slv-dvit" data-ref-tag="SLV-Dvit" title="[78] SLV-Dvit">[78]</a></sup>:</strong></li><li>På svenska breddgrader står solen för lågt under hela vinterhalvåret (ca oktober–april) för att huden ska kunna bilda D-vitamin från UVB-strålning <sup class="fn-ref"><a href="19-kallor.html#src-slv-dvit" data-ref-tag="SLV-Dvit" title="[78] SLV-Dvit">[78]</a></sup>. Långvarig brist ger engelska sjukan (rakit) hos barn, benuppmjukning (osteomalaci), muskelsvaghet och nedsatt infektionsförsvar.</li><li><strong>Rekommenderat intag:</strong> 10 µg/dag för de flesta barn och vuxna, <strong>20 µg/dag</strong> för äldre (≥75 år) och personer med liten solexponering <sup class="fn-ref"><a href="19-kallor.html#src-slv-dvit" data-ref-tag="SLV-Dvit" title="[78] SLV-Dvit">[78]</a></sup>.</li><li><strong>Svenska källor utan tillskott:</strong> Fet fisk (lax, strömming/sill, makrill, röding, sik), fiskleverolja/torsklever, äggula, viltkött/lever och i mindre grad vilda svampar som kantarell och karljohan (D2) <sup class="fn-ref"><a href="19-kallor.html#src-slv-dvit" data-ref-tag="SLV-Dvit" title="[78] SLV-Dvit">[78]</a></sup>. Att ha fisk och höns/ägg i vinterkosten är medicinskt avgörande.</li><li><strong>C-vitamin (mot skörbjugg) <sup class="fn-ref"><a href="19-kallor.html#src-slv-cvit" data-ref-tag="SLV-Cvit" title="[77] SLV-Cvit">[77]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-nnr-2023" data-ref-tag="NNR-2023" title="[49] NNR-2023">[49]</a></sup>:</strong></li><li><strong>Rekommenderat intag (NNR 2023):</strong> <strong>95 mg/dag</strong> för vuxna kvinnor och <strong>110 mg/dag</strong> för vuxna män (tidigare 75 mg) <sup class="fn-ref"><a href="19-kallor.html#src-nnr-2023" data-ref-tag="NNR-2023" title="[49] NNR-2023">[49]</a></sup>. Redan 10–15 mg/dag förhindrar akut dödlig skörbjugg, men sår läker dåligt och tandköttet blöder långt tidigare <span class="ep-badge ep-gen">allmän kunskap</span>.</li><li><strong>Värmekänslighet <sup class="fn-ref"><a href="19-kallor.html#src-slv-cvit" data-ref-tag="SLV-Cvit" title="[77] SLV-Cvit">[77]</a></sup>:</strong> C-vitamin förstörs snabbt vid lång kokning, varmhållning och upprepad uppvärmning. Ångkoka, koka kort med skal på eller ät rått/mjölksyrat.</li><li><strong>Bästa nordiska vinterkällorna:</strong></li><li><strong>Nypon</strong> och <strong>havtorn</strong> (mycket höga halter; torka nypon varsamt vid &lt;50 °C eller frys/koka snabbt till nyponsoppa).</li><li><strong>Svarta vinbär, hjortron och rönnbär</strong> (torkade, rårörda eller frysta).</li><li><strong>Mjölksyrad vitkål (surkål) och kålrot</strong> (behåller en betydande del av C-vitaminet hela vintern utan värme).</li><li><strong>Potatis</strong> (moderat halt per 100 g, men i stora volymer — 500–800 g/dag — var potatisen historiskt det som räddade Sverige från vinter-skörbjugg!).</li><li><strong>Groddar</strong> (grodda torkade ärter, linser, vete eller havre inomhus i burk i 3–5 dagar mitt i vintern — skapar färskt C-vitamin ur lagrade torrvaror!).</li><li><strong>Granskott och tallbarrsté</strong> (låt färska, hackade tall- eller granbarr dra i hett, <em>ej stormkokande</em>, vatten — nödresurs vintertid; undvik idegran som är dödligt giftig!).</li></ol>
+<h3 id="4-4-langtidslagring-av-torrvaror-och-skadedjursskydd">4.4 Långtidslagring av torrvaror och skadedjursskydd <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup></h3>
+<p>Enligt långtidstester av torrvaror (bl.a. BYU Food Science <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup>) avgör <strong>temperatur, fukt, syre, ljus och skadedjur</strong> om ett lager håller i 1 år eller 30 år:</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Livsmedel</th><th>Realistisk hållbarhet i tät, sval (≤15–20 °C), mörk, syrefattig förvaring</th><th>Kritisk nedbrytningsorsak</th></tr></thead><tbody><tr><td><strong>Helt vete, råg, havre (hel/klippt), korn, majs</strong> <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup></td><td><strong>20–30+ år</strong></td><td>Fukt (&gt;12–13 % ger mögel), skadedjur (mjölbaggar, gnagare)</td></tr><tr><td><strong>Vitt ris</strong> <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup></td><td><strong>20–30+ år</strong> (råris bara 6–12 mån p.g.a. olja i kliet!)</td><td>Fett i kliet härsknar i råris</td></tr><tr><td><strong>Torkade baljväxter (gula ärter, bruna bönor, linser)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup></td><td><strong>10–30 år</strong> (blir hårdare att koka efter 5–10 år — kräver blötläggning + bikarbonat eller malning till mjöl)</td><td>Hårdskalighet ("hard-to-cook"), fukt</td></tr><tr><td><strong>Socker, honung, salt</strong> <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup></td><td><strong>Obestämd tid (30+ år)</strong></td><td>Fukt (klumpar sig, men förstörs ej; honung kristalliserar men håller)</td></tr><tr><td><strong>Mjöl (vetemjöl, rågmjöl), havregryn</strong></td><td><strong>1–5 år</strong> (fullkornsmjöl bara 6–12 mån)</td><td>Oxidation/härskning när kornet väl krossats — <strong>lagra hel säd + handkvarn!</strong></td></tr><tr><td><strong>Matolja (raps, olivolja), nötter, frön</strong> <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup></td><td><strong>1–2 år</strong> (något längre i kyla/mörker)</td><td>Härskning (syre + ljus + värme)</td></tr><tr><td><strong>Helkonserver i plåtburk (kött, fisk, bönor)</strong></td><td><strong>3–10+ år</strong> (näringsvärde/smak sjunker, men sterilt om burken är hel och ej bucklig/svullen)</td><td>Rost genom burkväggen, frostsprängning</td></tr></tbody></table></div>
+<p><strong>Gnagar- och insektsskydd:</strong> Råttor och möss gnager rakt igenom tunna plastpåsar, kartong och trä. Förvara bulkspannmål i <strong>tjocka HDPE-hinkar med gummipackning</strong>, täta metalltunnor eller glasburkar, helst i mylarpåsar med syreabsorbenter. Frys nya inköp av mjöl/gryn i 72 timmar vid -18 °C (så länge el finns) för att döda eventuella mjölbaggeägg <span class="ep-badge ep-gen">allmän kunskap</span>.</p>
+<hr/>
+
+<figure class="wiki-figure" id="fig-jordkallare">
+  <svg viewBox="0 0 820 320" role="img" aria-label="Jordkällare i tvärsnitt med temperatur- och fuktzoner">
+    <text x="20" y="26" font-size="14" font-weight="700" fill="var(--svg-text)">Jordkällare — tvärsnitt, luftcirkulation och lagringszoner</text>
+
+    <!-- Earth mound -->
+    <path d="M 30,270 Q 120,62 340,62 Q 560,62 630,270 Z" fill="#65a30d" fill-opacity="0.22" stroke="#4d7c0f" stroke-width="2.5"/>
+    <text x="340" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3f6212">Isolerande jord- &amp; grästäcke (≥60–100 cm, frostskydd)</text>
+
+    <!-- Inner masonry chamber -->
+    <path d="M 150,270 L 150,152 Q 335,98 520,152 L 520,270 Z" fill="var(--svg-panel)" stroke="#475569" stroke-width="4"/>
+    <!-- Dirt/gravel floor for humidity -->
+    <rect x="152" y="256" width="366" height="14" fill="#92400e" fill-opacity="0.35"/>
+    <text x="335" y="288" text-anchor="middle" font-size="11" fill="var(--svg-muted)">Stampat jord- eller grusgolv (håller 90–98 % relativ luftfuktighet)</text>
+
+    <!-- Double door / airlock on left -->
+    <rect x="92" y="182" width="58" height="88" fill="var(--svg-panel)" stroke="#475569" stroke-width="2.5"/>
+    <line x1="120" y1="182" x2="120" y2="270" stroke="#78350f" stroke-width="3"/>
+    <text x="72" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">Sluss /</text>
+    <text x="72" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">dubbeldörr</text>
+
+    <!-- Cold air intake pipe (to floor) -->
+    <path d="M 200,52 L 200,242" fill="none" stroke="#0284c7" stroke-width="9"/>
+    <path d="M 200,52 L 200,242" fill="none" stroke="#e0f2fe" stroke-width="4"/>
+    <text x="200" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">Tilluft (kalluft ned till golv)</text>
+
+    <!-- Warm air exhaust pipe (from ceiling) -->
+    <path d="M 465,134 L 465,46" fill="none" stroke="#ea580c" stroke-width="9"/>
+    <path d="M 465,134 L 465,46" fill="none" stroke="#ffedd5" stroke-width="4"/>
+    <text x="480" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">Frånluft (varm fuktig luft ut)</text>
+
+    <!-- Storage zones inside -->
+    <!-- Coldest floor zone: Morot/vitkål -->
+    <rect x="224" y="212" width="128" height="40" rx="5" fill="#0284c7" fill-opacity="0.16" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="288" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Morot, vitkål, kålrot</text>
+    <text x="288" y="244" text-anchor="middle" font-size="10" fill="#0284c7">0–2 °C · 95–100 % RF (sand)</text>
+
+    <!-- Mid shelf: Potatis -->
+    <rect x="224" y="160" width="128" height="42" rx="5" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="288" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Potatis (mörkt!)</text>
+    <text x="288" y="192" text-anchor="middle" font-size="10" fill="#15803d">3–4 °C · 90–95 % RF</text>
+
+    <!-- Right shelf: Surkål & konserver -->
+    <rect x="368" y="172" width="134" height="78" rx="5" fill="#d97706" fill-opacity="0.15" stroke="#d97706" stroke-width="1.5"/>
+    <text x="435" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Mjölksyrat &amp; glas</text>
+    <text x="435" y="213" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Surkål, saft, burkar</text>
+    <text x="435" y="228" text-anchor="middle" font-size="10" fill="var(--svg-muted)">+2–5 °C (ej frost!)</text>
+
+    <!-- Dry zone callout outside cellar -->
+    <rect x="646" y="114" width="156" height="122" rx="7" fill="var(--warn-bg)" stroke="var(--warn-border)" stroke-width="1.5"/>
+    <text x="724" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warn-ink)">TORR ZON (EJ HÄR!)</text>
+    <text x="724" y="156" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">Lök, vitlök, pumpa</text>
+    <text x="724" y="172" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">&amp; torkade bönor</text>
+    <text x="724" y="192" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Möglar i fuktig källare.</text>
+    <text x="724" y="208" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Lagra svalt &amp; torrt</text>
+    <text x="724" y="223" text-anchor="middle" font-size="10" fill="var(--svg-muted)">(60–70 % RF) på vind/skafferi.</text>
+  </svg>
+  <figcaption><strong>Illustration 3 — Jordkällare i tvärsnitt:</strong> Kall luft släpps in vid golvet och varm fuktig luft ventileras ut i taket (spjäll stängs vid sträng kyla). Potatis lagras mörkt vid 3–4 °C (sötnar vid &lt;2 °C); morötter i fuktig sand nära 0 °C; lök och pumpa lagras torrt utanför jordkällaren.</figcaption>
+</figure>
+
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="03-vatten-brunnar-sanitet.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">3. Vatten, brunnar &amp; sanitet</span></a>
+          <a class="pager-link pager-next" href="05-odling-jordbruk-utsade.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">5. Odling, jordbruk &amp; utsäde</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

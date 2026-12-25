@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>1. Första 72 timmarna — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#1-1-det-som-fungerar-direkt-med-befintlig-utrustning">1.1 Det som fungerar direkt (med befintlig utrustning)</a></li><li class="toc-item"><a class="toc-link" href="#1-2-steg-for-steg-protokoll-timme-0-72">1.2 Steg-för-steg-protokoll timme 0–72</a></li><li class="toc-item"><a class="toc-link" href="#1-3-evakuering-fran-tatort-kontra-att-stanna-bug-in-vs-bug-o">1.3 Evakuering från tätort kontra att stanna (&quot;Bug in vs Bug out&quot;)</a></li><li class="toc-item"><a class="toc-link" href="#1-4-vanliga-misstag-under-de-forsta-72-timmarna">1.4 Vanliga misstag under de första 72 timmarna</a></li><li class="toc-item"><a class="toc-link" href="#beslutsmatris-stanna-hemma-kontra-lamna-tatort-timme-0-24">Beslutsmatris: stanna hemma kontra lämna tätort (timme 0–24)</a></li><li class="toc-item"><a class="toc-link" href="#vinter-kontra-sommarprioritering-forsta-72-timmarna">Vinter- kontra sommarprioritering första 72 timmarna</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="current-article">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 1 / 19</span>
+          <span>~1 159 ord</span>
+          <span>·</span>
+          <span>ca 6 min läsning</span>
+        </div>
+        <h1 class="article-title">1. Första 72 timmarna: omedelbar överlevnad</h1>
+        <p class="article-subtitle">Omedelbar överlevnad, beslutsmatris stanna/evakuera, vinter- vs sommarprioritering.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 1 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 159 ord (ca 6 min)</td></tr>
+            <tr><th>Avsnitt</th><td>6 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Checklista, Beslutsmatris</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>De första tre dygnen avgör inte bara om hushållet klarar sig fysiskt, utan också vilka resurser man lyckas säkra innan vattentrycket försvinner, frysen tinar, bränslepumparna slutar fungera och panik utlöser farliga beslut. Svensk hemberedskap utgår från att hushållet ska klara minst en vecka utan samhällets stöd <sup class="fn-ref"><a href="19-kallor.html#src-msb-grund" data-ref-tag="MSB-grund" title="[40] MSB-grund">[40]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-msb-hem" data-ref-tag="MSB-hem" title="[41] MSB-hem">[41]</a></sup>, men vid en permanent kollaps är timme 0–72 den korta tidsfönsterperiod där befintlig infrastruktur fortfarande delvis kan utnyttjas.</p>
+<h3 id="1-1-det-som-fungerar-direkt-med-befintlig-utrustning">1.1 Det som fungerar direkt (med befintlig utrustning)</h3>
+<ol><li><strong>Vattentappning innan trycket faller:</strong> Kommunala vattenverk har ofta bara några timmars reservkraft eller högreservoarvolym. Fyll genast badkar (rengjort eller fodrat med tät plast), hinkar, kastruller, dunkar och PET-flaskor <sup class="fn-ref"><a href="19-kallor.html#src-msb-vatten" data-ref-tag="MSB-vatten" title="[45] MSB-vatten">[45]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-slv-brunn" data-ref-tag="SLV-brunn" title="[76] SLV-brunn">[76]</a></sup>. Stäng därefter huvudavstängningen om risk finns för baksug eller frysta rör. Varmvattenberedaren rymmer ofta 100–300 liter drickbart vatten (tappas via avtappningsventilen i botten efter att strömmen brutits och en varmvattenkran öppnats för luftinsläpp) <span class="ep-badge ep-gen">allmän kunskap</span>.</li><li><strong>Information och lägesbild:</strong> Lyssna på Sveriges Radio P4 via batteri- eller vevradio <sup class="fn-ref"><a href="19-kallor.html#src-msb-komm" data-ref-tag="MSB-komm" title="[42] MSB-komm">[42]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-sr-vma" data-ref-tag="SR-VMA" title="[89] SR-VMA">[89]</a></sup>. P4 är Sveriges officiella beredskapskanal för VMA (Viktigt meddelande till allmänheten). Skriv ned tidpunkter, sändningsfrekvenser och konkreta besked på papper — lita inte på minnet i stress.</li><li><strong>Kyl- och fryslogistik:</strong> Öppna kyl och frys så sällan som möjligt. En full, välisolerad frys håller kylan i 24–48 timmar om locket hålls stängt <sup class="fn-ref"><a href="19-kallor.html#src-slv-forvaring" data-ref-tag="SLV-forvaring" title="[79] SLV-forvaring">[79]</a></sup>. Ät kylvaror först (dag 1–2), tillaga tinande kött/fisk direkt (salta, rök, koka eller stek hårt dag 2–3) och spara konserver och torrvaror till sist <sup class="fn-ref"><a href="19-kallor.html#src-slv-mat" data-ref-tag="SLV-mat" title="[81] SLV-mat">[81]</a></sup>. Vintertid kan snö och utomhuskyla användas som naturlig kyl, men bara i gnagar- och rovdjurssäkra metall- eller kraftiga plastlådor.</li><li><strong>Säker värme utan kolmonoxid:</strong> Stäng dörrar till obebodda rum och flytta samman alla i ett enda mindre rum ("varmzon") <sup class="fn-ref"><a href="19-kallor.html#src-msb-varme" data-ref-tag="MSB-varme" title="[44] MSB-varme">[44]</a></sup>. Använd aldrig grill, gasolbrännare utan koldioxid-/syrevakt, bensin- eller dieselgenerator inomhus, i garage eller nära öppna fönster/ventiler — kolmonoxid (CO) är luktfri, färglös och dödar tyst under sömn.</li><li><strong>Triage av omedelbara risker:</strong> Kontrollera direkt om det finns skadade, akuta läkemedelsbehov (insulin, astma, hjärtmedicin, epilepsi), öppna lågor/gasläckor eller farliga industrier/kärnkraftverk i vindriktningen (se Kapitel 11).</li></ol>
+<h3 id="1-2-steg-for-steg-protokoll-timme-0-72">1.2 Steg-för-steg-protokoll timme 0–72 <span class="ep-badge ep-est">uppskattning, bygger på <sup class="fn-ref"><a href="19-kallor.html#src-msb-grund" data-ref-tag="MSB-grund" title="[40] MSB-grund">[40]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-ready-kit" data-ref-tag="Ready-kit" title="[62] Ready-kit">[62]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-slv-brunn" data-ref-tag="SLV-brunn" title="[76] SLV-brunn">[76]</a></sup></span></h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Tidsfönster</th><th>Konkreta åtgärder</th><th>Kritisk kontrollpunkt</th></tr></thead><tbody><tr><td><strong>Timme 0–2</strong></td><td>Fyll alla kärl med kranvatten. Slå på P4. Samla familj/hushåll och inventera akuta mediciner, mat, vatten, kontanter, verktyg, kläder och bränsle. Stäng av känslig elektronik (överspänningsskydd vid återinkoppling).</td><td>Har vi minst 20–30 liter rent vatten per person säkrat inomhus?</td></tr><tr><td><strong>Timme 2–6</strong></td><td>Bestäm preliminärt: <em>stanna</em> eller <em>evakuera</em>. Skapa en varmzon i bostaden (vintertid). Säkra ljuskällor (pannlampor före levande ljus p.g.a. brandrisk). Kontrollera bilar: tanknivå, däck, verktyg, papperskartor.</td><td>Är eldstad/skorsten säker att elda i, eller krävs alternativ värme?</td></tr><tr><td><strong>Timme 6–24</strong></td><td>Ta kontakt med närmaste betrodda grannar — utan att skylta med hela ditt förråd. Etablera en enkel nattvakt om närområdet är oroligt. Förbered nödlatrin (hink med plastsäck + sågspån/torv/jord eller grävd grop om marken är tjälfri).</td><td>Är toalettavloppet avstängt/blockerat så avloppsgas eller backflöde undviks?</td></tr><tr><td><strong>Timme 24–48</strong></td><td>Bearbeta frysvaror som börjar tina (koka, salta, torka, rök). Inventera närmaste naturliga vattenkällor inom gångavstånd (bäck, sjö, grävd brunn med handpump). Säkra viktiga dokument, recept, papperskartor och tryckta manualer.</td><td>Hur länge räcker nuvarande mat/bränsle vid strikt ransonering?</td></tr><tr><td><strong>Timme 48–72</strong></td><td>Om el och vatten fortfarande är helt utslagna och prognosen saknas: ställ om mentalt från "kort strömavbrott" till "lång kris". Påbörja vattenransonering och regelbunden desinfektion, planera långsiktig boplats och säkra nyckelutrustning från förråd/verkstad.</td><td>Har vi en skriftlig plan för dygn 4–30 och ansvarsfördelning i gruppen?</td></tr></tbody></table></div>
+<h3 id="1-3-evakuering-fran-tatort-kontra-att-stanna-bug-in-vs-bug-o">1.3 Evakuering från tätort kontra att stanna ("Bug in vs Bug out")</h3>
+<p>Att lämna bostaden i panik är ett av de farligaste besluten i en kris <span class="ep-badge ep-est">uppskattning</span>. I en lägenhet eller villa har du redan tak över huvudet, sovsäckar, kläder, mat, verktyg och lokalkännedom. En misslyckad bilfärd på blockerade vägar i minusgrader utan reservbränsle kan snabbt bli livshotande.</p>
+<p><strong>Beslutsmatris — stanna vs evakuera:</strong></p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Faktor</th><th>Starkt skäl att STANNA</th><th>Starkt skäl att EVAKUERA (planerat)</th></tr></thead><tbody><tr><td><strong>Omedelbar fara</strong></td><td>Byggnaden är hel, ingen brand, ingen kemikalie-/strålningsplym</td><td>Brand i närområdet, strukturell skada, kemikalieutsläpp eller kärnkraftsvarning i din vindriktning <sup class="fn-ref"><a href="19-kallor.html#src-ssm-inomhus" data-ref-tag="SSM-inomhus" title="[90] SSM-inomhus">[90]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-msb-seveso" data-ref-tag="MSB-Seveso" title="[43] MSB-Seveso">[43]</a></sup></td></tr><tr><td><strong>Vatten &amp; sanitet</strong></td><td>Tillgång till egen brunn, sjö/bäck inom 1 km eller regnvatteninsamling</td><td>Höghus i stadskärna utan fungerande vatten inom gångavstånd och stigande sanitetskaos</td></tr><tr><td><strong>Värme &amp; ved</strong></td><td>Fungerande vedspis/kakelugn/kamin + ved för vintern</td><td>Direktverkande el/fjärrvärme i tätort mitt i vintern utan eldstad</td></tr><tr><td><strong>Destination</strong></td><td>Ingen förberedd plats på landsbygden</td><td>Förberedd stuga/gård/släkting med vatten, eldstad och odlingsbar mark, nåbar på befintlig tank eller till fots/cykel</td></tr><tr><td><strong>Tidpunkt</strong></td><td>De första 24–72 h när vägarna ofta är igenkorkade</td><td>Antingen mycket tidigt (timme 0–4 innan köer) eller kontrollerat senare (dag 4–14) längs mindre sidovägar</td></tr></tbody></table></div>
+<p><strong>Regel:</strong> Evakuera aldrig "ut i skogen" utan en konkret destination, tält/skydd för årstiden och minst 5–7 dagars bärbar proviant. Svensk barrskog ger inte ätbara kalorier nog för att försörja en vuxen under vinterhalvåret.</p>
+<h3 id="1-4-vanliga-misstag-under-de-forsta-72-timmarna">1.4 Vanliga misstag under de första 72 timmarna</h3>
+<ul><li><strong>Att vänta med vattentappningen:</strong> Många tror att strömmen kommer tillbaka inom en timme; två timmar senare är rören tomma.</li><li><strong>Frostsprängda vattenrör i huset:</strong> Om inomhustemperaturen går under 0 °C fryser vattenledningar och vattenlås sönder. Töm rörsystemet (stäng huvudkranen, öppna kranar på både översta och lägsta punkt) och häll koksaltlösning eller spolarvätska (ej giftig etylenglykol i dricksvattenledningar!) i vattenlås om huset ska kallställas <span class="ep-badge ep-gen">allmän kunskap</span>.</li><li><strong>Felaktig prioritering av utrustning:</strong> Att fylla bilen med skrymmande prylar och glömma papperskartor, vattenfilter, tänddon, glasögon, mediciner, yxa, såg, salt och varma ullkläder.</li><li><strong>Att elda med otorkad ved eller okontrollerad skorsten:</strong> Ger soteld och rökförgiftning (se Kapitel 9 och 11).</li></ul>
+<hr/>
+<h3 id="beslutsmatris-stanna-hemma-kontra-lamna-tatort-timme-0-24">Beslutsmatris: stanna hemma kontra lämna tätort (timme 0–24) <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>De flesta förluster under en akut kollaps sker när människor antingen ger sig ut på igensatta vägar i panik utan mål, eller stannar kvar i ett höghus utan vatten och värme tills krafterna tar slut. Använd fyra enkla kontrollfrågor innan beslut fattas:</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Faktor</th><th>Talar för att STANNA (åtminstone 72 h)</th><th>Talar för att LÄMNA tidigt (inom 6–12 h)</th></tr></thead><tbody><tr><td><strong>Vatten</strong></td><td>Egen brunn, sjö/bäck inom 1 km eller minst 50–100 L tappat vatten</td><td>Lägenhet utan lagrat vatten och ingen ytvattenkälla inom gångavstånd</td></tr><tr><td><strong>Värme</strong></td><td>Vedspis, kamin, kakelugn eller fungerande gasolkamin + ved/bränsle</td><td>Direktverkande el/fjärrvärme i minusgrader och dåligt isolerat hus</td></tr><tr><td><strong>Säkerhet</strong></td><td>Glesbygd, låghus med kända grannar, låg brandrisk</td><td>Tätt flerbostadshus med hög risk för lägenhetsbränder (levande ljus/spritkök)</td></tr><tr><td><strong>Målplats</strong></td><td>Saknar säker destination med mat och vatten</td><td>Har förberedd stuga/släktinggård med känd rutt på småvägar</td></tr></tbody></table></div>
+<h3 id="vinter-kontra-sommarprioritering-forsta-72-timmarna">Vinter- kontra sommarprioritering första 72 timmarna <span class="ep-badge ep-est">uppskattning</span></h3>
+<ul><li><strong>Vinter (november–mars i Sverige):</strong> Tappa upp vatten omedelbart innan trycket faller, men <strong>töm sedan vattenledningar, vattenlås och värmepump/radiatorer</strong> om huset inte kan hållas frostfritt — spruckna rör förstör bostaden när våren kommer. Samla hushållet i ett enda litet rum med eldstad eller tält inomhus (se avsnitt 2).</li><li><strong>Sommar (maj–september):</strong> Värme är sällan livshotande, men livsmedel i avstängda kylskåp och frysar ruttnar snabbt. Ät färskvaror först, salta/torka eller ät ur frysen i ordning (en full, oöppnad frysbox håller kylan 24–48 timmar, därefter måste kött tillagas, saltas eller konserveras).</li><li><strong>Dokument-, läkemedels- och verktygsgrepp (om du måste lämna):</strong> Receptbelagda livsnödvändiga läkemedel (insulin, blodtryck, astma, antibiotika), papperskartor över länet, kompass, kniv/multiverktyg, tändstål + tändare, vattenfilter + kokkärl i rostfritt stål, ylleunderställ, regnskydd, sovsäck, pannlampa, batteriradio, kontanter/bytesvaror och fysiska kopior av viktiga handlingar.</li></ul>
+        <p>En interaktiv packlista för evakueringsryggsäcken finns i <a href="20-bugout-bag.html">20. Nödryggsäck (Bug-Out Bag)</a>.</p>
+</article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="index.html"><span class="pager-dir">← Tillbaka</span><span class="pager-title">Startsida (Portal)</span></a>
+          <a class="pager-link pager-next" href="02-skydd-boende-vinter.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">2. Skydd, boende &amp; vinter</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

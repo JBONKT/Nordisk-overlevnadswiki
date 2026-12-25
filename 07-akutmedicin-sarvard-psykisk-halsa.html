@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>7. Akutmedicin &amp; psykisk uthållighet — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#7-1-livshotande-blodning-och-primar-trauma-triage-c-abcde">7.1 Livshotande blödning och primär trauma-triage (C-ABCDE)</a></li><li class="toc-item"><a class="toc-link" href="#7-2-sarvard-infektion-sepsis-och-stelkramp">7.2 Sårvård, infektion, sepsis och stelkramp</a></li><li class="toc-item"><a class="toc-link" href="#7-3-brannskador-bedomning-och-omhandertagande">7.3 Brännskador — bedömning och omhändertagande</a></li><li class="toc-item"><a class="toc-link" href="#7-4-frakturer-stukningar-och-spjalkning">7.4 Frakturer, stukningar och spjälkning</a></li><li class="toc-item"><a class="toc-link" href="#7-5-diarre-magsjuka-och-exakt-vatskeersattning-ors">7.5 Diarré, magsjuka och exakt vätskeersättning (ORS)</a></li><li class="toc-item"><a class="toc-link" href="#7-6-kroniska-sjukdomar-utan-lopande-sjukvard">7.6 Kroniska sjukdomar utan löpande sjukvård</a></li><li class="toc-item"><a class="toc-link" href="#7-7-psykisk-halsa-sorg-och-psychological-first-aid-pfa">7.7 Psykisk hälsa, sorg och Psychological First Aid (PFA)</a></li><li class="toc-item"><a class="toc-link" href="#vinterdepression-ljus-och-struktur-i-en-liten-grupp">Vinterdepression, ljus och struktur i en liten grupp</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="current-article">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 7 / 19</span>
+          <span>~1 499 ord</span>
+          <span>·</span>
+          <span>ca 7 min läsning</span>
+        </div>
+        <h1 class="article-title">7. Akutmedicin, sårvård, infektioner, brännskador och psykisk uthållighet</h1>
+        <p class="article-subtitle">C-ABCDE, sårvård, sepsis, stelkramp, WHO ORS (245 mOsm/L), PFA Se–Lyssna–Länka.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 7 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 499 ord (ca 7 min)</td></tr>
+            <tr><th>Avsnitt</th><td>8 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>WHO ORS-formel</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>I ett modernt samhälle är ett djupt yxhugg, ett infekterat nageltrång, en lunginflammation eller svår magsjuka rutinåtgärder. Utan sjukhus, röntgen, intravenösa vätskor och kontinuerlig tillgång till antibiotika blir <strong>förebyggande säkerhet, snabb rengöring, korrekt vätskebehandling och tidig isolering av smitta</strong> de viktigaste livräddarna.</p>
+<h3 id="7-1-livshotande-blodning-och-primar-trauma-triage-c-abcde">7.1 Livshotande blödning och primär trauma-triage (C-ABCDE) <span class="ep-badge ep-gen">allmän medicin</span></h3>
+<p>Följ alltid ordningen <strong>C-ABCDE</strong> vid allvarlig skada:</p>
+<ol><li><strong>C — Catastrophic bleeding (livshotande blödning):</strong> En pulserande artärblödning dödar på 2–5 minuter. Tryck omedelbart hårt direkt mot såret med ren duk/kompress. Om blödningen i arm eller ben inte stannar av direkt tryck: sätt ett <strong>avsnörande förband (tourniquet)</strong> minst 5–7 cm <em>ovanför</em> såret (aldrig över en led), dra åt tills blödningen helt upphör och skriv klockslaget på patientens panna. En tourniquet som sitter &gt;2 timmar riskerar nerv-/vävnadsskada, men räddar livet.</li><li><strong>A — Airway (luftväg):</strong> Kontrollera att mun och svalg är fria; lägg medvetslös men andande person i stabilt sidoläge.</li><li><strong>B — Breathing (andning):</strong> Kontrollera att bröstkorgen höjer sig jämnt; täck öppet suggande bröstsår med lufttät plast/förband tejpat på tre sidor (ventilfunktion).</li><li><strong>C — Circulation (cirkulation &amp; chock):</strong> Lägg patienten plant (ev. ben lätt höjda vid blodförlust), <strong>förhindra nedkylning</strong> — kom ihåg att trauma + hypotermi ned till 33 °C ökar dödligheten med upp till 40 % <sup class="fn-ref"><a href="19-kallor.html#src-narkosguiden-hypo" data-ref-tag="Narkosguiden-hypo" title="[46] Narkosguiden-hypo">[46]</a></sup>!</li><li><strong>D — Disability (medvetande)</strong> &amp; <strong>E — Exposure (klä av snabbt för att hitta dolda skador, isolera sedan direkt mot kyla)</strong>.</li></ol>
+<h3 id="7-2-sarvard-infektion-sepsis-och-stelkramp">7.2 Sårvård, infektion, sepsis och stelkramp</h3>
+<p>I en fältmiljö är <strong>riklig spolning med rent, ljummet vatten</strong> (kokt och avsvalnat eller fysiologisk koksaltlösning: 9 g rent salt per 1 liter kokt vatten) den viktigaste åtgärden för att minska bakteriemängden i ett sår <span class="ep-badge ep-gen">allmän medicin</span>.</p>
+<ul><li><strong>Rengöring:</strong> Spola med högt flöde (t.ex. stor spruta utan nål eller ren plastpåse med litet hål) och plocka försiktigt bort synlig jord, flisor och tygrester med rengjord pincett. Tvätta <em>huden runt såret</em> med tvål och vatten, men häll inte stark alkohol, väteperoxid eller jod direkt ner i djupa öppna sår — det skadar frisk vävnad och fördröjer läkningen.</li><li><strong>Stänga sår eller lämna öppet?</strong> Smutsiga sår, djupa sticksår, djur-/människobett och sår äldre än 6–8 timmar ska <strong>inte sys ihop tätt</strong> (det stänger in anaeroba bakterier som stelkramp och gasbrand!). Täck i stället luftigt med rena, fuktiga/torra kompresser som byts dagligen och låt såret läka från botten ("sekundärläkning"). Rena, grunda skärsår kan tejpas ihop med sårtejp (Steri-Strips).</li><li><strong>Varningstecken på sårinfektion och sepsis (blodförgiftning) <span class="ep-badge ep-gen">allmän medicin</span>:</strong></li><li><em>Lokal infektion:</em> Tilltagande rodnad som sprider sig (rita gränsen med penna på huden för att se spridning!), svullnad, värmeökning, bultande smärta och varbildning. Åtgärd: öppna eventuellt stängt sår så var kan dräneras, lägg varma fuktiga omslag 3–4 ggr/dag, högläge och vila.</li><li><em>Sepsis (livshotande):</em> Hög feber eller onormalt låg kroppstemperatur (&lt;36 °C), frossa, snabb andning (&gt;22 andetag/min), snabb puls (&gt;90–100/min), förvirring/slöhet, blek/marmorerad hud och minskad urinproduktion. Utan riktad antibiotika och dropp har svår sepsis mycket hög dödlighet; riklig oral vätska (ORS), febernedsättning och eventuell sparad bredspektrumantibiotika (om sådan finns och tolereras) är enda kvarvarande fältåtgärden.</li><li>**Stelkramp (<em>Clostridium tetani</em>) <sup class="fn-ref"><a href="19-kallor.html#src-fohm-stelkramp" data-ref-tag="FoHM-stelkramp" title="[17] FoHM-stelkramp">[17]</a></sup>:**</li><li>Sporerna lever i <strong>decennier i gödslad jord och djurträck</strong> över hela världen <sup class="fn-ref"><a href="19-kallor.html#src-fohm-stelkramp" data-ref-tag="FoHM-stelkramp" title="[17] FoHM-stelkramp">[17]</a></sup>. Sjukdomen smittar inte mellan människor men kommer in via sår (även små, knappt synliga sår!).</li><li><strong>Inkubationstid:</strong> Enstaka dagar till ca 3 veckor <sup class="fn-ref"><a href="19-kallor.html#src-fohm-stelkramp" data-ref-tag="FoHM-stelkramp" title="[17] FoHM-stelkramp">[17]</a></sup>.</li><li><strong>Symtom:</strong> Smärtsamma, krampliknande muskelsammandragningar som ofta börjar i käke och ansikte (<em>risus sardonicus</em> / låst käke) och nacke, sprider sig till bålen och hotar med kvävning <sup class="fn-ref"><a href="19-kallor.html#src-fohm-stelkramp" data-ref-tag="FoHM-stelkramp" title="[17] FoHM-stelkramp">[17]</a></sup>.</li><li><strong>Konsekvens för överlevnad:</strong> Obehandlad stelkramp är mycket ofta dödlig utan intensivvård, antibiotika och immunglobulin <sup class="fn-ref"><a href="19-kallor.html#src-fohm-stelkramp" data-ref-tag="FoHM-stelkramp" title="[17] FoHM-stelkramp">[17]</a></sup>. <strong>Se till att hela hushållets grundvaccination och påfyllnadsdos mot stelkramp (rekommenderas var 20:e år för vuxna i Sverige) är uppdaterad FÖRE en kris</strong>, använd alltid kraftiga arbetshandskar och skor vid jordbruk/skrotarbete, och rengör jordiga sår brutalt noggrant!</li></ul>
+<h3 id="7-3-brannskador-bedomning-och-omhandertagande">7.3 Brännskador — bedömning och omhändertagande <span class="ep-badge ep-gen">allmän medicin</span></h3>
+<p>Vedeldning, matlagning över öppen eld, kokande vatten, träkol och fotogenlampor gör brännskador till en av de vanligaste skadorna efter en kollaps.</p>
+<ol><li><strong>Omedelbar kylning:</strong> Kyl genast med <strong>svalt (inte iskallt!) rinnande vatten</strong> i 15–20 minuter. Ta bort ringar, klockor och kläder som <em>inte</em> bränt fast i huden. Använd aldrig is, smör, olja eller mjöl på en brännskada!</li><li><strong>Bedöm djup och utbredning (handflateregeln):</strong> Patientens egen handflata inkl. fingrar motsvarar ca <strong>1 % av kroppsytan</strong>.</li><li><em>Ytlig (1:a graden):</em> Röd, smärtsam, inga blåsor (läker på några dagar).</li><li><em>Delhud (2:a graden):</em> Kraftig smärta, rodnad och <strong>vätskefyllda blåsor</strong>. Stick <strong>inte</strong> hål på hela blåsor — den hela huden är naturens bästa sterila förband!</li><li><em>Fullhud (3:e graden):</em> Vit, läderartad eller förkolnad hud, ofta <em>smärtfri</em> i själva skadan p.g.a. förstörda nerver.</li><li><strong>Vätskeersättning vid större brännskador:</strong> Brännskador &gt;10–15 % av kroppsytan hos vuxna (&gt;5–10 % hos barn) orsakar massiv vätskeförlust och brännskadechock. Ge kontinuerligt <strong>ORS</strong> (se 7.5) i små klunkar om patienten är vaken och kan dricka, håll patienten varm (bränd hud förlorar värmeregleringen!) och skydda såret med icke-vidhäftande förband (vaselinkompress / ren plastfolie i akutskedet) och noggrann hygien mot sekundärinfektion.</li></ol>
+<h3 id="7-4-frakturer-stukningar-och-spjalkning">7.4 Frakturer, stukningar och spjälkning <span class="ep-badge ep-gen">allmän medicin</span></h3>
+<ul><li><strong>Tecken på fraktur:</strong> Felställning, kraftig svullnad/blåmärke, oförmåga att belasta, benkras (krepitation) eller benpipa genom huden (<em>öppen fraktur</em> — mycket hög infektionsrisk!).</li><li><strong>Grundprinciper vid spjälkning:</strong></li><li>Immobilisera alltid <strong>både leden ovanför och leden nedanför</strong> brottet (t.ex. vid underbensbrott: spjälka från ovanför knät ner över fotleden).</li><li>Polstra rikligt med tyg/ull runt benutskott så inga trycksår uppstår.</li><li><strong>Kontrollera cirkulation och känsel (CSM)</strong> i fingrar/tår <em>före och efter</em> varje spjälkning (värme, färg, kapillär återfyllnad, känsel). Blir extremiteten blek, kall eller domnad är förbandet för hårt lindat!</li><li>Öppna frakturer spolas rena, täcks med sterilt/kokt fuktigt förband och spjälkas — försök inte trycka tillbaka synligt smutsigt ben utan medicinsk kompetens om cirkulationen nedanför fortfarande fungerar.</li><li>Vid stukning (t.ex. fotled): högläge, tryckförband (ej strypande), kyla första dygnet och gradvis belastning.</li></ul>
+<h3 id="7-5-diarre-magsjuka-och-exakt-vatskeersattning-ors">7.5 Diarré, magsjuka och exakt vätskeersättning (ORS)</h3>
+<p>Uttorkning vid akut diarré (särskilt hos små barn och äldre) dödar snabbt, men <strong>oral rehydrering (ORS)</strong> räddar majoriteten av fallen utan sjukhus. Glukos och natrium i rätt balans driver aktivt vattenupptag i tarmen även vid pågående diarré.</p>
+<ol><li><strong>WHO/UNICEF:s kliniska standardformel (reducerad osmolaritet 245 mOsm/L, införd 2003) <sup class="fn-ref"><a href="19-kallor.html#src-wikem-ors" data-ref-tag="WikEM-ORS" title="[101] WikEM-ORS">[101]</a></sup>:</strong></li></ol>
+<p>Om apotekssalter och gramvåg finns tillgängliga — blanda i exakt <strong>1,0 liter rent, kokt och avsvalnat vatten</strong>:</p>
+<ul><li><strong>2,6 g</strong> natriumklorid (koksalt, NaCl)</li><li><strong>2,9 g</strong> trinatriumcitrat (dihydrat) <em>(eller i nödfall 2,5 g natriumbikarbonat)</em></li><li><strong>1,5 g</strong> kaliumklorid (KCl)</li><li><strong>13,5 g</strong> vattenfri glukos (druvsocker)</li></ul>
+<p><em>(Ger 75 mEq/L Na+, 75 mmol/L glukos; minskar behovet av oplanerat dropp hos barn med ca 33 % jämfört med äldre hög-osmolarisk ORS <sup class="fn-ref"><a href="19-kallor.html#src-wikem-ors" data-ref-tag="WikEM-ORS" title="[101] WikEM-ORS">[101]</a></sup>.)</em></p>
+<ol><li><strong>WHO:s enkla nödrecept i hemmet <sup class="fn-ref"><a href="19-kallor.html#src-wikem-ors" data-ref-tag="WikEM-ORS" title="[101] WikEM-ORS">[101]</a></sup>:</strong></li><li><strong>1,0 liter</strong> rent, kokt och avsvalnat vatten</li><li><strong>6 strukna teskedar</strong> strösocker (~25,2 g)</li><li><strong>½ struken tesked</strong> koksalt (~2,1 g)</li><li><em>(Valfritt: en liten skvätt apelsin-/bärsaft eller mosad banan/potatisvatten vid sidan av för kalium.)</em></li><li><strong>LIVSVIKTIG VARNING:</strong> Smaka alltid på lösningen före servering — den ska smaka <strong>ungefär som tårar (svagt salt, inte saltare!)</strong>. För mycket salt i hemblandad ORS kan orsaka dödlig hypernatremi (hjärnsvullnad), särskilt hos spädbarn och små barn!</li><li><strong>Administrering:</strong> Ge små klunkar (en matsked var 1–2 minut vid kräkning) kontinuerligt — tvinga inte i ett helt glas på en gång. Fortsätt amma spädbarn som vanligt.</li></ol>
+<h3 id="7-6-kroniska-sjukdomar-utan-lopande-sjukvard">7.6 Kroniska sjukdomar utan löpande sjukvård</h3>
+<ul><li><strong>Typ 1-diabetes:</strong> Helt insulinberoende (se Kapitel 8.3 om insulins faktiska temperaturtålighet enligt Cochrane 2023 <sup class="fn-ref"><a href="19-kallor.html#src-cochrane-insulin" data-ref-tag="Cochrane-insulin" title="[9] Cochrane-insulin">[9]</a></sup>). När insulinet helt tar slut är prognosen utan modern tillverkning tyvärr dyster — långsiktigt lager i kyla + kunskap om strikt kolhydratbalans och ketonvarning köper tid.</li><li><strong>Astma / allergi:</strong> Säkra reservinhalatorer och adrenalinsprutor (observera utgångsdatum och FDA SLEP i 8.3), minimera inomhusrök (vedspis med bra drag!), fukt/mögel och djurhår i sovrum.</li><li><strong>Högt blodtryck / hjärt-kärlsjukdom:</strong> Regelbunden men anpassad motion, rökstopp, måttligt saltintag (balanserat mot arbete/svettning) och stressreduktion.</li></ul>
+<h3 id="7-7-psykisk-halsa-sorg-och-psychological-first-aid-pfa">7.7 Psykisk hälsa, sorg och Psychological First Aid (PFA)</h3>
+<p>Långvarig osäkerhet, förlust av närstående, mörka svenska vintrar och hårt kroppsarbete sliter hårt på psyket. Psykisk kollaps i en liten grupp leder till apati, dåliga beslut, missbruk, konflikter och olyckor.</p>
+<ul><li><strong>IFRC / WHO:s ramverk för Psychological First Aid (PFA) — "Se, Lyssna, Länka" (Look, Listen, Link) <sup class="fn-ref"><a href="19-kallor.html#src-gfac-pfa" data-ref-tag="GFAC-PFA" title="[20] GFAC-PFA">[20]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-who-pfa-item" data-ref-tag="WHO-PFA-item" title="[97] WHO-PFA-item">[97]</a></sup>:</strong></li><li><strong>Se (Look):</strong> Kontrollera säkerheten på platsen, identifiera personer med akuta grundbehov (mat, värme, vatten, medicin) och personer med stark chockreaktion.</li><li><strong>Lyssna (Listen):</strong> Närma dig lugnt, fråga vad personen behöver just nu, lyssna utan att pressa någon att berätta om traumatiska detaljer ("debriefing" under tvång kan förvärra trauma) och hjälp personen att landa i nuet.</li><li><strong>Länka (Link):</strong> Koppla ihop personen med konkret hjälp, familj/vänner, tydlig information och meningsfulla, hanterbara uppgifter i gruppen.</li><li><strong>Förebyggande rutiner för en by i vintermörker <span class="ep-badge ep-est">uppskattning</span>:</strong></li><li>Fasta dygnsrytmer, gemensamma måltider och tydliga arbetsuppgifter (sysslolöshet föder ångest).</li><li>Dagsljus mitt på dagen (minst 30–60 min utomhus i december–februari).</li><li>Musik, berättande, firande av årstider/skördar och värdiga sorge- och begravningsritualer.</li></ul>
+<hr/>
+<h3 id="vinterdepression-ljus-och-struktur-i-en-liten-grupp">Vinterdepression, ljus och struktur i en liten grupp <span class="ep-badge ep-est">uppskattning</span></h3>
+<ul><li>Svenska november–februari med få dagsljustimmar, hårt fysiskt arbete, monotoni och saknad av det gamla samhället knäcker grupper inifrån om det inte motverkas.</li><li><strong>Tre konkreta motmedel:</strong> (1) Minst 30–60 minuter utomhus mitt på dagen oavsett väder, (2) fast veckorytm med <strong>en tydlig vilodag</strong> varje vecka (utan återhämtning ökar skador vid vedhuggning och djurhantering kraftigt), samt (3) gemensamma kvällsaktiviteter (högläsning, lagning av verktyg, musik, gemensam måltid) som håller ihop gruppen.</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="06-boskap-fiske-jakt-konservering.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">6. Boskap, fiske, jakt &amp; konservering</span></a>
+          <a class="pager-link pager-next" href="08-tandvard-forlossning-lakemedel-hygien.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">8. Tandvård, förlossning &amp; läkemedel</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

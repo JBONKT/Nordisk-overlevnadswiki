@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>15. Säkerhet, vakt &amp; begravning — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#15-1-skalskydd-grannsamverkan-och-vaktrutiner">15.1 Skalskydd, grannsamverkan och vaktrutiner</a></li><li class="toc-item"><a class="toc-link" href="#15-2-smittsaker-hantering-av-dodsfall-och-begravning">15.2 Smittsäker hantering av dödsfall och begravning</a></li><li class="toc-item"><a class="toc-link" href="#15-1b-skiktat-skydd-vaktschema-utan-utbrandhet-och-besokarpr">15.1b Skiktat skydd, vaktschema utan utbrändhet och besökarprotokoll</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="current-article">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 15 / 19</span>
+          <span>~585 ord</span>
+          <span>·</span>
+          <span>ca 3 min läsning</span>
+        </div>
+        <h1 class="article-title">15. Säkerhet, vakt, konflikthantering och begravning/smittskydd</h1>
+        <p class="article-subtitle">Skiktat skydd, vaktschema utan utbrändhet, besökarprotokoll och smittsäker begravning.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 15 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~585 ord (ca 3 min)</td></tr>
+            <tr><th>Avsnitt</th><td>3 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Vaktschema</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>De allra flesta människor hjälper varandra i korta kriser — men under en långvarig, djup resursbrist ökar risken för stölder av mat, ved och verktyg samt väpnade konflikter om mark och vatten.</p>
+<h3 id="15-1-skalskydd-grannsamverkan-och-vaktrutiner">15.1 Skalskydd, grannsamverkan och vaktrutiner <span class="ep-badge ep-est">uppskattning</span></h3>
+<ul><li><strong>Ensam är svag:</strong> En enda familj kan inte hålla 24/7-vakt, odla 1 hektar åker, hugga ved och vårda sjuka samtidigt. Redan en samverkan mellan <strong>5–15 hushåll (20–60 personer)</strong> gör det möjligt att rotera vaktpass (4 timmar var 3:e–4:e natt) utan kronisk sömnbrist.</li><li><strong>Låg profil (OPSEC):</strong> Undvik stark utomhusbelysning nattetid, rökplymer mitt på dagen i oroliga lägen, skryt om förråd vid byteshandel, och sprid aldrig hela byns utsäde/matlager i en enda byggnad (sprid på minst 2–3 dolda/låsta förråd mot både brand och stöld!).</li><li><strong>Deeskalering först:</strong> Varje våldsam konfrontation riskerar en skada som utan kirurgi och antibiotika är dödlig även för "vinnaren". Möt främlingar på avstånd med tydlig synlighet för back-up, lugn röst, klara gränser och gärna ett konkret erbjudande om ordnad byteshandel på neutral plats utanför själva gården.</li></ul>
+<h3 id="15-2-smittsaker-hantering-av-dodsfall-och-begravning">15.2 Smittsäker hantering av dödsfall och begravning <span class="ep-badge ep-gen">allmän folkhälsa</span></h3>
+<p>Dödsfall — både av ålder, olyckor, barnsäng och infektionssjukdomar — måste hanteras värdigt och smittsäkert:</p>
+<ul><li><strong>Smittorisk:</strong> Kvarlevor efter olycka eller icke-smittsam sjukdom sprider sällan epidemier i sig, men vid dödsfall i <strong>diarrésjukdomar (kolera/dysenteri) eller blödarfeber</strong> är kroppsvätskor högsmittsamma. Bär handskar/skydd, tvätta händer och kläder noggrant med tvål och vatten (eller klorlösning) efter hantering.</li><li><strong>Placering av begravningsplats:</strong> Välj en torr, väldränerad plats <strong>minst 30–50 meter nedströms</strong> alla brunnar och vattendrag, med gravdjup minst <strong>1,5–2,0 meter</strong> (och över högsta grundvattenyta) så vilda djur inte gräver upp graven och grundvattnet inte påverkas.</li><li><strong>Vintertid (djup tjäle):</strong> När marken är frusen ned till 1,5 m utan grävmaskin använde svenska församlingar historiskt ett kallt, låst, rovdjurssäkert <strong>bisättningshus / bod</strong> där kistan förvarades frusen till tjällossningen på våren.</li><li><strong>Protokoll och värdighet:</strong> För in namn, födelse-/dödsdatum, dödsorsak och gravplats i byns liggare — både för rättsordning (arv/mark) och för de efterlevandes sorgearbete.</li></ul>
+<hr/>
+<h3 id="15-1b-skiktat-skydd-vaktschema-utan-utbrandhet-och-besokarpr">15.1b Skiktat skydd, vaktschema utan utbrändhet och besökarprotokoll <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>I en verklig långvarig kris är den största säkerhetsrisken sällan filmiska räder — utan <strong>slarv, trötthet, interna gräl, eldsvåda och opportunistiska stölder</strong> när grannar svälter under senvintern.</p>
+<ul><li><strong>Skiktat avskräckande skydd:</strong></li><li><em>Osynlighet och låg profil:</em> Mörklägg fönster kvällstid (ljus syns på kilometer), begränsa onödigt buller (motorsåg/elverk hörs långt) och håll värdefulla förråd (ved, djur, redskap) utom direkt insyn från allmän väg.</li><li><em>Tidig varning:</em> Gårdshund (se avsnitt 5), grusade gångar runt byggnader, enkla mekaniska snörlarm/klockor vid skogsvägar och rensade siktlinjer 30–50 m runt hus och ladugård.</li><li><em>Fysiska hinder:</em> Rejäla dörrar med invändiga bommar, låsbara fönsterluckor (skyddar även mot vinterkyla!) och utspridda gömmor (lägg aldrig 100 % av utsäde, salt och verktyg i samma byggnad — en enda brand får inte slå ut allt).</li><li><strong>Vaktschemats matematik (varför små grupper går sönder):</strong> Att hålla en enda person vaken dygnet runt (24 h) kräver 3 åttatimmarspass — i en familj på 2 vuxna kollapsar man inom 72 timmar av sömnbrist. För en grupp under 6 vuxna fungerar därför <strong>inte</strong> ständig nattvakt; lita istället på hund, mekaniska larm och goda grannrelationer, och sätt bara aktiv nattvakt vid konkret hot. Först vid 8–12 vuxna kan nattvakt roteras hållbart (t.ex. 2-timmarspass varannan eller var tredje natt).</li><li><strong>Besökar- och handelsprotokoll:</strong> Möt alltid okända på neutral, öppen plats (t.ex. grind eller vägkorsning 100–200 m från gården), aldrig inne i bostaden eller vid förråden. Ha alltid minst en person i bakgrunden som observerar och kan slå larm. Behandla fredliga grannar rättvist och bygg utbyte tidigt — <strong>ett pålitligt grannskap på 3–5 gårdar är det starkaste säkerhetssystemet som finns</strong>.</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="14-transporter-logistik.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">14. Nordiska transporter &amp; logistik</span></a>
+          <a class="pager-link pager-next" href="16-samhallsbyggnad-styre-ekonomi.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">16. Samhällsbyggnad, styre &amp; ekonomi</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

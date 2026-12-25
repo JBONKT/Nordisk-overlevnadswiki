@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>18. Lagerlistor, dödsfällor &amp; nödkort — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#18-1-skalade-baslager-for-1-ars-overgang-1-10-50-personer">18.1 Skalade baslager för 1 års övergång (1 / 10 / 50 personer)</a></li><li class="toc-item"><a class="toc-link" href="#18-2-prioriterat-tryckt-referensbibliotek-maste-finnas-pa-pa">18.2 Prioriterat tryckt referensbibliotek (måste finnas på papper!)</a></li><li class="toc-item"><a class="toc-link" href="#18-2b-de-tio-viktigaste-fardigheterna-att-lara-sig-i-forvag">18.2b De tio viktigaste färdigheterna att lära sig i förväg</a></li><li class="toc-item"><a class="toc-link" href="#18-3-de-15-vanligaste-och-dyraste-dodsfallorna">18.3 De 15 vanligaste och dyraste dödsfällorna</a></li><li class="toc-item"><a class="toc-link" href="#18-4-kvarvarande-osakerheter-och-arliga-kunskapsgranser">18.4 Kvarvarande osäkerheter och ärliga kunskapsgränser</a></li><li class="toc-item"><a class="toc-link" href="#sec-nodkort">18.5 Snabbreferensblad / Nödkort</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="current-article">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 18 / 19</span>
+          <span>~1 550 ord</span>
+          <span>·</span>
+          <span>ca 7 min läsning</span>
+        </div>
+        <h1 class="article-title">18. Skalade lagerlistor (1 / 10 / 50 personer), referensbibliotek, topp 15 dödsfällor och osäkerheter</h1>
+        <p class="article-subtitle">Skalade baslager (1/10/50 pers), tryckt bibliotek, topp 15 dödsfällor och utskriftsvänligt nödkort.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 18 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 550 ord (ca 7 min)</td></tr>
+            <tr><th>Avsnitt</th><td>6 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Utskriftsvänligt nödkort</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <h3 id="18-1-skalade-baslager-for-1-ars-overgang-1-10-50-personer">18.1 Skalade baslager för 1 års övergång (1 / 10 / 50 personer) <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>Listan nedan dimensionerar övergångslagret under det kritiska första året (innan full egen skörd, djurskötsel och hantverk bär sig självt). All torrvara förvaras gnagarsäkert, svalt, torrt och mörkt <sup class="fn-ref"><a href="19-kallor.html#src-byu-lagring" data-ref-tag="BYU-lagring" title="[4] BYU-lagring">[4]</a></sup>.</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Kategori &amp; artikel</th><th>1 person (hushållsbas)</th><th>10 personer (storfamilj / 2–3 gårdar)</th><th>50 personer (självförsörjande by)</th></tr></thead><tbody><tr><td><strong>Hel spannmål (vete, råg, hel havre) + vitt ris</strong></td><td>150–180 kg</td><td>1 500–1 800 kg</td><td>7 500–9 000 kg (i 2–3 brandskilda lager!)</td></tr><tr><td><strong>Torkade baljväxter (ärter, bönor, linser)</strong></td><td>30–40 kg</td><td>300–400 kg</td><td>1 500–2 000 kg</td></tr><tr><td><strong>Fett / olja (rapsolja, konserverat ister/smör)</strong></td><td>12–18 L (roteras vart 1–2 år!)</td><td>120–180 L + 1 manuell oljepress</td><td>600–900 L + 2–3 oljepressar + rapsutsäde</td></tr><tr><td><strong>Joderat koksalt + grovt konserveringssalt</strong> <sup class="fn-ref"><a href="19-kallor.html#src-slv-jod" data-ref-tag="SLV-jod" title="[80] SLV-jod">[80]</a></sup></td><td>5–8 kg</td><td>50–80 kg</td><td>250–400 kg (inkl. hudgarvning &amp; boskap)</td></tr><tr><td><strong>Socker / honung</strong></td><td>10–15 kg</td><td>100–150 kg</td><td>500–750 kg (+ biodling!)</td></tr><tr><td><strong>Vattenrening</strong></td><td>1 hålfiberfilter (frostskyddat!), 2 L oparfym. Klorin / 200 g Ca(OCl)₂, stor kokgryta</td><td>4 filter + 2 kg Ca(OCl)₂ + 1 biosandfilter + 1 handdriven gårdspump/djupbrunnspump</td><td>10+ filter, 10 kg Ca(OCl)₂, 3–5 biosandfilter, 3+ manuella brunnspumpar + reservpackningar</td></tr><tr><td><strong>Fröäkta utsäde &amp; sättpotatis</strong></td><td>15–20 kg sättpotatis + fröbank (15 sorter)</td><td>150–250 kg sättpotatis + 10 kg ärt-/spannmålsutsäde + fröbank</td><td>1 000+ kg sättpotatis + 300–500 kg spannmåls-/klöver-/rapsutsäde</td></tr><tr><td><strong>Medicin, hygien &amp; syn</strong></td><td>1:a hjälpen, tourniquet, ORS-salter, sårtejp, termometer, tvål, <strong>2–3 reservglasögon</strong></td><td>3 traumasatser, 2 kg ORS-salter, tandvårds- &amp; förlossningssats (Hesperian), reservglasögon (+1 till +3), skyddsglasögon</td><td>By-sjukstuga: komplett förbands-/sutur-/förlossnings-/tandutdragningsutrustning, 10 kg ORS-salter, jordkällare för insulin/läkemedel <sup class="fn-ref"><a href="19-kallor.html#src-cochrane-insulin" data-ref-tag="Cochrane-insulin" title="[9] Cochrane-insulin">[9]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-fda-slep" data-ref-tag="FDA-SLEP" title="[16] FDA-SLEP">[16]</a></sup>, 30+ par läsglasögon</td></tr><tr><td><strong>Verktyg &amp; smide</strong></td><td>Yxa, bågsåg + 5 blad, kniv, brynsten, spade, grep, handkvarn, sy-/lappsats</td><td>4 yxor, 2 timmersvansar, lie + knackstäd, sågfil + skränktång, snickarsats, trampsymaskin, skomakarsats</td><td>Komplett <strong>bysmedja</strong> (städ, bälg, hammare, tänger), 20+ liar/spadar/yxor, 3–5 hand-/cykeldrivna spannmålskvarnar, snickeri, vävstol/spinnrockar</td></tr><tr><td><strong>Energi, värme &amp; brand</strong></td><td>8–12 m³t torr ved, 1–2 st <strong>6 kg pulversläckare 43A 233B C</strong> <sup class="fn-ref"><a href="19-kallor.html#src-msb-brand" data-ref-tag="MSB-brand" title="[39] MSB-brand">[39]</a></sup>, brandfilt, 100 W sol + LiFePO4 (inomhus!), vevradio P4</td><td>30–50 m³t ved, 4–6 pulversläckare, sotningsutrustning, 1–2 kW sol + LiFePO4 + 1 reserv-MPPT, 200 L HVO100/alkylat, 4 gasolflaskor</td><td>150–250 m³t ved, 15+ pulversläckare + branddamm/hinkkedja, 5–10 kW sol + reservväxelriktare + ev. mikrovattenkraft, 1 000 L HVO100/alkylat, kolmila</td></tr><tr><td><strong>Kommunikation &amp; transport</strong></td><td>Vevradio, PMR446, papperskartor 1:50 000, kompass, cykel + reservslangar, skidor</td><td>Jaktradio (155 MHz) / Meshtastic-noder, lastcyklar + kärror, pulkor, roddbåt</td><td><strong>HF NVIS-station</strong> (80/40 m) <sup class="fn-ref"><a href="19-kallor.html#src-nvis-prac" data-ref-tag="NVIS-prac" title="[53] NVIS-prac">[53]</a></sup> + Meshtastic-relä + fälttelefoner, cykelverkstad, båtar, 2–4 arbetshästar med vagn/kälke</td></tr></tbody></table></div>
+<h3 id="18-2-prioriterat-tryckt-referensbibliotek-maste-finnas-pa-pa">18.2 Prioriterat tryckt referensbibliotek (måste finnas på papper!)</h3>
+<p>Förvara i minst två brandskilda, torra byggnader. De viktigaste grundverken att ha utskrivna eller inbundna:</p>
+<ol><li><strong>Medicin &amp; förlossning:</strong> <em>Where There Is No Doctor</em>, <em>Where There Is No Dentist</em> <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-dentist" data-ref-tag="Hesperian-dentist" title="[23] Hesperian-dentist">[23]</a></sup> och <em>A Book for Midwives</em> <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-midwives" data-ref-tag="Hesperian-midwives" title="[24] Hesperian-midwives">[24]</a></sup> (Hesperian Health Guides — gjorda exakt för vård utan sjukhus). Komplettera med en svensk läkemedelsbok/FASS-utdrag och akut sår-/frakturhandbok.</li><li><strong>Odling, fröodling &amp; konservering:</strong> Nordisk handbok i ekologisk odling och växtföljd, <em>Fröodling</em> (fröäkta grönsaker), <em>NCHFP Complete Guide to Home Canning</em> <sup class="fn-ref"><a href="19-kallor.html#src-nchfp-konserv" data-ref-tag="NCHFP-konserv" title="[47] NCHFP-konserv">[47]</a></sup> samt klassisk svensk konserverings- och jordkällarmanual.</li><li><strong>Vatten, sanitet &amp; energi:</strong> <em>WHO Technical Notes on Drinking-Water, Sanitation and Hygiene in Emergencies</em> <sup class="fn-ref"><a href="19-kallor.html#src-who-tn13" data-ref-tag="WHO-TN13" title="[98] WHO-TN13">[98]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup>, CAWST <em>Biosand Filter Construction Manual</em> <sup class="fn-ref"><a href="19-kallor.html#src-cawst-bsf" data-ref-tag="CAWST-BSF" title="[5] CAWST-BSF">[5]</a></sup>, FAO <em>Wood Gas as Engine Fuel</em> och <em>Simple Technologies for Charcoal Making</em> <sup class="fn-ref"><a href="19-kallor.html#src-fao-mound" data-ref-tag="FAO-mound" title="[13] FAO-mound">[13]</a></sup>.</li><li><strong>Hantverk &amp; djurskötsel:</strong> Praktisk svensk smidesbok, timringshandbok, bok om garvning/skomakeri/textil, samt svensk handbok i självhushåll med får, getter, kor, häst och höns.</li><li><strong>Breda digitala arkiv (att skriva ut urval från i förväg):</strong> <em>Survivor Library</em> <sup class="fn-ref"><a href="19-kallor.html#src-survivorlib" data-ref-tag="SurvivorLib" title="[92] SurvivorLib">[92]</a></sup> och <em>The Appropriate Technology Library</em> <sup class="fn-ref"><a href="19-kallor.html#src-atl" data-ref-tag="ATL" title="[2] ATL">[2]</a></sup> samt tryckta topografiska kartor (Lantmäteriet 1:50 000) med aktuell magnetisk missvisning <sup class="fn-ref"><a href="19-kallor.html#src-lantm-teriet-missv" data-ref-tag="Lantmäteriet-missv" title="[32] Lantmäteriet-missv">[32]</a></sup>.</li></ol>
+<p>För digitalt kunskapsbevarande medan ström och datorer finns, se <a href="16-samhallsbyggnad-styre-ekonomi.html#16-7-offline-kunskapsarkiv-och-lokal-ai">16.7 Offline-kunskapsarkiv och lokal AI</a>: fem lager, nedladdningsplan från cirka 48 GB till cirka 350 GB, 3-2-1-lagring och en utskriven startpärm. <sup class="fn-ref"><a href="19-kallor.html#src-vakos-prepp" data-ref-tag="VAKOS-prepp" title="[103] VAKOS-prepp">[103]</a></sup></p>
+<h3 id="18-2b-de-tio-viktigaste-fardigheterna-att-lara-sig-i-forvag">18.2b De tio viktigaste färdigheterna att lära sig i förväg <span class="ep-badge ep-est">uppskattning</span></h3>
+<ol><li>Första hjälpen, sårrengöring och hantering av hypotermi.</li><li>Vattenrening (kokning, filtrering, klorering) och enkel sanitet.</li><li>Säker vedeldning, yx-/såghantering och skorstensvård.</li><li>Odling av potatis, kål och baljväxter samt frötagning.</li><li>Säker livsmedelskonservering (jordkällare, mjölksyrning, torkning, tryckkonservering).</li><li>Enkelt snickeri och husreparation utan elverktyg.</li><li>Cykelreparation och grundläggande mekanik.</li><li>Orientering med karta, kompass och stjärnhimmel.</li><li>Konfliktlösning, mötesledning och psykologisk första hjälpen.</li><li>Grundläggande sömnad, lagning av kläder och enkel tvåltillverkning.</li></ol>
+<hr/>
+<h3 id="18-3-de-15-vanligaste-och-dyraste-dodsfallorna">18.3 De 15 vanligaste och dyraste dödsfällorna</h3>
+<ol><li><strong>Kolmonoxidförgiftning (CO):</strong> Elda grill, gasolvärmare, generator eller stänga kakelugnsspjället innan all glöd slocknat dödar hela familjer i sömnen på en natt.</li><li><strong>Lagring av svensk Diesel B7 och E10-bensin:</strong> B7 förstörs av dieselbakterier inom ~1 år <sup class="fn-ref"><a href="19-kallor.html#src-qstar-diesel" data-ref-tag="Qstar-diesel" title="[61] Qstar-diesel">[61]</a></sup> och E10 får fasseparation inom månader — använd B0/HVO100, alkylatbensin och gasol!</li><li><strong>Laddning av LiFePO4-batterier under 0 °C:</strong> Ger permanent litiumplätering och förstör dyra batteribanker första svenska vintern <sup class="fn-ref"><a href="19-kallor.html#src-offgrid-lifepo4" data-ref-tag="OffGrid-LiFePO4" title="[55] OffGrid-LiFePO4">[55]</a></sup>.</li><li><strong>Eldrivna djupborrade brunnar utan manuell plan:</strong> Vanliga handdrivna sugpumpar klarar bara ~7–8 m sughöjd <sup class="fn-ref"><a href="19-kallor.html#src-dahl-pump" data-ref-tag="Dahl-pump" title="[10] Dahl-pump">[10]</a></sup>; utan djupbrunnshandpump är en 80-metersbrunn värdelös vid strömavbrott.</li><li><strong>Frysta hålfiberfilter:</strong> Ett enda frosttillfälle med vatten kvar i filtret spräcker membranet osynligt.</li><li><strong>Underdosering av svensk Klorin:</strong> Svensk Klorin Original ligger ofta på 3–5 % NaOCl <sup class="fn-ref"><a href="19-kallor.html#src-kemikaliegruppen" data-ref-tag="Kemikaliegruppen" title="[30] Kemikaliegruppen">[30]</a></sup> (inte amerikanska 5–9 %), och gammalt blekmedel tappar styrka efter 6–12 månader.</li><li><strong>Soteld och vatten i glödhet skorsten:</strong> Sur ved ger tjära; vatten i het murstock spränger skorstenen och bränner ner huset.</li><li><strong>Botulism i hemkonserver och gravad/rökt fisk:</strong> Kokning (100 °C) dödar inte <em>Clostridium botulinum</em>-sporer; lågsur mat kräver tryckkonservering och vakuumpackad rökt/gravad fisk tål inte &gt;4 °C <sup class="fn-ref"><a href="19-kallor.html#src-slv-botulism" data-ref-tag="SLV-botulism" title="[75] SLV-botulism">[75]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-nchfp-konserv" data-ref-tag="NCHFP-konserv" title="[47] NCHFP-konserv">[47]</a></sup>.</li><li><strong>Trikiner i otestat vildsvin/björn:</strong> Frysning är <em>osäker</em> i vildsvin; hela köttstycket måste upp till <strong>+68 °C</strong> <sup class="fn-ref"><a href="19-kallor.html#src-sva-trikin" data-ref-tag="SVA-trikin" title="[93] SVA-trikin">[93]</a></sup>.</li><li><strong>Fett-, D-vitamin-, C-vitamin- och jodbrist på vintern:</strong> Magert vilt + potatis utan fett, fisk/ägg, surkål/nypon och jod ger bristsjukdomar och struma <sup class="fn-ref"><a href="19-kallor.html#src-slv-jod" data-ref-tag="SLV-jod" title="[80] SLV-jod">[80]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-slv-dvit" data-ref-tag="SLV-Dvit" title="[78] SLV-Dvit">[78]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-l-kartidningen-jod" data-ref-tag="Läkartidningen-jod" title="[37] Läkartidningen-jod">[37]</a></sup>.</li><li><strong>Att planera skördar efter konventionella toppår:</strong> Utan konstgödsel sjunker skördarna 30–50 %+, och ett torkår eller potatisbladmögel kan halvera skörden igen <sup class="fn-ref"><a href="19-kallor.html#src-jbv-eko-2025" data-ref-tag="JBV-eko-2025" title="[27] JBV-eko-2025">[27]</a></sup>.</li><li><strong>För lite vinterfoder till boskap:</strong> En mjölkko eller arbetshäst kräver 0,6–1,2 ha slåttervall för 6–8 månaders svensk vinter — fuktigt hö på skullen kan dessutom självantända!</li><li><strong>F1-hybrider i fröbanken och glömda tvååringar:</strong> Ger dålig/ingen skörd år 2; morot, kål och kålrot måste övervintras i jordkällare för att ge frö.</li><li><strong>Att sakna glasögon, tandvårdsplan och barnmorskekunskap:</strong> En enkel tandböld, en förlorad glasögonbåge eller smutsiga händer vid förlossning blir livshotande utan förberedelse <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-dentist" data-ref-tag="Hesperian-dentist" title="[23] Hesperian-dentist">[23]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-midwives" data-ref-tag="Hesperian-midwives" title="[24] Hesperian-midwives">[24]</a></sup>.</li><li><strong>Att tro att man klarar sig helt ensam ("lone wolf"-myten):</strong> Ensamhet slutar vid första benbrottet, lunginflammationen eller sömnlösa vaktveckan. Samarbete i en organiserad by (Ostroms principer <sup class="fn-ref"><a href="19-kallor.html#src-ostrom-tufts" data-ref-tag="Ostrom-Tufts" title="[56] Ostrom-Tufts">[56]</a></sup>) är den starkaste överlevnadstekniken av alla.</li></ol>
+<h3 id="18-4-kvarvarande-osakerheter-och-arliga-kunskapsgranser">18.4 Kvarvarande osäkerheter och ärliga kunskapsgränser</h3>
+<ul><li><strong>Exakta lokala skördar utan konstgödsel och maskiner:</strong> Även med Jordbruksverkets färska ekologiska 2025-statistik <sup class="fn-ref"><a href="19-kallor.html#src-jbv-eko-2025" data-ref-tag="JBV-eko-2025" title="[27] JBV-eko-2025">[27]</a></sup> bygger eko-jordbruk i dag fortfarande på dieseltraktorer, modernt utsäde och godkända tillskott. Verkliga skördar vid ren hand- eller hästdrift i ett visst svenskt mikroklimat kan variera kraftigt <span class="ep-badge ep-gen">osäkert</span> — planera alltid med minst 30–50 % marginal och 1 års buffertlager.</li><li><strong>Långsiktig kärnkrafts- och Seveso-utveckling vid okontrollerad kollaps:</strong> Hur svenska reaktorer och kemikalieanläggningar hanteras under en kris beror helt på om nedstängning sker ordnat eller plötsligt <span class="ep-badge ep-gen">osäkert</span>.</li><li><strong>Exakta procenthalter i enskilda hushållsprodukter:</strong> Sammansättningen i t.ex. svensk Klorin kan ändras mellan batcher och produktvarianter — läs alltid etiketten på den faktiska flaskan <sup class="fn-ref"><a href="19-kallor.html#src-kemikaliegruppen" data-ref-tag="Kemikaliegruppen" title="[30] Kemikaliegruppen">[30]</a></sup>.</li><li><strong>WHO:s fulltext-PDF:er som gav timeout:</strong> WHO:s egna webbservrar för <em>Psychological First Aid</em> och vissa sanitetsguider svarade långsamt vid hämtning; kärnmodellerna har i stället verifierats mot IFRC Global First Aid Reference Centre <sup class="fn-ref"><a href="19-kallor.html#src-gfac-pfa" data-ref-tag="GFAC-PFA" title="[20] GFAC-PFA">[20]</a></sup>, WHO Technical Notes 13–14 <sup class="fn-ref"><a href="19-kallor.html#src-who-tn13" data-ref-tag="WHO-TN13" title="[98] WHO-TN13">[98]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup> och WikEM/WHO ORS <sup class="fn-ref"><a href="19-kallor.html#src-wikem-ors" data-ref-tag="WikEM-ORS" title="[101] WikEM-ORS">[101]</a></sup>.</li></ul>
+<hr/>
+
+<section id="sec-nodkort" class="emergency-card" aria-label="Utskriftsvänligt snabbreferensblad">
+  <div class="emergency-card-head">
+    <h3>18.5 Snabbreferensblad / Nödkort (kritiska gränser &amp; doseringar)</h3>
+    <button type="button" id="btn-print-emergency" class="emergency-print-btn">🖨 Skriv ut nödkort</button>
+  </div>
+  <div class="emergency-grid">
+    <div class="em-tile">
+      <h4>Vattenrening &amp; svensk Klorin</h4>
+      <ul>
+        <li><strong>Kokning:</strong> 1 min rullande kokning (3 min &gt;2 000 m höjd).</li>
+        <li><strong>Svensk Klorin Original (3–5 % NaOCl, oparfymerad):</strong> Klarvatten ca <strong>3–4 droppar/L</strong> (grumligt filtrerat vatten: dubbel dos); låt stå <strong>30 min</strong> (ska lukta svagt klor).</li>
+        <li><strong>SODIS:</strong> Klar PET-flaska i direkt sol 6 h (2 dygn vid moln).</li>
+        <li><strong>Sugpump max sughöjd:</strong> ~<strong>7–8 m</strong> (djupare kräver djupbrunnspump).</li>
+      </ul>
+    </div>
+    <div class="em-tile">
+      <h4>WHO Vätskeersättning (ORS 245 mOsm/L)</h4>
+      <ul>
+        <li><strong>Exakt formel per 1 L rent vatten:</strong> <code>2,6 g</code> NaCl + <code>2,9 g</code> trinatriumcitrat + <code>1,5 g</code> KCl + <code>13,5 g</code> glukos.</li>
+        <li><strong>Nöd-ORS (hemma):</strong> <strong>1 L</strong> kokt/rent vatten + <strong>½ tsk (~2,5–3 g) salt</strong> + <strong>6 tsk (~25–30 g) socker</strong>. Ska smaka <em>mindre salt än tårar</em>.</li>
+      </ul>
+    </div>
+    <div class="em-tile">
+      <h4>Livsmedel, mjölk &amp; trikiner</h4>
+      <ul>
+        <li><strong>Mjölkpastörisering:</strong> <strong>+72 °C i 15 s</strong> eller <strong>+63 °C i 30 min</strong> (kyl snabbt).</li>
+        <li><strong>Trikingräns (vildsvin/björn/tamgris):</strong> Minst <strong>+68 °C</strong> kärntemperatur i hela köttet (frysning dödar <em>inte</em> alla nordiska trikinarter!).</li>
+        <li><strong>Surkål (mjölksyrning):</strong> <strong>2–2,5 %</strong> salt i vikt (20–25 g salt per kg kål).</li>
+        <li><strong>Botulismrisk:</strong> Kött, fisk, bönor och rotfrukter på burk kräver <strong>tryckkonservering (+116–121 °C)</strong> — aldrig enbart vattenbad!</li>
+      </ul>
+    </div>
+    <div class="em-tile">
+      <h4>Jordkällare, tjäle &amp; djurvatten</h4>
+      <ul>
+        <li><strong>Potatis:</strong> <strong>3–4 °C</strong>, 90–95 % RF, helt mörkt.</li>
+        <li><strong>Morot/vitkål/kålrot:</strong> <strong>0–2 °C</strong>, 95–100 % RF (fuktig sand).</li>
+        <li><strong>Lök/pumpa/torkade bönor:</strong> Svalt och <strong>torrt</strong> (60–70 % RF) — ej i fuktig jordkällare.</li>
+        <li><strong>Frostfritt djup (tjäle):</strong> Skåne ~1,1 m · Mellansverige ~1,6–1,8 m · Norrland 2,2–2,5+ m.</li>
+        <li><strong>Djurvatten/dygn:</strong> Fjällko 80–100 L · Häst 40–60 L · Get/får 5–8 L · Höna 0,3–0,4 L.</li>
+      </ul>
+    </div>
+    <div class="em-tile">
+      <h4>Energi, batterier &amp; bränsle</h4>
+      <ul>
+        <li><strong>LiFePO4-batterier:</strong> <strong>LADDA ALDRIG UNDER 0 °C</strong> (irreversibel litiumplätering).</li>
+        <li><strong>Blysyra i kyla:</strong> Tål laddning ned till −20 °C vid låg ström (≤0,3C).</li>
+        <li><strong>Ved:</strong> Torka till <strong>&lt;20 % fukthalt</strong> (6–24 mån under tak). Björk ~1 700 kWh/m³t.</li>
+        <li><strong>Långtidsbränsle:</strong> Blankdiesel B0 / HVO100 (3–5+ år), Alkylatbensin (3–5 år), Gasol (10–30+ år). <em>Undvik</em> Diesel B7 (&lt;1 år) &amp; E10.</li>
+      </ul>
+    </div>
+    <div class="em-tile">
+      <h4>Akutmedicin, strålning &amp; brand</h4>
+      <ul>
+        <li><strong>Insulin (Cochrane 2023):</strong> Oöppnat humant insulin tål ≤25 °C upp till <strong>6 mån</strong>, ≤37 °C upp till <strong>2 mån</strong> (får ej frysa!).</li>
+        <li><strong>PFA (psykisk första hjälpen):</strong> <strong>Se – Lyssna – Länka</strong> (IFRC).</li>
+        <li><strong>Kärnkraftsolycka (SSM):</strong> Gå in, stäng fönster/ventilation, lyssna på P4. Jodtabletter främst för <strong>≤40 år, gravida &amp; ammande</strong> (endast på myndighetsuppmaning).</li>
+        <li><strong>Brandskydd:</strong> Minst <strong>6 kg pulver (43A 233B C)</strong> + brandfilt + sotningsverktyg.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="17-arshjul-fasplan-checklistor.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">17. Svenskt årshjul, fasplan &amp; checklistor</span></a>
+          <a class="pager-link pager-next" href="20-bugout-bag.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">20. Nödryggsäck (Bug-Out Bag)</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>17. Svenskt årshjul, fasplan &amp; checklistor — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#17-1-svenskt-arshjul-for-en-sjalvforsorjande-gard-by-zon-2-4">17.1 Svenskt årshjul för en självförsörjande gård/by (zon 2–4, anpassa ±2–3 veckor söder/norr)</a></li><li class="toc-item"><a class="toc-link" href="#17-2-langsiktig-fasplan-fran-timme-0-till-generation-3">17.2 Långsiktig fasplan: från timme 0 till generation 3</a></li><li class="toc-item"><a class="toc-link" href="#17-3-tidslinje-for-ateruppbyggnad-ar-2-ar-5-ar-10-och-ar-25">17.3 Tidslinje för återuppbyggnad: År 2, År 5, År 10 och År 25</a></li><li class="toc-item"><a class="toc-link" href="#17-4-interaktiva-prioriterade-checklistor">17.4 Interaktiva prioriterade checklistor</a></li><li class="toc-item"><a class="toc-link" href="#forsta-72-timmarna">Första 72 timmarna</a></li><li class="toc-item"><a class="toc-link" href="#forsta-manaden">Första månaden</a></li><li class="toc-item"><a class="toc-link" href="#forsta-aret">Första året</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="current-article">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 17 / 19</span>
+          <span>~1 344 ord</span>
+          <span>·</span>
+          <span>ca 6 min läsning</span>
+        </div>
+        <h1 class="article-title">17. Svenskt årshjul (månad för månad) och långsiktig fasplan</h1>
+        <p class="article-subtitle">12-månaders nordiskt årshjul med arbetstoppar, fasplan timme 0 till gen 3 och checklistor.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 17 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 344 ord (ca 6 min)</td></tr>
+            <tr><th>Avsnitt</th><td>7 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Interaktivt årshjul, Checklistor</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>I ett nordiskt självhushåll styr inte klockan utan <strong>årstiderna</strong>. Missar du vårsådden i maj eller höskörden i juli kan inget arbete i november reparera skadan.</p>
+
+<div class="wiki-widget" id="widget-arshjul">
+  <div class="widget-head">
+    <div>
+      <h3 class="widget-title">Interaktivt svenskt årshjul (12 månader, zon 2–4)</h3>
+      <p class="widget-sub">Klicka på en månad i hjulet eller raden nedan. Röda markeringar visar årets två arbetstoppar.</p>
+    </div>
+    <div class="btn-group" id="wheel-month-pills" role="group" aria-label="Välj månad"></div>
+  </div>
+  <div class="widget-body">
+    <div class="wheel-layout">
+      <div class="wheel-svg-wrap">
+        <svg id="arshjul-svg" viewBox="0 0 300 300" role="img" aria-label="Interaktivt 12-månaders svenskt årshjul"></svg>
+      </div>
+      <div class="wheel-panel" id="wheel-detail"></div>
+    </div>
+  </div>
+</div>
+
+<h3 id="17-1-svenskt-arshjul-for-en-sjalvforsorjande-gard-by-zon-2-4">17.1 Svenskt årshjul för en självförsörjande gård/by (zon 2–4, anpassa ±2–3 veckor söder/norr) <span class="ep-badge ep-est">uppskattning</span></h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Månad</th><th>Värme, skog &amp; underhåll</th><th>Odling &amp; lager</th><th>Djur, fiske &amp; jakt</th><th>Samhälle &amp; beredskap</th></tr></thead><tbody><tr><td><strong>Januari</strong></td><td><strong>Timmer- och vedfällning</strong> i skogen (låg savhalt, bra kälkföre). Elda effektivt, sota skorstenen.</td><td>Kontrollera jordkällaren varje vecka (frost? röta? råttor?). Grodda ärter/frön inomhus för C-vitamin.</td><td>Isfiske (abborre, gädda, sik). Utfodring av djur; kontrollera vattenhål/is.</td><td><strong>Vinterskola</strong> för barnen. Laga kläder, sticka ull, garva höstens hudar, smide inomhus.</td></tr><tr><td><strong>Februari</strong></td><td>Fortsatt timmer-/vedkörning på snöföre innan skaren/tövädret. Slipa yxor, sågar och lieblad.</td><td>Inventera utsäde och gör <strong>groningstest</strong> på gamla frön (fuktigt papper). Planera årets 6-åriga växtföljd.</td><td>Fortsatt isfiske. Förbered lammning/killing/kalvning (rena boxar, extra strö).</td><td>Vinterskola. Byns vinterstämma: revidera avräkningsboken och byt överskottsvaror på vinterföre.</td></tr><tr><td><strong>Mars</strong></td><td><strong>Klyv och stapla all ved</strong> för <em>nästa</em> års vinter så den får hela vårsolens och sommarvindens torktid!</td><td><strong>Förgro sättpotatis</strong> ljust och svalt inomhus. Förkultivera kål, purjolök och lök i varmbänk/fönster.</td><td>Lammning/killing börjar ofta. Sista säkra isfisket — varning för våris!</td><td>Inspektera tak, hängrännor och dräneringsdiken före snösmältningen.</td></tr><tr><td><strong>April</strong></td><td>Tappa <strong>björksav</strong> (socker/mineraler). Rensa vägdiken och reparera tjälskador på vägar och stängsel.</td><td>Sprid välbrunnen stallgödsel/kompost. <strong>Så vårspannmål (havre/korn), ärter, åkerbönor, morot, palsternacka och lök</strong> så fort jorden reder sig.</td><td><strong>Vårlekfiske</strong> när isen går (gädda, abborre, mört — torka och salta överskott!). Släpp ut höns fritt.</td><td>Kontrollera brunnar och vattenkvalitet efter snösmältning (högst risk för ytvattenläckage!).</td></tr><tr><td><strong>Maj</strong></td><td>Kalka/laga murverk och fasader. Samla nässlor, kirskål och granskott (tidiga vitaminer!).</td><td><strong>Sätt potatis</strong> (när jordtemp &gt;7–8 °C), plantera ut kål (täck med nät mot kålmal!), så rödbeta, kålrot, lin och bönor (efter sista frost).</td><td>Släpp djur på <strong>sommarbete</strong> (rotera fållor!). Klipp får (tvätta och torka ullen i vårsolen).</td><td>Byns vårstämma: organisera gemensamma arbetslag för sommarens slåtter.</td></tr><tr><td><strong>Juni</strong></td><td><strong>HUVUDSLÅTTER (höskörd)</strong> när gräset/klövern blommar — hässja direkt vid osäkert väder!</td><td><strong>Kupa potatis</strong>, rensa ogräs intensivt (viktigaste ogräsmånaden!), gödselvattna med utspädd urin (1:10).</td><td>Fiske med mjärdar och nät. Binas svärmningssäsong (om biodling finns).</td><td>Kontrollera höskullen för värmeutveckling (brandrisk!).</td></tr><tr><td><strong>Juli</strong></td><td>Fortsatt höskörd + <strong>lövtäkt</strong> (torka lövkärvar av björk/sälg/asp till får och getter).</td><td>Bevaka <strong>potatisbladmögel</strong> dagligen! Skörda tidig potatis, bär (svarta vinbär, hallon, blåbär — torka!).</td><td>Mjölkning och <strong>ystning/smörkärning</strong> (lagra hårdost och saltat smör för vintern!).</td><td>Salt- och fjärrhandelsexpeditioner (båt/cykel/vagn) medan vägar och vatten är lätta.</td></tr><tr><td><strong>Augusti</strong></td><td>Skörda <strong>höstspannmål (råg, vete)</strong>, vårspannmål och oljeväxter (raps) med lie/skära — torka i skylar!</td><td>Slå av potatisblast vid bladmögel. Samla <strong>fröäkta utsäde</strong> från årets bästa plantor! Så <strong>höstråg/höstvete</strong> (slutet aug–sep).</td><td>Skörda svamp och bär (lingon, nypon, havtorn — torka!). Tröska och rensa säd.</td><td>Sota alla skorstenar och kontrollera eldstäder inför hösten!</td></tr><tr><td><strong>September</strong></td><td><strong>POTATISUPPTAGNING</strong> (torrt väder, låt knölarna lufttorka före inläggning i jordkällare!).</td><td>Skörda rotfrukter, kål, äpplen, pumpor och bönor. <strong>Mjölksyra surkål</strong> och lägg in rotfrukter i fuktig sand.</td><td><strong>Höstfiske</strong> (sik, strömming/sill — salta och kallrök!). Höstjakt inleds (OBS trikiner +68 °C!).</td><td>Inventera hela vinterns kaloribudget: hur många djur räcker höet till?</td></tr><tr><td><strong>Oktober</strong></td><td><strong>Höstplöjning/grävning</strong> av åkrar (tjälen luckrar sedan jorden till våren!). Täck känsliga vattenrör.</td><td>Sista skörd av grönkål/kålrot. Välj ut och lagra <strong>tvååriga fröplantor</strong> (morot, kålrot, kål) i jordkällaren.</td><td><strong>Höstslakt</strong> av överskottsgrisar, lamm och utslagskor (kall luft underlättar slakthygien!). Salta, rök och koka ister/talg.</td><td>Höststämma: fastställ vinterransoner, vedfördelning och vaktschema.</td></tr><tr><td><strong>November</strong></td><td>Töm sommarvattenledningar (frostskydd!). Bär in ved i torkade förråd nära huset.</td><td>Kontrollera temperatur (+2–5 °C) och luftfuktighet i jordkällaren.</td><td>Alla djur inne på vinterfoder. Tillverka <strong>tvål</strong> av slakttalg och sparad lövträaska!</td><td><strong>Vinterskolan startar.</strong> Inomhushantverk: karda, spinna, väva, laga seldon och skor.</td></tr><tr><td><strong>December</strong></td><td>Lugnaste utomhusmånaden (kortast dagsljus). Planera vinterns skogsuttag; håll vaksam brandkontroll vid intensiv eldning.</td><td>Ät lagrat fett, fisk, ägg, surkål, nypon och potatis för att mota D- och C-vitaminbrist!</td><td>Kolmila / träkolsbränning på snötäckt mark (låg skogsbrandrisk!).</td><td>Midvinterfirande och gemensamma måltider — avgörande för psykisk hälsa och sammanhållning!</td></tr></tbody></table></div>
+<h3 id="17-2-langsiktig-fasplan-fran-timme-0-till-generation-3">17.2 Långsiktig fasplan: från timme 0 till generation 3</h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Fas</th><th>Huvudmål</th><th>Konkreta milstolpar som måste vara klara innan fasen slutar</th></tr></thead><tbody><tr><td><strong>Fas 1: Akut överlevnad (0–72 h)</strong></td><td>Överleva utan skador, kyla, uttorkning eller CO-förgiftning</td><td>Vatten tappat, varmzon upprättad, P4 avlyssnad, beslut stanna/evakuera fattat, omedelbara risker (brand/Seveso/SSM) bedömda</td></tr><tr><td><strong>Fas 2: Stabilisering (dygn 4–30)</strong></td><td>Förhindra diarréepidemier, svält och kaos</td><td>Fungerande latrin (WHO TN14), daglig vattenrening, ransonering igång, kontakt och vaktschema med 5–15 grannhushåll, första "urban mining"-inventering av medicin/salt/utsäde</td></tr><tr><td><strong>Fas 3: Första året (månad 2–12)</strong></td><td>Klara första vintern och säkra år-2-skörden</td><td>Minst 10–15 m³t torr ved kluven för nästa vinter, jordkällare fungerande, första potatis-/ärt-/spannmålsskörden i hus, 10–15 % utsäde sparat, handpump/brunn säkrad, tryckt referensbibliotek på plats</td></tr><tr><td><strong>Fas 4: Omställning (år 2–5)</strong></td><td>Överleva när fossila bränslen, reservdelar och apotekslager tar slut</td><td>6-årig växtföljd i drift, boskap (höns, får/get, ev. ko/häst) med säkrad vinterfoderareal, biosandfilter och urinseparering i drift, bysmedja och träkolsmila aktiva, bystadga och avräkningsbok etablerade</td></tr><tr><td><strong>Fas 5: Konsolidering (år 5–20)</strong></td><td>Ersätta förbrukad modern teknik med förnybar lokal produktion</td><td>Gengas eller dragdjur för tunga arbeten, egen textiltillverkning (ull/lin), garvning och skomakeri, lokal kalk- och tegelproduktion, mikrovattenkraft/sol-DC med reservregulatorer, regional handel (salt/järn) via båt/vagn</td></tr><tr><td><strong>Fas 6: Flergeneration (år 20–50+)</strong></td><td>Undvika kunskapsförlust och institutionellt förfall</td><td>Generation 2 fullt läskunnig och upplärd i alla nyckelskrån (smed, barnmorska, timmerman, agronomi), dubbla analoga arkiv på hållbart papper, federalt samarbete mellan grannbyar (Ostrom princip 8)</td></tr></tbody></table></div>
+<hr/>
+<h3 id="17-3-tidslinje-for-ateruppbyggnad-ar-2-ar-5-ar-10-och-ar-25">17.3 Tidslinje för återuppbyggnad: År 2, År 5, År 10 och År 25 <span class="ep-badge ep-est">uppskattning</span></h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Fas</th><th>Mål och milstolpar</th><th>Största risken i fasen</th></tr></thead><tbody><tr><td><strong>År 2–3: Stabilisering</strong></td><td>Egen fröbank etablerad (inkl. tvååriga grödor), höns + kaniner + getter/får i drift, full 4-årig växtföljd, 1 års reservved alltid på tork, fast byteshandel med grannbyar.</td><td>Slitna verktyg/däck, slut på bensin/diesel, foderbrist efter ett dåligt väderår.</td></tr><tr><td><strong>År 4–7: Överskott och hantverk</strong></td><td>Mjölkko och dragkraft (häst/oxar) i byalaget, fungerande bysmedja, garveri och ullberedning, vattenkraft eller vind/sol för basel, lokal sjukstuga och skola för barnen.</td><td>Förlust av specialistkompetens, jordutarmning om gödselkretsloppet brister, konflikter om betesmark och skog.</td></tr><tr><td><strong>År 8–15: Infrastruktur och nätverk</strong></td><td>Regional handel (salt, järn, avelsdjur, utsäde, textilier), underhåll av broar/grusvägar, kalkbränning och tegelreparation, regionalt radionät (NVIS) och gemensam rättsordning.</td><td>Sjukdomsutbrott vid ökad handel/rörlighet, resurskonflikter mellan byar.</td></tr><tr><td><strong>År 15–25+: Generation 2 tar över</strong></td><td>Lärlingar tar över smide, jordbruk, medicin och styre; lokalt arkiv på lumppapper kopierat till minst tre byar; stabil befolkning anpassad efter markens bärkraft.</td><td>Kunskapsförlust i skiftet mellan den generation som minns det gamla samhället och den som växt upp efter kollapsen.</td></tr></tbody></table></div>
+<h3 id="17-4-interaktiva-prioriterade-checklistor">17.4 Interaktiva prioriterade checklistor</h3>
+<h3 id="forsta-72-timmarna">Första 72 timmarna</h3>
+<div class="checklist-box"><div class="checklist-head"><span class="cl-count">0 / 8 klara</span><button type="button" class="seg-btn cl-reset" style="padding:3px 9px;font-size:0.75rem;">Nollställ</button></div><ul class="checklist-items"><li><input type="checkbox" id="cl-1-1"/><label for="cl-1-1">Kontrollera skador, mediciner och gruppens sammansättning.</label></li><li><input type="checkbox" id="cl-1-2"/><label for="cl-1-2">Fyll alla rena kärl med kranvatten innan trycket försvinner (mål: 3–5 L/person/dygn kortsiktigt) <sup class="fn-ref"><a href="19-kallor.html#src-msb-vatten" data-ref-tag="MSB-vatten" title="[45] MSB-vatten">[45]</a></sup>.</label></li><li><input type="checkbox" id="cl-1-3"/><label for="cl-1-3">Säkra ett uppvärmt rum, täta drag, lägg ut mattor och ta fram ullkläder/sovsäckar <sup class="fn-ref"><a href="19-kallor.html#src-msb-varme" data-ref-tag="MSB-varme" title="[44] MSB-varme">[44]</a></sup>.</label></li><li><input type="checkbox" id="cl-1-4"/><label for="cl-1-4">Inventera mat (ät färskvaror först), bränsle, verktyg och husapotek <sup class="fn-ref"><a href="19-kallor.html#src-msb-grund" data-ref-tag="MSB-grund" title="[40] MSB-grund">[40]</a></sup>.</label></li><li><input type="checkbox" id="cl-1-5"/><label for="cl-1-5">Upprätta provisorisk latrin minst 6 m från bostad och nedströms från vatten <sup class="fn-ref"><a href="19-kallor.html#src-who-tn13" data-ref-tag="WHO-TN13" title="[98] WHO-TN13">[98]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup>.</label></li><li><input type="checkbox" id="cl-1-6"/><label for="cl-1-6">Lyssna på P4 på batteri-/vevradio och ta fram papperskartor <sup class="fn-ref"><a href="19-kallor.html#src-msb-komm" data-ref-tag="MSB-komm" title="[42] MSB-komm">[42]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-ready-kit" data-ref-tag="Ready-kit" title="[62] Ready-kit">[62]</a></sup>.</label></li><li><input type="checkbox" id="cl-1-7"/><label for="cl-1-7">Fördela roller och starta enkelt vaktschema.</label></li><li><input type="checkbox" id="cl-1-8"/><label for="cl-1-8">Besluta lugnt om ni stannar eller flyttar till en bättre plats.</label></li></ul></div>
+<h3 id="forsta-manaden">Första månaden</h3>
+<div class="checklist-box"><div class="checklist-head"><span class="cl-count">0 / 8 klara</span><button type="button" class="seg-btn cl-reset" style="padding:3px 9px;font-size:0.75rem;">Nollställ</button></div><ul class="checklist-items"><li><input type="checkbox" id="cl-2-1"/><label for="cl-2-1">Etablera säker vattenkälla + rutin för kokning/filtrering (mål: 7,5–15 L/person/dygn) <sup class="fn-ref"><a href="19-kallor.html#src-sphere" data-ref-tag="Sphere" title="[88] Sphere">[88]</a></sup>.</label></li><li><input type="checkbox" id="cl-2-2"/><label for="cl-2-2">Bygg djupare latrin och fast handtvättsstation med tvål <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup>.</label></li><li><input type="checkbox" id="cl-2-3"/><label for="cl-2-3">Säkra vedförråd för kommande vinter och rensa/kontrollera skorstenar.</label></li><li><input type="checkbox" id="cl-2-4"/><label for="cl-2-4">Säkra boendet (reparationer, isolering, larm, två utgångar).</label></li><li><input type="checkbox" id="cl-2-5"/><label for="cl-2-5">Rensa och inventera odlingsmark, fröer och verktyg i närområdet.</label></li><li><input type="checkbox" id="cl-2-6"/><label for="cl-2-6">Skriv ned gruppens grundregler, ransonering och konfliktlösning tillsammans <sup class="fn-ref"><a href="19-kallor.html#src-ostrom-tufts" data-ref-tag="Ostrom-Tufts" title="[56] Ostrom-Tufts">[56]</a></sup>.</label></li><li><input type="checkbox" id="cl-2-7"/><label for="cl-2-7">Samla tryckta manualer och böcker innan fukt och bränder förstör dem.</label></li><li><input type="checkbox" id="cl-2-8"/><label for="cl-2-8">Kartlägg grannar försiktigt och bygg en plan för säker kontakt.</label></li></ul></div>
+<h3 id="forsta-aret">Första året</h3>
+<div class="checklist-box"><div class="checklist-head"><span class="cl-count">0 / 8 klara</span><button type="button" class="seg-btn cl-reset" style="padding:3px 9px;font-size:0.75rem;">Nollställ</button></div><ul class="checklist-items"><li><input type="checkbox" id="cl-3-1"/><label for="cl-3-1">Genomför första fulla odlingssäsongen med fokus på kalorier (potatis, spannmål, rotfrukter) och protein (ärtor, bönor).</label></li><li><input type="checkbox" id="cl-3-2"/><label for="cl-3-2">Konservera och lagra vinterns mat i jordkällare, genom mjölksyrning, torkning och korrekt tryckkonservering <sup class="fn-ref"><a href="19-kallor.html#src-umaine-lagring" data-ref-tag="UMaine-lagring" title="[95] UMaine-lagring">[95]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-nchfp-surk-l" data-ref-tag="NCHFP-surkål" title="[48] NCHFP-surkål">[48]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-cdc-botulism" data-ref-tag="CDC-botulism" title="[6] CDC-botulism">[6]</a></sup>.</label></li><li><input type="checkbox" id="cl-3-3"/><label for="cl-3-3">Spara, torka och märk öppet pollinerade fröer för år 2 <sup class="fn-ref"><a href="19-kallor.html#src-uc-fro" data-ref-tag="UC-fro" title="[94] UC-fro">[94]</a></sup>.</label></li><li><input type="checkbox" id="cl-3-4"/><label for="cl-3-4">Starta enkel djurhållning (t.ex. höns eller getter) om foder och skydd finns.</label></li><li><input type="checkbox" id="cl-3-5"/><label for="cl-3-5">Inrätta gemensam verkstad (snickeri, cykelreparation, enkel smedja med träkol).</label></li><li><input type="checkbox" id="cl-3-6"/><label for="cl-3-6">Starta undervisning för barn och korsutbildning av vuxna.</label></li><li><input type="checkbox" id="cl-3-7"/><label for="cl-3-7">Etablera regelbunden handel och avtal med minst en granngrupp.</label></li><li><input type="checkbox" id="cl-3-8"/><label for="cl-3-8">Skapa rutiner för långsiktig vård, förlossning, karantän och begravning.</label></li></ul></div>
+<hr/>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="16-samhallsbyggnad-styre-ekonomi.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">16. Samhällsbyggnad, styre &amp; ekonomi</span></a>
+          <a class="pager-link pager-next" href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">18. Lagerlistor, dödsfällor &amp; nödkort</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

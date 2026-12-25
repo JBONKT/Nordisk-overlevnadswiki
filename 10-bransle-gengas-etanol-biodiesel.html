@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>10. Bränsle, gengas &amp; kolning — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#10-1-lagring-av-fossila-och-fornybara-branslen-i-sverige">10.1 Lagring av fossila och förnybara bränslen i Sverige</a></li><li class="toc-item"><a class="toc-link" href="#10-2-gengas-tragas-den-mest-beprovade-svenska-krismetoden">10.2 Gengas (trägas) — den mest beprövade svenska krismetoden</a></li><li class="toc-item"><a class="toc-link" href="#10-2b-gengas-i-praktiken-rening-tjara-underhall-och-rackvidd">10.2b Gengas i praktiken: rening, tjära, underhåll och räckvidd</a></li><li class="toc-item"><a class="toc-link" href="#10-3-etanol-jasning-och-destillation-och-metanolvarningen">10.3 Etanol (jäsning och destillation) — och metanolvarningen</a></li><li class="toc-item"><a class="toc-link" href="#10-4-biodiesel-kontra-ren-vegetabilisk-olja-svo-och-biogas">10.4 Biodiesel kontra ren vegetabilisk olja (SVO) och biogas</a></li><li class="toc-item"><a class="toc-link" href="#10-5-trakol-for-smide-matlagning-och-renare-gengas">10.5 Träkol (för smide, matlagning och renare gengas)</a></li><li class="toc-item"><a class="toc-link" href="#10-6-kan-man-gora-riktig-bensin-smaskaligt">10.6 Kan man göra &quot;riktig bensin&quot; småskaligt?</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="current-article">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 10 / 19</span>
+          <span>~1 265 ord</span>
+          <span>·</span>
+          <span>ca 6 min läsning</span>
+        </div>
+        <h1 class="article-title">10. Bränsle: lagring, gengas, etanol, biodiesel, biogas, träkol och gränserna för "bensin"</h1>
+        <p class="article-subtitle">Diesel B7 vs B0/HVO100, E10/alkylat/gasol, gengas i praktiken, etanol, biodiesel och träkol.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 10 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 265 ord (ca 6 min)</td></tr>
+            <tr><th>Avsnitt</th><td>7 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Graf: Bränslelagring, SVG: Gengas</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Modernt flytande bränsle är en färskvara. Inom 6–24 månader efter att raffinaderierna stannar blir lagrat fordonsbränsle i vanliga tankar obrukbart om det inte valts och behandlats rätt från början.</p>
+<h3 id="10-1-lagring-av-fossila-och-fornybara-branslen-i-sverige">10.1 Lagring av fossila och förnybara bränslen i Sverige</h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Bränsletyp</th><th>Realistisk lagringstid i tät, full, sval dunk/tank</th><th>Vad som förstör det i Sverige</th><th>Rekommendation för kris</th></tr></thead><tbody><tr><td><strong>Svensk standarddiesel B7 (EN 590)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-qstar-diesel" data-ref-tag="Qstar-diesel" title="[61] Qstar-diesel">[61]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-fuelservice-diesel" data-ref-tag="FuelService-diesel" title="[18] FuelService-diesel">[18]</a></sup></td><td><strong>Max ~1 år</strong> (ofta kortare i halvfull tank!)</td><td>Innehåller upp till 7 % <strong>RME/FAME</strong> (biologiskt, vattenkänsligt). Kondensvatten i tanken ger tillväxt av <strong>dieselbakterier ("dieselpest")</strong> som bildar slem och täpper igen filter och insprutning <sup class="fn-ref"><a href="19-kallor.html#src-qstar-diesel" data-ref-tag="Qstar-diesel" title="[61] Qstar-diesel">[61]</a></sup>.</td><td><strong>Lagra INTE vanlig B7 för långtidsberedskap!</strong></td></tr><tr><td><strong>Blankdiesel (B0) eller HVO100</strong> <sup class="fn-ref"><a href="19-kallor.html#src-qstar-diesel" data-ref-tag="Qstar-diesel" title="[61] Qstar-diesel">[61]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-fuelservice-diesel" data-ref-tag="FuelService-diesel" title="[18] FuelService-diesel">[18]</a></sup></td><td><strong>3–5+ år</strong> (HVO100 mycket lagringsstabil, låg vattenkänslighet)</td><td>Oxidation på mycket lång sikt; kondensvatten i halvfull tank</td><td><strong>Förstahandsval för långtidslagring av diesel</strong> till traktor/elverk (förvara i mörka, fyllda metall-/HDPE-fat, dränera vatten regelbundet)</td></tr><tr><td><strong>Svensk 95-oktan (E10)</strong> <span class="ep-badge ep-gen">allmän kemi</span></td><td><strong>3–6 månader</strong> (med stabilisator ~1 år)</td><td>Innehåller upp till 10 % etanol som suger åt sig vatten ur luften → <strong>fasseparation</strong> (vatten + etanol sjunker till botten, skapar korrosion och motorskador), samt hartsbildning som sätter igen förgasare</td><td>Använd upp först; lagra aldrig länge i småmotorer</td></tr><tr><td><strong>Alkylatbensin (4-takt / 2-takt)</strong> <span class="ep-badge ep-gen">allmän teknik</span></td><td><strong>3–5 år</strong> i obruten/tät dunk</td><td>Mycket ren, nästan fri från aromater, olefiner och etanol</td><td><strong>Bästa bensinen att lagra</strong> för motorsåg, röjsåg och reservkraft!</td></tr><tr><td><strong>Gasol (propan/butan i stål-/kompositflaska)</strong> <span class="ep-badge ep-gen">allmän kemi</span></td><td><strong>Nästintill obegränsad (10–30+ år)</strong> så länge flaskan/ventilen inte rostar</td><td>Rost på stålflaska, torkade gummipackningar i regulator/slang</td><td><strong>Överlägset för matlagning, lödning och nödvärme</strong> — lagra extra slangar och regulatorer!</td></tr></tbody></table></div>
+
+<figure class="wiki-figure" id="fig-fuel-storage">
+  <svg viewBox="0 0 820 260" role="img" aria-label="Lagringsstabilitet för bränslen i Sverige">
+    <text x="20" y="26" font-size="14" font-weight="700" fill="var(--svg-text)">Bränslelagring i Sverige — realistisk hållbarhet i tät, sval, full behållare</text>
+
+    <!-- Rows -->
+    <g font-size="11.5" fill="var(--svg-text)">
+      <!-- E10 -->
+      <text x="20" y="68" font-weight="700">95-oktan bensin (E10)</text>
+      <rect x="215" y="52" width="44" height="24" rx="4" fill="#dc2626"/>
+      <text x="268" y="68" font-size="11" fill="var(--svg-muted)">3–6 mån (upp till ~1 år med stabilisator) — etanol suger vatten (fasseparation)</text>
+
+      <!-- Diesel B7 -->
+      <text x="20" y="108" font-weight="700">Standarddiesel B7 (EN 590)</text>
+      <rect x="215" y="92" width="82" height="24" rx="4" fill="#ea580c"/>
+      <text x="306" y="108" font-size="11" fill="var(--svg-muted)">Max ~1 år — 7 % RME/FAME + kondens ger dieselbakterier ("dieselpest")</text>
+
+      <!-- Alkylat -->
+      <text x="20" y="148" font-weight="700">Alkylatbensin (2T / 4T)</text>
+      <rect x="215" y="132" width="240" height="24" rx="4" fill="#16a34a"/>
+      <text x="464" y="148" font-size="11" fill="var(--svg-muted)">3–5 år — bäst för motorsåg, röjsåg och elverk</text>
+
+      <!-- B0 / HVO100 -->
+      <text x="20" y="188" font-weight="700">Blankdiesel B0 / HVO100</text>
+      <rect x="215" y="172" width="275" height="24" rx="4" fill="#15803d"/>
+      <text x="499" y="188" font-size="11" fill="var(--svg-muted)">3–5+ år — förstahandsval för traktor &amp; reservkraft</text>
+
+      <!-- Gasol -->
+      <text x="20" y="228" font-weight="700">Gasol (Propan / Butan)</text>
+      <rect x="215" y="212" width="440" height="24" rx="4" fill="#0284c7"/>
+      <text x="664" y="228" font-size="11" font-weight="700" fill="#0284c7">10–30+ år (tät flaska)</text>
+    </g>
+  </svg>
+  <figcaption><strong>Graf 5 — Bränslelagring i Sverige:</strong> Lagra inte vanlig B7-diesel eller E10-bensin för långtidskris. Välj blankdiesel (B0) eller HVO100 till dieselmotorer, alkylatbensin till småmotorer och gasol till matlagning och lödning (Qstar Energi, Fuel-Service).</figcaption>
+</figure>
+
+<h3 id="10-2-gengas-tragas-den-mest-beprovade-svenska-krismetoden">10.2 Gengas (trägas) — den mest beprövade svenska krismetoden <sup class="fn-ref"><a href="19-kallor.html#src-gasf-reningen" data-ref-tag="Gasföreningen" title="[19] Gasföreningen">[19]</a></sup></h3>
+<p>Under andra världskriget, när bensinimporten ströps, ställde Sverige snabbt om till <strong>gengas</strong> (förgasning av torr ved eller träkol i syrefattig miljö till en brännbar gasblandning av kolmonoxid CO, vätgas H₂ och lite metan CH₄). Antalet gengasfordon i Sverige växte från <strong>22 000 i slutet av 1940 till omkring 70 000 år 1941</strong> <sup class="fn-ref"><a href="19-kallor.html#src-gasf-reningen" data-ref-tag="Gasföreningen" title="[19] Gasföreningen">[19]</a></sup>.</p>
+<ul><li><strong>Hur det fungerar:</strong> Ett slutet aggregat (Imbert-typ för vedflis eller kolvedsaggregat för träkol) förgasar träet i en glödzon, varefter gasen <strong>kyls och filtreras</strong> noggrant (cyklon + glasfiber-/kork-/sågspånsfilter) för att ta bort tjära och aska innan den leds in i en vanlig bensin- eller (modifierad) dieselmotor.</li><li><strong>Prestanda och krav:</strong> Motoreffekten sjunker med ca <strong>30–50 %</strong> jämfört med bensin. Vedgengas kräver jämn, <strong>mycket torr lövvedsflis (&lt;15–20 % fukt)</strong> — annars klibbar tjära igen ventiler och kolvringar på några timmar. Träkolsgengas ger renare gas och lättare konstruktion, men kostar mer ved i förväg (kolmilan).</li><li><strong>Dödliga risker:</strong> Gengas består till ~20 % av ren <strong>kolmonoxid (CO)</strong>! Starta eller parkera aldrig ett varmt gengasfordon i stängt garage. Gengas lämpar sig i ett återuppbyggnadssamhälle bäst för <strong>stationära motorer</strong> (sågverk, kvarn, generator) och långsamma jordbrukstraktorer, snarare än snabba personbilar.</li></ul>
+
+<figure class="wiki-figure" id="fig-gengas">
+  <svg viewBox="0 0 840 285" role="img" aria-label="Gengasaggregat principskiss">
+    <defs>
+      <marker id="arrowGas" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+    </defs>
+
+    <text x="20" y="26" font-size="14" font-weight="700" fill="var(--svg-text)">Gengasaggregat (Imbert-typ) — förenklad principskiss</text>
+
+    <!-- 1. Gasifier -->
+    <g transform="translate(26,56)">
+      <rect x="0" y="0" width="118" height="150" rx="6" fill="var(--svg-panel)" stroke="#475569" stroke-width="2.2"/>
+      <rect x="6" y="8" width="106" height="62" rx="3" fill="#92400e" fill-opacity="0.22"/>
+      <text x="59" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">1. Vedbehållare</text>
+      <text x="59" y="50" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Torr lövved &lt;20 %</text>
+      <!-- Hearth -->
+      <polygon points="10,76 108,76 86,120 32,120" fill="#ea580c" fill-opacity="0.32" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="59" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Förgasningszon</text>
+      <text x="59" y="110" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">900–1 200 °C</text>
+      <text x="59" y="140" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Aska / reduktion</text>
+    </g>
+
+    <!-- Arrow 1->2 -->
+    <line x1="144" y1="132" x2="180" y2="132" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowGas)"/>
+
+    <!-- 2. Cyclone -->
+    <g transform="translate(184,74)">
+      <polygon points="0,0 92,0 92,62 56,118 36,118 0,62" fill="var(--svg-panel)" stroke="#475569" stroke-width="2"/>
+      <text x="46" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">2. Cyklon</text>
+      <text x="46" y="46" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Avskiljer</text>
+      <text x="46" y="59" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">aska &amp; sot</text>
+      <text x="46" y="134" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Töm dagligen</text>
+    </g>
+
+    <!-- Arrow 2->3 -->
+    <line x1="276" y1="106" x2="312" y2="106" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowGas)"/>
+
+    <!-- 3. Cooler -->
+    <g transform="translate(316,74)">
+      <rect x="0" y="0" width="114" height="114" rx="6" fill="var(--svg-panel)" stroke="#0284c7" stroke-width="2"/>
+      <path d="M 16,26 L 98,26 L 98,48 L 16,48 L 16,70 L 98,70 L 98,92 L 16,92" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+      <text x="57" y="-8" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">3. Gaskylare</text>
+      <text x="57" y="130" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Kyler gas + dränerar</text>
+      <text x="57" y="143" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">vatten &amp; tjära</text>
+    </g>
+
+    <!-- Arrow 3->4 -->
+    <line x1="430" y1="132" x2="466" y2="132" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowGas)"/>
+
+    <!-- 4. Fine filter -->
+    <g transform="translate(470,74)">
+      <rect x="0" y="0" width="106" height="114" rx="6" fill="var(--svg-panel)" stroke="#16a34a" stroke-width="2"/>
+      <rect x="10" y="20" width="86" height="74" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-dasharray="4,3"/>
+      <text x="53" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">4. Finfilter</text>
+      <text x="53" y="68" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Träspån / ull /</text>
+      <text x="53" y="81" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">korkfilter</text>
+      <text x="53" y="130" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Skyddar motorn</text>
+    </g>
+
+    <!-- Arrow 4->5 -->
+    <line x1="576" y1="132" x2="612" y2="132" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowGas)"/>
+
+    <!-- 5. Mixer & Engine -->
+    <g transform="translate(616,74)">
+      <rect x="0" y="18" width="76" height="78" rx="6" fill="var(--svg-panel)" stroke="#475569" stroke-width="2"/>
+      <text x="38" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">5. Blandare</text>
+      <text x="38" y="64" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Gas + luft</text>
+      <text x="38" y="77" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">(~1:1)</text>
+      <line x1="76" y1="57" x2="108" y2="57" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowGas)"/>
+      <rect x="112" y="14" width="84" height="86" rx="8" fill="#1f5c48" fill-opacity="0.16" stroke="#1f5c48" stroke-width="2.2"/>
+      <text x="154" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">6. MOTOR</text>
+      <text x="154" y="66" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">~50–70 % av</text>
+      <text x="154" y="79" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">bensineffekt</text>
+    </g>
+
+    <!-- CO Danger Banner -->
+    <rect x="26" y="232" width="788" height="38" rx="6" fill="var(--danger-bg)" stroke="var(--danger-border)" stroke-width="1.8"/>
+    <text x="420" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger-ink)">LIVSFARA — KOLMONOXID (CO): Gengas innehåller ~20 % luktfri, dödlig kolmonoxid. Starta och kör ENDAST utomhus!</text>
+  </svg>
+  <figcaption><strong>Illustration 4 — Gengasaggregat (principskiss):</strong> Torr ved förgasas vid syreunderskott och ger brännbar gas (CO + H₂). Ren och kyld gas är helt avgörande — otillräcklig rening tjärar igen ventiler och kolvringar på några timmar.</figcaption>
+</figure>
+
+<h3 id="10-2b-gengas-i-praktiken-rening-tjara-underhall-och-rackvidd">10.2b Gengas i praktiken: rening, tjära, underhåll och räckvidd <span class="ep-badge ep-gen">allmän kunskap</span></h3>
+<p>Att bygga en gengasgenerator är bara halva jobbet; den andra halvan är <strong>gasrening och dagligt underhåll</strong>:</p>
+<ul><li><strong>Reningskedjan (varför motorer annars dör snabbt):</strong> Rå gengas från ved innehåller vattenånga, sot, aska och klibbig trätjära som inom några timmar kletar igen insugsventiler och kolvringar om den inte renas. Ett fungerande gengassystem måste ha: (1) <strong>cyklonrenare</strong> som slungar ut grova ask- och sotpartiklar, (2) <strong>kylare</strong> som sänker gastemperaturen från &gt;300 °C till ~30–50 °C (kallare gas ger högre densitet och mer motoreffekt samt kondenserar vatten och tjära), och (3) <strong>finfilter</strong> (t.ex. korkspån, kutterspån, halm eller textilfilter som byts regelbundet).</li><li><strong>Bränslekrav:</strong> Gengasved (knubb) ska vara jämnt huggen (ca 3–6 cm kuber, helst björk, al eller bok — kådrik barrved ger mer tjära) och <strong>mycket torr</strong> (&lt;15–20 % fukthalt). <strong>Träkolsgengas</strong> (kolgas) har lägre energiinnehåll per volym men nästan ingen tjära, vilket gör den enklare för mindre stationära motorer.</li><li><strong>Konservering (malpåse) av motorer som inte används år 1–2:</strong> När bensin/diesel tar slut rostar cylindrar och bränslesystem sönder på en enda fuktig vinter om motorer bara ställs undan. Töm förgasare och tank på gammal bensin (etanolblandad bensin drar åt sig vatten och skapar harts/korrosion), skruva ur tändstiften, häll en matsked motorolja i varje cylinder, dra runt motorn några varv för hand så oljan täcker cylinderväggarna, skruva tillbaka stiften, täta insug och avgasrör med oljad trasa och förvara batteriet separat.</li></ul>
+<h3 id="10-3-etanol-jasning-och-destillation-och-metanolvarningen">10.3 Etanol (jäsning och destillation) — och metanolvarningen <sup class="fn-ref"><a href="19-kallor.html#src-govuk-metanol" data-ref-tag="GOVUK-metanol" title="[21] GOVUK-metanol">[21]</a></sup></h3>
+<ul><li><strong>Realistisk roll:</strong> Etanol (90–95 %) kan tillverkas genom jäsning av socker-/stärkelserika grödor (sockerbetor, potatis, spannmål) och destillation i kolonnapparat, och kan driva modifierade bensinmotorer (större munstycken, tåliga packningar).</li><li><strong>Kalorikonflikten:</strong> Att bränna matpotatis eller spannmål i en motor när byn kämpar för vinterkalorier är oftast <strong>matematiskt vansinnigt</strong> — använd bara skadad/frusen potatis, fallfrukt eller sockerbetsavfall, och prioritera etanol till <strong>medicinsk desinfektion (70 %)</strong>, lösningsmedel och teknisk sprit!</li><li><strong>Metanolvarning <sup class="fn-ref"><a href="19-kallor.html#src-govuk-metanol" data-ref-tag="GOVUK-metanol" title="[21] GOVUK-metanol">[21]</a></sup>:</strong> Vid jäsning av frukt/pektinrika råvaror och vid felaktig destillation (särskilt "fördroppar" / <em>heads</em>) kan giftig <strong>metanol</strong> koncentreras. Redan små mängder förtärd metanol omvandlas i kroppen till myrsyra som ger <strong>permanent blindhet och död</strong> <sup class="fn-ref"><a href="19-kallor.html#src-govuk-metanol" data-ref-tag="GOVUK-metanol" title="[21] GOVUK-metanol">[21]</a></sup>. Kasta alltid fördropparna generöst och drick aldrig teknisk/bränslesprit.</li></ul>
+<h3 id="10-4-biodiesel-kontra-ren-vegetabilisk-olja-svo-och-biogas">10.4 Biodiesel kontra ren vegetabilisk olja (SVO) och biogas</h3>
+<ul><li><strong>Biodiesel (FAME):</strong> Tillverkas genom omestring av rapsolja med metanol (eller etanol) och katalysator (NaOH/KOH). Utan kemisk fabrik saknas ren metanol, och biprodukten glycerol + tvålrester förstör moderna högtrycksdieslar (common rail) om tvättningen slarvas.</li><li><strong>Ren vegetabilisk olja (SVO):</strong> Rapsolja är för tjockflytande i svensk kyla! I gamla, enkla <strong>förkammardieslar</strong> (t.ex. 1970–80-talets traktorer och äldre Mercedes-dieslar) kan filtrerad rapsolja användas sommartid <em>om</em> den förvärms till ~70–80 °C via värmeväxlare och motorn alltid startas och stängs av på vanlig diesel (tvåtankssystem). I moderna common-rail-motorer förstör SVO spridare och pump snabbt.</li><li><strong>Biogas (rötning) <span class="ep-badge ep-gen">allmän teknik</span>:</strong> Organiskt avfall + djur- och latringödsel i en syrefri rötkammare bildar metan (CH₄) + CO₂ som kan användas direkt i en gasolspis (anpassat munstycke). <strong>Nordisk hake:</strong> Mesofil rötning kräver <strong>30–38 °C</strong> — på svensk vinter går en stor del av den producerade gasen åt bara för att hålla själva rötkammaren varm! Fungerar bäst som sommar-/höstresurs eller i större, superisolerade gårdssystem.</li></ul>
+<h3 id="10-5-trakol-for-smide-matlagning-och-renare-gengas">10.5 Träkol (för smide, matlagning och renare gengas) <sup class="fn-ref"><a href="19-kallor.html#src-fao-mound" data-ref-tag="FAO-mound" title="[13] FAO-mound">[13]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-fao-unasylva" data-ref-tag="FAO-unasylva" title="[14] FAO-unasylva">[14]</a></sup></h3>
+<p>Träkol brinner mycket hetare än ved (&gt;1 100–1 300 °C med bläster — nödvändigt för att smida och välla järn!), ger nästan ingen rök och väger bara ca 20–25 % av vedens torrvikt <sup class="fn-ref"><a href="19-kallor.html#src-fao-mound" data-ref-tag="FAO-mound" title="[13] FAO-mound">[13]</a></sup>.</p>
+<ul><li><strong>Tillverkning <sup class="fn-ref"><a href="19-kallor.html#src-fao-mound" data-ref-tag="FAO-mound" title="[13] FAO-mound">[13]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-fao-unasylva" data-ref-tag="FAO-unasylva" title="[14] FAO-unasylva">[14]</a></sup>:</strong> Kan göras i liten skala i en <strong>200-liters plåttunna (retort)</strong> eller i stor skala i en klassisk <strong>jordmila (kolmila)</strong> där torr ved staplas tätt, täcks med granris/grästorv och ett 10–20 cm tjockt lager jord/stybb, tänds och får förkolna långsamt under strikt strypt lufttillförsel i flera dygn.</li><li><strong>Utbyte <sup class="fn-ref"><a href="19-kallor.html#src-fao-unasylva" data-ref-tag="FAO-unasylva" title="[14] FAO-unasylva">[14]</a></sup>:</strong> Enkla jordmilor ger typiskt bara <strong>15–25 % viktsutbyte</strong> (4–6 kg torr ved för 1 kg träkol); en välskött retorttunna når 25–33 %.</li><li><strong>Brandrisk:</strong> Nybränt träkol kan självantända i dagar efter utrivning — släck/kväv alltid helt och låt kolhögen svalna bevakad utomhus innan den lagras i säckar!</li></ul>
+<h3 id="10-6-kan-man-gora-riktig-bensin-smaskaligt">10.6 Kan man göra "riktig bensin" småskaligt?</h3>
+<p><strong>Nej — inte på ett säkert, ekonomiskt eller praktiskt sätt i ett litet samhälle.</strong> Bensin kräver antingen råolja + fraktionerad destillation + katalytisk krackning, eller Fischer-Tropsch-syntes (trägas + högtrycksreaktor + kobolt-/järnkatalysatorer vid 200–350 °C). PlastsPyrolys ("smälta plast till olja") ger en oren, vaxartad, korrosiv och brandfarlig blandning (ofta med klorvätesyra från PVC!) som snabbt förstör motorer och sprider giftig rök <span class="ep-badge ep-gen">allmän kemi</span>. Acceptera verkligheten tidigt: <strong>efter år 2–3 ersätts bensin av ved, gengas, cykel, båt och dragdjur.</strong></p>
+<hr/>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="09-energi-ved-solceller-batterier.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">9. Energi: ved, sol &amp; batterier</span></a>
+          <a class="pager-link pager-next" href="11-brandskydd-seveso-karnkraft.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">11. Brandskydd, Seveso &amp; kärnkraft</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

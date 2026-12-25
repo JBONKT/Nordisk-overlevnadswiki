@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>3. Vatten, brunnar &amp; sanitet — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#3-1-mangdbehov-och-prioritering">3.1 Mängdbehov och prioritering</a></li><li class="toc-item"><a class="toc-link" href="#3-2-vattenkallor-svenska-brunnar-sughojd-och-tjale">3.2 Vattenkällor, svenska brunnar, sughöjd och tjäle</a></li><li class="toc-item"><a class="toc-link" href="#3-3-vattenrening-steg-for-steg-och-metodjamforelse">3.3 Vattenrening: steg-för-steg och metodjämförelse</a></li><li class="toc-item"><a class="toc-link" href="#3-4-lagring-av-rent-vatten">3.4 Lagring av rent vatten</a></li><li class="toc-item"><a class="toc-link" href="#3-5-sanitet-latriner-urinseparering-och-kretsloppskomposteri">3.5 Sanitet, latriner, urinseparering och kretsloppskompostering</a></li><li class="toc-item"><a class="toc-link" href="#3-6-vanliga-misstag-med-vatten-och-sanitet">3.6 Vanliga misstag med vatten och sanitet</a></li><li class="toc-item"><a class="toc-link" href="#regnvattenupptagning-i-svenskt-klimat-rakneexempel">Regnvattenupptagning i svenskt klimat: räkneexempel</a></li><li class="toc-item"><a class="toc-link" href="#frostsakring-av-brunn-och-hygienisk-komposttoalett">Frostsäkring av brunn och hygienisk komposttoalett</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="current-article">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 3 / 19</span>
+          <span>~2 079 ord</span>
+          <span>·</span>
+          <span>ca 10 min läsning</span>
+        </div>
+        <h1 class="article-title">3. Vatten, brunnar, tjäle och kretsloppssanitet</h1>
+        <p class="article-subtitle">Brunnar, sughöjd (7–8 m), tjäle, svensk Klorin (3–5 %), biosandfilter och latriner.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 3 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~2 079 ord (ca 10 min)</td></tr>
+            <tr><th>Avsnitt</th><td>8 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>SVG: Gårdsprofil, SVG: Biosandfilter</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Rent vatten och säker hantering av avföring är den enskilt största faktorn för att förhindra massdöd i diarrésjukdomar efter en samhällskollaps. En vuxen klarar sig bara några dagar utan vätska, men dricker man förorenat ytvatten kan kraftig diarré leda till dödlig uttorkning inom 24–48 timmar.</p>
+<h3 id="3-1-mangdbehov-och-prioritering">3.1 Mängdbehov och prioritering</h3>
+<p>Enligt Sphere-standarden (2011/2018) för humanitära kriser är det absoluta grundbehovet <sup class="fn-ref"><a href="19-kallor.html#src-sphere" data-ref-tag="Sphere" title="[88] Sphere">[88]</a></sup>:</p>
+<ul><li><strong>Överlevnadsminimum (dricksvatten):</strong> 2,5–3 liter/person/dygn (ökar till 4–6 liter vid hårt fysiskt arbete, sommarhetta, feber, amning eller diarré).</li><li><strong>Grundläggande hygien och matlagning:</strong> 2–6 liter hygien + 3–6 liter matlagning = totalt <strong>7,5–15 liter/person/dygn</strong> <sup class="fn-ref"><a href="19-kallor.html#src-sphere" data-ref-tag="Sphere" title="[88] Sphere">[88]</a></sup>.</li><li><strong>För en självförsörjande gård (inkl. tvätt, disk och djur):</strong> Räkna med <strong>30–50 liter/person/dygn</strong> plus djurbehov (en mjölkko dricker 50–100+ liter/dygn, en häst 25–50 liter, ett får/get 4–10 liter, en höna 0,2–0,5 liter) <span class="ep-badge ep-est">uppskattning</span>.</li></ul>
+<h3 id="3-2-vattenkallor-svenska-brunnar-sughojd-och-tjale">3.2 Vattenkällor, svenska brunnar, sughöjd och tjäle</h3>
+<p>I Sverige har över en miljon människor (ca 15 % av befolkningen) egen brunn <sup class="fn-ref"><a href="19-kallor.html#src-sgu-brunn" data-ref-tag="SGU-brunn" title="[68] SGU-brunn">[68]</a></sup>. Men att ha en brunn på tomten räcker inte om strömmen försvinner:</p>
+<ol><li><strong>Grävda brunnar vs bergborrade brunnar <sup class="fn-ref"><a href="19-kallor.html#src-sgu-brunn" data-ref-tag="SGU-brunn" title="[68] SGU-brunn">[68]</a></sup>:</strong></li><li><strong>Grävd brunn</strong> anläggs vanligtvis på måttliga djup (<strong>5–6 meter</strong>) i vattenförande sand-, grus- eller moränlager. Den är lättare att ta upp vatten ur manuellt (med hink och rep eller enkel handpump), men känsligare för torka och ytlig förorening. SGU anger att minst <strong>3–5 meters naturlig jordfiltrering</strong> normalt krävs för att avlägsna bakterier och virus effektivt <sup class="fn-ref"><a href="19-kallor.html#src-sgu-brunn" data-ref-tag="SGU-brunn" title="[68] SGU-brunn">[68]</a></sup>.</li><li><strong>Bergborrad brunn</strong> är ofta 40–120 meter djup och ger stabilare, bättre skyddat grundvatten, men den elektriska dränkbara pumpen slutar fungera vid strömavbrott.</li><li><strong>Den fysiska sughöjdsgränsen (~7–8 meter) <sup class="fn-ref"><a href="19-kallor.html#src-dahl-pump" data-ref-tag="Dahl-pump" title="[10] Dahl-pump">[10]</a></sup>:</strong></li><li>En vanlig markmonterad <strong>handdriven sugpump</strong> (t.ex. gårdspump i gjutjärn) fungerar genom undertryck och atmosfärstryck. Fysikaliskt kan vatten aldrig sugas upp mer än ca 10,3 meter i vakuum, och i praktiken klarar sugpumpar bara <strong>ca 7–8 meters sughöjd</strong> (inklusive rörfriktion) <sup class="fn-ref"><a href="19-kallor.html#src-dahl-pump" data-ref-tag="Dahl-pump" title="[10] Dahl-pump">[10]</a></sup>.</li><li>Ligger vattenytan djupare än 7–8 meter krävs en <strong>djupbrunnshandpump</strong> med kolvcylindern nedsänkt <em>under</em> vattenytan och lång pumpstång (t.ex. typ Bison/Simple Pump/India Mark II) — något som måste installeras eller förberedas, annars kommer man inte åt vattnet i en djupborrad brunn utan el/generator. Alternativt kan ett smalt <strong>brunnslod / rörhämtare</strong> (ett långt smalt metallrör med backventil i botten i ett rep) sänkas ned i borrhålet för nödvatten, men det ger bara några liter per drag <span class="ep-badge ep-gen">allmän kunskap</span>.</li><li><strong>Svenskt tjäldjup och frostfritt förläggningsdjup <sup class="fn-ref"><a href="19-kallor.html#src-konduit-tj-le" data-ref-tag="Konduit-tjäle" title="[31] Konduit-tjäle">[31]</a></sup>:</strong></li><li>För att vattenledningar och pumprör inte ska frysa sönder på vintern måste de ligga på frostfritt djup (eller dräneras helt efter varje pumpning).</li><li>Riktvärden för frostfritt djup i Sverige: <strong>ca 1,1–1,4 m</strong> i södra Sverige (Skåne/Halland), <strong>ca 1,6–1,8 m</strong> i Mellansverige (Stockholm/Uppsala/Mälardalen), och <strong>2,0–2,5+ m</strong> i norra Norrland <sup class="fn-ref"><a href="19-kallor.html#src-konduit-tj-le" data-ref-tag="Konduit-tjäle" title="[31] Konduit-tjäle">[31]</a></sup>. Djupet ökar på snöfria, plogade ytor och i grovt grus/morän jämfört med snötäckt mark.</li><li><strong>Regnvatten och ytvatten:</strong></li><li>Ett tak på 100 m² horisontell yta samlar teoretiskt ca 100 liter per mm regn (i praktiken ~70–80 liter efter avdunstning och "first flush"-avledning av fågelspillning och sot). Använd <strong>inte</strong> regnvatten från tjärpapp eller korroderade bly-/zinktak som dricksvatten utan kraftig rening <span class="ep-badge ep-gen">allmän kunskap</span>.</li><li>Ytvatten (sjöar, bäckar, åar) ska <strong>alltid</strong> betraktas som mikrobiologiskt osäkert och renas före förtäring (parasiter som <em>Giardia</em> och <em>Cryptosporidium</em>, bakterier som <em>E. coli</em> och <em>Campylobacter</em>, samt virus) <sup class="fn-ref"><a href="19-kallor.html#src-cdc-vatten" data-ref-tag="CDC-vatten" title="[7] CDC-vatten">[7]</a></sup>.</li><li><strong>Snösmältning — dolda bränsle- och hälsokostnader <span class="ep-badge ep-gen">allmän kunskap</span>:</strong></li><li>Ät aldrig kall snö direkt i kyla (sänker kroppstemperaturen och ger köldskador i mun/svalg).</li><li>Snö har låg densitet (ca 10 liter lös nysnö ger bara ~1 liter vatten) och smältning kräver mycket energi (smältvärme + uppvärmning till kokning). Häll alltid lite flytande vatten i kastrullens botten först och mata in snö gradvis — annars bränner man hål i kastrullen och får vidbränd smak. Räkna med ca <strong>2–3 gånger högre ved-/bränsleåtgång</strong> för att smälta och koka snö jämfört med att koka flytande sjövatten <span class="ep-badge ep-est">uppskattning</span>. Is (t.ex. huggen från en ren sjö) är mycket bränsleeffektivare än lös snö.</li></ol>
+
+<figure class="wiki-figure" id="fig-terrang">
+  <svg viewBox="0 0 840 310" role="img" aria-label="Gårdens placering i terrängen — höjd- och vattenprofil">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.01"/>
+      </linearGradient>
+      <linearGradient id="gwGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.16"/>
+      </linearGradient>
+      <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+      </marker>
+      <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+      </marker>
+    </defs>
+
+    <!-- Sky -->
+    <rect x="0" y="0" width="840" height="310" fill="url(#skyGrad)"/>
+
+    <!-- Title inside diagram -->
+    <text x="20" y="26" font-size="14" font-weight="700" fill="var(--svg-text)">Gårdens höjd- och vattenprofil (grundvattenflöde nedåt höger)</text>
+
+    <!-- Terrain slope polygon -->
+    <path d="M 0,130 L 180,138 L 370,164 L 540,192 L 720,218 L 840,232 L 840,310 L 0,310 Z" fill="#84a98c" fill-opacity="0.24" stroke="#2f5e46" stroke-width="2.5"/>
+
+    <!-- Groundwater layer -->
+    <path d="M 0,212 L 220,226 L 460,248 L 840,272 L 840,310 L 0,310 Z" fill="url(#gwGrad)" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="24" y="294" font-size="11.5" font-weight="700" fill="#0284c7">GRUNDVATTENFLÖDE (uppströms → nedströms)</text>
+    <line x1="305" y1="290" x2="430" y2="296" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <line x1="510" y1="296" x2="645" y2="302" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- 1. Brunn (highest) -->
+    <g transform="translate(86,98)">
+      <rect x="-12" y="16" width="24" height="120" fill="var(--svg-panel)" stroke="#0284c7" stroke-width="2"/>
+      <rect x="-10" y="96" width="20" height="38" fill="#0ea5e9" fill-opacity="0.45"/>
+      <polygon points="-22,18 0,0 22,18" fill="#1f5c48"/>
+      <rect x="-16" y="18" width="32" height="16" fill="var(--svg-panel)" stroke="#1f5c48" stroke-width="1.8"/>
+      <text x="0" y="-10" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">1. BRUNN</text>
+      <text x="0" y="-24" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Högst i terrängen</text>
+    </g>
+
+    <!-- 2. Bostad & Jordkällare -->
+    <g transform="translate(278,108)">
+      <!-- House -->
+      <rect x="-32" y="10" width="64" height="36" fill="var(--svg-panel)" stroke="var(--svg-text)" stroke-width="1.8"/>
+      <polygon points="-38,10 0,-16 38,10" fill="#b45309"/>
+      <rect x="-8" y="24" width="14" height="22" fill="#92400e"/>
+      <rect x="12" y="18" width="12" height="12" fill="#93c5fd" stroke="var(--svg-text)" stroke-width="1"/>
+      <rect x="16" y="-18" width="8" height="18" fill="#64748b"/>
+      <text x="0" y="-24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">2. BOSTAD</text>
+      <!-- Jordkällare mound next to house -->
+      <path d="M 46,48 Q 76,18 106,54 Z" fill="#52796f" fill-opacity="0.5" stroke="#2f5e46" stroke-width="1.5"/>
+      <rect x="69" y="37" width="14" height="14" fill="#78350f"/>
+      <text x="76" y="16" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-text)">Jordkällare</text>
+    </g>
+
+    <!-- 3. Ladugård -->
+    <g transform="translate(515,146)">
+      <rect x="-36" y="10" width="72" height="34" fill="#991b1b" fill-opacity="0.82" stroke="var(--svg-text)" stroke-width="1.6"/>
+      <polygon points="-42,10 0,-14 42,10" fill="#475569"/>
+      <rect x="-10" y="22" width="20" height="22" fill="#fef3c7" stroke="#78350f" stroke-width="1.2"/>
+      <text x="0" y="-20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">3. LADUGÅRD</text>
+      <text x="0" y="-33" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Nära vatten / bäck</text>
+    </g>
+
+    <!-- 4. Gödselstack & Latrin (lowest) -->
+    <g transform="translate(715,180)">
+      <path d="M -50,36 Q -28,12 -6,38 Z" fill="#78350f" fill-opacity="0.7" stroke="#451a03" stroke-width="1.5"/>
+      <text x="-28" y="8" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--svg-text)">Gödselstack</text>
+      <!-- Latrin -->
+      <rect x="14" y="6" width="28" height="34" fill="var(--svg-panel)" stroke="#dc2626" stroke-width="1.8"/>
+      <polygon points="10,6 28,-8 46,6" fill="#dc2626"/>
+      <rect x="18" y="40" width="20" height="22" fill="#b91c1c" fill-opacity="0.28" stroke="#dc2626" stroke-dasharray="3,2"/>
+      <text x="28" y="-14" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">4. LATRIN</text>
+      <text x="28" y="-27" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Lägst i terrängen</text>
+    </g>
+
+    <!-- Safety distance callout bar -->
+    <line x1="100" y1="62" x2="732" y2="62" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowRed)"/>
+    <rect x="300" y="49" width="248" height="24" rx="5" fill="var(--svg-panel)" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="424" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Minst 30 m (helst 50+ m i sand/sprickberg)</text>
+  </svg>
+  <figcaption><strong>Illustration 1 — Gårdens höjd- och vattenprofil:</strong> Placera alltid dricksvattenbrunn uppströms och högst i terrängen, bostad och jordkällare på torr väldränerad mark, och gödselstack samt latrin lägst ned minst 30 meter nedströms (WHO TN14; anpassa efter jordart och sprickberg).</figcaption>
+</figure>
+
+<h3 id="3-3-vattenrening-steg-for-steg-och-metodjamforelse">3.3 Vattenrening: steg-för-steg och metodjämförelse</h3>
+<p><strong>Grundregel:</strong> Rening sker alltid i två steg — först <strong>klarning/filtrering</strong> (ta bort partiklar och grumlighet), sedan <strong>desinfektion</strong> (döda patogener). Grumligt vatten skyddar bakterier och virus mot både klor och UV-ljus <sup class="fn-ref"><a href="19-kallor.html#src-cdc-vatten" data-ref-tag="CDC-vatten" title="[7] CDC-vatten">[7]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-sodis" data-ref-tag="SODIS" title="[87] SODIS">[87]</a></sup>.</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Metod</th><th>Tar bort bakterier</th><th>Tar bort virus</th><th>Tar bort parasiter (<em>Giardia/Crypto</em>)</th><th>Tar bort kemikalier/tungmetaller</th><th>Praktisk dosering / begränsning</th></tr></thead><tbody><tr><td><strong>Stormkokning</strong> <sup class="fn-ref"><a href="19-kallor.html#src-cdc-vatten" data-ref-tag="CDC-vatten" title="[7] CDC-vatten">[7]</a></sup></td><td>Ja</td><td>Ja</td><td>Ja</td><td>Nej (koncentrerar salter!)</td><td><strong>1 minut</strong> full rullande kokning (3 min över ~2 000 m ö.h.). Säkrast, men vedkrävande.</td></tr><tr><td><strong>Klorblekmedel (NaOCl)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-cdc-vatten" data-ref-tag="CDC-vatten" title="[7] CDC-vatten">[7]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-kemikaliegruppen" data-ref-tag="Kemikaliegruppen" title="[30] Kemikaliegruppen">[30]</a></sup></td><td>Ja</td><td>Ja</td><td>Dåligt mot <em>Cryptosporidium</em></td><td>Nej</td><td><strong>OBS svensk produkt!</strong> Amerikansk standard (5–9 % NaOCl) = 2 droppar/L, vänta 30 min. <strong>Svensk Klorin Original</strong> ligger ofta på <strong>3–5 % NaOCl</strong> <sup class="fn-ref"><a href="19-kallor.html#src-kemikaliegruppen" data-ref-tag="Kemikaliegruppen" title="[30] Kemikaliegruppen">[30]</a></sup> — kontrollera alltid flaskan! Vid 3–4 % använd ca <strong>3–4 droppar/L</strong> (dubbelt vid kallt/grumligt vatten, vänta 30–60 min). Endast oparfymerad! Håller max ~6–12 mån öppnad/varmt.</td></tr><tr><td><strong>Kalciumhypoklorit (granulat)</strong></td><td>Ja</td><td>Ja</td><td>Dåligt mot <em>Crypto</em></td><td>Nej</td><td>Torr lagring i åratal (65–70 % aktivt klor) om förvarat svalt, mörkt, torrt. Gör först stamlösning, sedan spädning. Frätande och brandfarligt ihop med organiskt material <span class="ep-badge ep-gen">allmän kunskap</span>.</td></tr><tr><td><strong>Keramiskt/hålfiberfilter (0,1–0,2 µm)</strong></td><td>Ja</td><td>Nej (kräver efterdesinfektion)</td><td>Ja</td><td>Endast om aktivt kol ingår</td><td>Typ Sawyer/Katadyn. <strong>Får ALDRIG frysa fuktigt</strong> — iskristaller spräcker porerna osynligt! Bär innanför jackan på vintern.</td></tr><tr><td><strong>SODIS (sol-UV i PET-flaska)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-sodis" data-ref-tag="SODIS" title="[87] SODIS">[87]</a></sup></td><td>Ja</td><td>Delvis/Ja</td><td>Begränsat mot <em>Crypto</em></td><td>Nej</td><td>Klar PET-flaska max 3 L, grumlighet &lt;30 NTU (tidningsrubrik läsbar genom flaskan), <strong>6 h i full sol</strong> eller <strong>2 dagar vid &gt;50 % molnighet</strong> <sup class="fn-ref"><a href="19-kallor.html#src-sodis" data-ref-tag="SODIS" title="[87] SODIS">[87]</a></sup>. <strong>Begränsad i svensk vinter</strong> p.g.a. låg solhöjd och svag UV-strålning!</td></tr><tr><td><strong>Biosandfilter (långsamt sandfilter)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-cawst-bsf" data-ref-tag="CAWST-BSF" title="[5] CAWST-BSF">[5]</a></sup></td><td>90–98 %</td><td>70–99 % (varierar)</td><td>&gt;99 % (protozoer/maskägg)</td><td>Nej</td><td>Bästa långsiktiga by-/gårdslösningen utan engångsfilter! Kräver <strong>biologisk hinna (schmutzdecke)</strong> på sandytan (2–3 veckors inkörning), stabil vattennivå 5 cm över sanden och regelbunden skötsel. Bör kombineras med kokning/klor för spädbarn och sjuka.</td></tr><tr><td><strong>Destillation</strong> <span class="ep-badge ep-gen">allmän kunskap</span></td><td>Ja</td><td>Ja</td><td>Ja</td><td>Ja (salter, tungmetaller; ej lättflyktiga lösningsmedel)</td><td>Enda enkla metoden för att avsalta havsvatten (se Kapitel 4 för saltutvinning som biprodukt). Mycket bränslekrävande.</td></tr></tbody></table></div>
+<p><strong>Bygga och driva ett långsamt sandfilter / biosandfilter (år 1+) <sup class="fn-ref"><a href="19-kallor.html#src-cawst-bsf" data-ref-tag="CAWST-BSF" title="[5] CAWST-BSF">[5]</a></sup>:</strong> Ett biosandfilter består av en hög, tät behållare (betongrör, rostfri tunna eller livsmedelsgodkänd plasttunna, ca 90–100 cm hög) fylld underifrån med: (1) dräneringsgrus (ca 5 cm, 6–12 mm sten), (2) övergångsgrus (ca 5 cm, 1–6 mm), och (3) ca 50–60 cm <strong>tvättad, finsiktad sand</strong> (0,15–0,7 mm kornstorlek, aldrig strandsand med kalk/salt). Ett spridarlock överst hindrar att hällt vatten gräver gropar i sanden. Utloppsröret dras upp så att vattenytan i vila alltid står <strong>5 cm ovanför sandytan</strong> — det håller liv i den mikrobiologiska <em>schmutzdecke</em>-hinnan som äter upp patogener. När flödet blir för långsamt (efter veckor/månader) utförs en "swirl and dump": rör försiktigt i översta 1–2 cm av sanden och skopa bort det grumliga vattnet utan att byta ut sanden.</p>
+
+<figure class="wiki-figure" id="fig-biosand">
+  <svg viewBox="0 0 820 340" role="img" aria-label="Biosandfilter i tvärsnitt">
+    <text x="20" y="26" font-size="14" font-weight="700" fill="var(--svg-text)">Biosandfilter (CAWST-princip) — tvärsnitt och vattennivå</text>
+
+    <!-- Concrete / HDPE vessel -->
+    <rect x="130" y="54" width="230" height="252" rx="4" fill="var(--svg-panel)" stroke="#475569" stroke-width="4"/>
+    <!-- Lid -->
+    <rect x="122" y="44" width="246" height="12" rx="3" fill="#64748b"/>
+
+    <!-- Diffuser plate -->
+    <line x1="142" y1="88" x2="348" y2="88" stroke="#334155" stroke-width="3" stroke-dasharray="8,5"/>
+
+    <!-- 5 cm standing water -->
+    <rect x="134" y="106" width="222" height="24" fill="#38bdf8" fill-opacity="0.35"/>
+
+    <!-- Biolayer (Schmutzdecke) -->
+    <rect x="134" y="130" width="222" height="8" fill="#16a34a" fill-opacity="0.75"/>
+
+    <!-- Fine sand (~50 cm) -->
+    <rect x="134" y="138" width="222" height="106" fill="#eab308" fill-opacity="0.30"/>
+
+    <!-- Coarse sand (~5 cm) -->
+    <rect x="134" y="244" width="222" height="26" fill="#ca8a04" fill-opacity="0.45"/>
+
+    <!-- Drainage gravel (~5 cm) -->
+    <rect x="134" y="270" width="222" height="32" fill="#94a3b8" fill-opacity="0.55"/>
+
+    <!-- Riser outlet pipe -->
+    <path d="M 332,290 L 332,106 L 420,106 L 420,122" fill="none" stroke="#0284c7" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M 332,290 L 332,106 L 420,106 L 420,122" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Clean water drops -->
+    <circle cx="420" cy="136" r="4" fill="#0284c7"/>
+    <circle cx="420" cy="150" r="4" fill="#0284c7"/>
+    <!-- Bucket -->
+    <polygon points="396,166 444,166 438,214 402,214" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="2"/>
+    <text x="420" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">Filtrerat vatten</text>
+    <text x="420" y="246" text-anchor="middle" font-size="10" fill="var(--svg-muted)">(desinficera efteråt!)</text>
+
+    <!-- Callout labels on right -->
+    <g font-size="11.5" fill="var(--svg-text)">
+      <line x1="362" y1="50" x2="490" y2="50" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+      <text x="498" y="54"><tspan font-weight="700">Lock:</tspan> Skyddar mot smuts, insekter och solljus</text>
+
+      <line x1="352" y1="88" x2="490" y2="88" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+      <text x="498" y="92"><tspan font-weight="700">Diffuserplatta:</tspan> Bromsar vattenstrålen (skyddar biofilmen)</text>
+
+      <line x1="362" y1="118" x2="490" y2="118" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="498" y="122"><tspan font-weight="700" fill="#0284c7">5 cm stående vattenskikt:</tspan> Syresätter biofilmen (styrs av stigröret)</text>
+
+      <line x1="362" y1="134" x2="490" y2="148" stroke="#16a34a" stroke-width="1.4"/>
+      <text x="498" y="152"><tspan font-weight="700" fill="#16a34a">Biologiskt skikt (schmutzdecke):</tspan> Äter bakterier/protozoer (2–4 v mogning)</text>
+
+      <line x1="362" y1="190" x2="490" y2="190" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+      <text x="498" y="194"><tspan font-weight="700">Finsand (~50 cm):</tspan> Tvättad sand &lt;0,7 mm, mekanisk filtrering</text>
+
+      <line x1="362" y1="257" x2="490" y2="257" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+      <text x="498" y="261"><tspan font-weight="700">Grovsand (~5 cm):</tspan> Hindrar finsand från att spolas ned i gruset</text>
+
+      <line x1="362" y1="286" x2="490" y2="286" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+      <text x="498" y="290"><tspan font-weight="700">Dräneringsgrus (~5 cm):</tspan> Samlar rent vatten till stigrörets intag</text>
+    </g>
+
+    <!-- Left frost warning -->
+    <rect x="16" y="120" width="96" height="82" rx="6" fill="var(--warn-bg)" stroke="var(--warn-border)" stroke-width="1.3"/>
+    <text x="64" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn-ink)">FROSTFRITT!</text>
+    <text x="64" y="156" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">Måste stå</text>
+    <text x="64" y="170" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">inomhus i</text>
+    <text x="64" y="184" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">svensk vinter</text>
+  </svg>
+  <figcaption><strong>Illustration 2 — Biosandfilter i tvärsnitt:</strong> Stigrörets utloppshöjd håller automatiskt ett 5 cm vattenskikt över sandytan så att det biologiska lagret lever. För full säkerhet mot virus kombineras filtret med kokning, klorin eller SODIS.</figcaption>
+</figure>
+
+<h3 id="3-4-lagring-av-rent-vatten">3.4 Lagring av rent vatten</h3>
+<ul><li>Förvara i mörka, livsmedelsgodkända HDPE-dunkar (märkta med glas/gaffel-symbol) svalt och frostfritt <sup class="fn-ref"><a href="19-kallor.html#src-slv-brunn" data-ref-tag="SLV-brunn" title="[76] SLV-brunn">[76]</a></sup>.</li><li>Rotera lagrat kranvatten var 6:e månad (eller desinficera på nytt före användning).</li><li>Använd <strong>aldrig</strong> dunkar som innehållit bensin, glykol, bekämpningsmedel eller rengöringskemikalier.</li><li>Rengör tappkranar och slangar regelbundet — återkontaminering sker oftast via smutsiga händer och orena skopor!</li></ul>
+<h3 id="3-5-sanitet-latriner-urinseparering-och-kretsloppskomposteri">3.5 Sanitet, latriner, urinseparering och kretsloppskompostering</h3>
+<p>Fekal-oral smitta (kolera, tyfoid, dysenteri, norovirus, <em>E. coli</em>, parasiter) sprids via de "fem F:en": <em>Fluids</em> (vatten), <em>Fingers</em> (händer), <em>Flies</em> (flugor), <em>Fields</em> (jord/grödor) och <em>Food</em> (mat) <span class="ep-badge ep-gen">allmän kunskap</span>.</p>
+<ol><li><strong>Akuta latriner (dag 1–månad 3) <sup class="fn-ref"><a href="19-kallor.html#src-who-tn13" data-ref-tag="WHO-TN13" title="[98] WHO-TN13">[98]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup>:</strong></li><li><strong>Grund dikeslatrin (kort tid, 1–2 veckor):</strong> 0,2–0,3 m bred, 1,5 m djup, 4,0 m lång; täck avföring efter varje besök med utgrävd jord <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup>.</li><li><strong>Djup dikeslatrin (veckor–månader):</strong> 0,8–0,9 m bred, minst 2,0 m djup, 6,0 m lång med brädgolv/sits och tätt flugskyddat lock <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup>.</li><li><strong>Placering och grundvattenskydd <sup class="fn-ref"><a href="19-kallor.html#src-who-tn14" data-ref-tag="WHO-TN14" title="[99] WHO-TN14">[99]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-iwa-2021" data-ref-tag="IWA-2021" title="[26] IWA-2021">[26]</a></sup>:</strong> Placera alltid latrinen <strong>nedströms</strong> från vattentäkter. En vanlig tumregel är minst <strong>30 meter</strong> till brunn/vattendrag, men hydrologisk forskning visar att säkert avstånd beror starkt på <strong>jordart, hydraulisk konduktivitet och grundvattennivå</strong> <sup class="fn-ref"><a href="19-kallor.html#src-iwa-2021" data-ref-tag="IWA-2021" title="[26] IWA-2021">[26]</a></sup>: i grov sand, grus eller <strong>sprickigt urberg</strong> kan bakterier och virus färdas betydligt längre än 30 meter, medan tät lera/silt filtrerar bättre. Håll alltid gropens botten minst 1,5–2 m <em>över</em> högsta årliga grundvattenyta; vid högt grundvatten eller tunt jordtäcke över berg — gräv inte i marken utan använd täta ovanmarkstunnor/komposttoaletter!</li><li><strong>Långsiktig kretsloppssanitet — urinseparering och latrinkompostering <sup class="fn-ref"><a href="19-kallor.html#src-who-wastewater" data-ref-tag="WHO-wastewater" title="[100] WHO-wastewater">[100]</a></sup>:</strong></li><li>I ett självförsörjande samhälle utan konstgödsel är mänsklig urin en enorm näringstillgång: en vuxen utsöndrar ca 500 liter urin/år med huvuddelen av det kväve (N), fosfor (P) och kalium (K) vi äter, och urin från friska personer är normalt nästan steril (till skillnad från fekalier).</li><li><strong>Urinseparering:</strong> Genom att leda urin till en egen tät dunk/tank slipper man både lukt i utedasset (lukt uppstår när urin blandas med fekalier) och får ett säkert gödselmedel. Enligt WHO:s riktlinjer för säker användning av urin och exkrementer i jordbruk <sup class="fn-ref"><a href="19-kallor.html#src-who-wastewater" data-ref-tag="WHO-wastewater" title="[100] WHO-wastewater">[100]</a></sup> inaktiveras patogener i lagrad urin av högt pH (~9) och ammoniak: för större/delade system rekommenderas <strong>6 månaders lagring vid ≥20 °C</strong> (för hushållets egen urin på grödor som inte äts råa direkt räcker ofta 1 månad eller direkt spädning 1:8–1:10 i vatten, men med minst <strong>1 månads karenstid</strong> före skörd; vattna aldrig på blad som äts råa) <sup class="fn-ref"><a href="19-kallor.html#src-who-wastewater" data-ref-tag="WHO-wastewater" title="[100] WHO-wastewater">[100]</a></sup>.</li><li><strong>Fekaliekompostering:</strong> Blanda fekalier med kolrikt strö (sågspån, torv, krossade löv, biokol) och låt fulla tunnor vila i slutet kärl. För säker avdödning av tåliga maskägg (<em>Ascaris</em>) och bakterier utan aktiv varmkompostering (&gt;50–55 °C i flera dygn) krävs lång <strong>lagringstid — minst 12–24 månader</strong> i svenskt klimat <sup class="fn-ref"><a href="19-kallor.html#src-who-wastewater" data-ref-tag="WHO-wastewater" title="[100] WHO-wastewater">[100]</a></sup> (tillsats av träaska eller släckt kalk höjer pH &gt;9 och påskyndar avdödningen). Använd färdig latrinkompost i första hand till fruktträd, bärbuskar, skogsodling eller spannmål — aldrig direkt på sallad och rotfrukter som äts råa.</li><li><strong>Gråvatten (disk-, tvätt- och badvatten):</strong></li><li>Häll inte tvålvatten och matfett direkt i sjöar eller nära brunnar. Led gråvatten genom en enkel <strong>fettavskiljare</strong> (t.ex. halm-/grusfilter som byts regelbundet) ut i en bevuxen infiltrationsbädd (t.ex. med sälg/pil) minst 15–30 m nedströms dricksvattenbrunnen <span class="ep-badge ep-gen">allmän kunskap</span>.</li></ol>
+<h3 id="3-6-vanliga-misstag-med-vatten-och-sanitet">3.6 Vanliga misstag med vatten och sanitet</h3>
+<ul><li><strong>Att lita på en eldriven djupbrunn utan reservplan:</strong> När strömmen går är 80 meter ned till vattnet lika illa som ingen brunn alls.</li><li><strong>Att glömma svensk Klorin-styrka:</strong> Underdosering med 3 %-lösning ger falsk trygghet; samtidigt tappar gammalt blekmedel sin styrka efter ett halvår till ett år.</li><li><strong>Att låta hålfiberfilter frysa:</strong> Ett enda frostdygn med fukt i filtret förstör membranet osynligt.</li><li><strong>Att gräva latringrop i grusås eller på berg:</strong> Snabb kontaminering av dricksvattnet vid nästa snösmältning eller skyfall.</li></ul>
+<hr/>
+<h3 id="regnvattenupptagning-i-svenskt-klimat-rakneexempel">Regnvattenupptagning i svenskt klimat: räkneexempel</h3>
+<p>Enligt SMHI:s normalperiod 1991–2020 faller i allmänhet <strong>500–800 mm nederbörd per år</strong> över större delen av Sverige, <strong>1 000–1 300 mm</strong> i sydvästra Sveriges blötaste bebodda områden, och omkring <strong>400 mm</strong> på mindre Östersjööar och i vissa dalgångar i nordligaste Lappland <sup class="fn-ref"><a href="19-kallor.html#src-smhi-klimat" data-ref-tag="SMHI-klimat" title="[84] SMHI-klimat">[84]</a></sup>.</p>
+<p>En enkel formel för användbar regnvattenskörd från tak (efter avdunstning och stänkförlust, verkningsgrad ca 0,8 <span class="ep-badge ep-gen">allmän kunskap</span>) är:</p>
+<blockquote><strong>Skördat vatten (liter/år) ≈ Takyta (m², horisontell projektion) × Årsnederbörd (mm) × 0,8</strong></blockquote>
+<ul><li>Ett vanligt villatak på <strong>100 m²</strong> i ett område med <strong>650 mm/år</strong> ger alltså ca <strong>52 000 liter/år</strong> (~140 L/dygn i årsmedel), vilket räcker långt för bevattning, tvätt, djur och (efter filtrering + kokning/desinfektion) dricksvatten.</li><li><strong>Praktiska krav:</strong> Använd plåt-, tegel- eller betongtak (undvik gammal asbest/eternit och nymålade/tjärade papptak för dricksvatten). Montera en <strong>första-spolningsavledare</strong> (<em>first-flush diverter</em>) som dumpar de första 20–50 litrarna vid varje regn (fågelspillning, pollen, sot), sätt finmaskigt myggnät över inloppet, och förvara vattnet <strong>mörkt och svalt</strong> (algväxt kräver ljus). Töm alltid utomhustunnor före första hårda frosten så att de inte sprängs.</li></ul>
+<h3 id="frostsakring-av-brunn-och-hygienisk-komposttoalett">Frostsäkring av brunn och hygienisk komposttoalett <span class="ep-badge ep-est">uppskattning</span></h3>
+<ul><li><strong>Handpump vintertid:</strong> En vanlig gjutjärnspump fryser sönder på en enda natt om vatten står kvar i pumphuset. Borra ett litet dräneringshål (ca 2–3 mm) i stigröret under frostfritt djup (1,5–2 m ned i brunnen) så att vattnet sjunker undan mellan pumpningarna, eller isolera pumphuset i en halmfylld trälåda.</li><li><strong>Komposttoalett för flergenerationsbruk:</strong> Blanda alltid fekalier med rikligt med kolrikt strö (sågspån, kutterspån, torv, hackad halm eller torra löv — ca 1:1 till 2:1 i volym) för att binda fukt, stoppa flugor och lukt samt ge rätt C:N-balans. Separera urin om möjligt (urin är nästan steril och kan spädas 1:8–1:10 med vatten och användas direkt som kvävegödsel till gräs och buskar, inte på bladgrönsaker som äts råa). Fekaliekomposten måste mogna ostört i <strong>minst 12–24 månader</strong> innan den används — och då endast till fruktträd, prydnadsväxter eller spannmål, aldrig direkt på rotfrukter och sallad.</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="02-skydd-boende-vinter.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">2. Skydd, boende &amp; vinter</span></a>
+          <a class="pager-link pager-next" href="04-nordisk-kost-lagring.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">4. Nordisk kost &amp; lagring</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>11. Brandskydd, Seveso &amp; kärnkraft — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#11-1-brandskydd-och-brandslackning-utan-vattenledningsnat">11.1 Brandskydd och brandsläckning utan vattenledningsnät</a></li><li class="toc-item"><a class="toc-link" href="#11-2-industriella-och-kemiska-restfaror-seveso-anlaggningar">11.2 Industriella och kemiska restfaror (Seveso-anläggningar)</a></li><li class="toc-item"><a class="toc-link" href="#11-3-karnkraftverk-och-stralningsberedskap">11.3 Kärnkraftverk och strålningsberedskap</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="current-article">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 11 / 19</span>
+          <span>~792 ord</span>
+          <span>·</span>
+          <span>ca 4 min läsning</span>
+        </div>
+        <h1 class="article-title">11. Brandskydd och industriella, kemiska samt nukleära restfaror</h1>
+        <p class="article-subtitle">Brandsläckning utan vattenledningsnät, soteld, Seveso-anläggningar och SSM strålskydd.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 11 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~792 ord (ca 4 min)</td></tr>
+            <tr><th>Avsnitt</th><td>3 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>SSM-råd</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Utan kommunalt brandförsvar, trycksatta brandposter, vattenverk och myndighetslarm får en vanlig husbrand eller en läckande industritank helt andra konsekvenser.</p>
+<h3 id="11-1-brandskydd-och-brandslackning-utan-vattenledningsnat">11.1 Brandskydd och brandsläckning utan vattenledningsnät <sup class="fn-ref"><a href="19-kallor.html#src-msb-brand" data-ref-tag="MSB-brand" title="[39] MSB-brand">[39]</a></sup></h3>
+<p>När ett hushåll övergår till vedeldning, levande ljus, fotogenlampor, hemmagjorda skorstenslösningar och lagrade bränslen ökar brandrisken dramatiskt — samtidigt som det inte finns någon brandkår att ringa.</p>
+<ul><li><strong>Släckutrustning i varje byggnad <sup class="fn-ref"><a href="19-kallor.html#src-msb-brand" data-ref-tag="MSB-brand" title="[39] MSB-brand">[39]</a></sup>:</strong></li><li>MSB rekommenderar <strong>6 kg pulversläckare med minst effektivitetsklass 43A 233B C</strong> <sup class="fn-ref"><a href="19-kallor.html#src-msb-brand" data-ref-tag="MSB-brand" title="[39] MSB-brand">[39]</a></sup> (klarar fasta glödbränder A, vätskebränder B och gasbränder C, samt tål <strong>svenska minusgrader</strong> utan att frysa sönder!). Ha minst en per våningsplan samt i verkstad/ladugård.</li><li><strong>Brandfilt (120×180 cm)</strong> i köket (kväver kastrull-/fettbränder och brinnande kläder — häll <strong>aldrig</strong> vatten på brinnande matolja!).</li><li><strong>Batteridrivna brandvarnare + kolmonoxidvarnare</strong> (lagra extra 9V/AA-batterier!).</li><li><strong>Vattenreserver för släckning utan el:</strong></li><li>En frostfri damm, bäck eller nedgrävd cistern inom 30–50 m från husen.</li><li><strong>Hinkkedja och brandyxor/krattor:</strong> Öva hur byn formar en dubbel kedja (en rad skickar fulla hinkar framåt, en rad tomma bakåt). Förvara en manuell spruta (ryggspruta/pyts) och 10–15 plåthinkar märkta "ENDAST BRAND" på en fast plats.</li><li><strong>Byggnads- och skogsbrandskydd (brandgator):</strong></li><li>Lagra aldrig hela vinterns vedförråd eller bränsledunkar kloss an mot bostadshusets yttervägg — håll minst <strong>8–10 meters brandgata</strong> mellan bostad, vedbod, ladugård och smedja!</li><li>Rensa hängrännor och tak från torra barr/löv som annars antänds av gnistor från skorstenen.</li><li><strong>Vid soteld i skorstenen:</strong> Om det dånar kraftigt i skorstenen, slår gnistor ur toppen eller murstocken blir brännhet: <strong>stäng omedelbart alla spjäll och luckor för att strypa syret</strong>, häll <strong>ALDRIG</strong> vatten rakt ner i en glödhet murad skorsten (vattenångan spränger murstocken!), flytta bort brännbart från murstocken på alla våningar (även vinden!) och bevaka skorstenen i minst 24 timmar tills all glöd säkert slocknat <span class="ep-badge ep-gen">allmän brandkunskap</span>.</li></ul>
+<h3 id="11-2-industriella-och-kemiska-restfaror-seveso-anlaggningar">11.2 Industriella och kemiska restfaror (Seveso-anläggningar) <sup class="fn-ref"><a href="19-kallor.html#src-msb-seveso" data-ref-tag="MSB-Seveso" title="[43] MSB-Seveso">[43]</a></sup></h3>
+<p>Sverige har hundratals s.k. <strong>Seveso-anläggningar</strong> (kemiindustrier, pappers- och massabruk, raffinaderier, oljedepåer, gödsellager, kyl-/frysanläggningar med ammoniak och vattenverk med klorgas) som hanterar stora mängder farliga kemikalier <sup class="fn-ref"><a href="19-kallor.html#src-msb-seveso" data-ref-tag="MSB-Seveso" title="[43] MSB-Seveso">[43]</a></sup>. Vid en plötslig och oplanerad samhällskollaps kan utebliven kylning, bortfall av övervakning, korrosion eller bränder leda till okontrollerade utsläpp veckor eller månader efter kollapsen.</p>
+<ul><li><strong>Kartlägg i förväg:</strong> Ta reda på vilka industrier, depåer och större järnvägsknutar som ligger inom 10–20 km från din bostad, samt vilken som är den <strong>förhärskande vindriktningen</strong> (i Sverige oftast sydvästlig).</li><li><strong>Klor och ammoniak — typiska gasmoln <span class="ep-badge ep-gen">allmän kemi</span>:</strong></li><li><em>Klorgas (Cl₂):</em> Gulgrön, stickande lukt, <strong>tyngre än luft</strong> — samlas i källare, svackor och bottenvåningar! Fly uppåt i byggnaden eller vinkelrätt mot vindriktningen.</li><li><em>Ammoniak (NH₃):</em> Skarp stickande lukt, <strong>lättare än luft</strong> i gasform (men kall kondenserad dimma kryper längs marken initialt), fräter på ögon och luftvägar.</li><li><strong>Skydd inomhus vid gasmoln:</strong> Gå omedelbart in, stäng fönster, dörrar och ventilation, tejpa springor med plast/tejp och lägg blöta handdukar vid dörrtrösklar. När molnet passerat (ofta efter några timmar), vädra ur ordentligt eller evakuera vinkelrätt mot vinden bort från källan.</li></ul>
+<h3 id="11-3-karnkraftverk-och-stralningsberedskap">11.3 Kärnkraftverk och strålningsberedskap <sup class="fn-ref"><a href="19-kallor.html#src-ssm-jod" data-ref-tag="SSM-jod" title="[91] SSM-jod">[91]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-ssm-inomhus" data-ref-tag="SSM-inomhus" title="[90] SSM-inomhus">[90]</a></sup></h3>
+<p>Sverige har tre aktiva kärnkraftsplatser (Forsmark, Oskarshamn, Ringhals) samt anläggningar för använt bränsle (Clab i Oskarshamn) och grannländers verk (t.ex. Finland/Ryssland). Moderna reaktorer snabbstoppar automatiskt vid elnätsbortfall och har dieselreservkraft för restvärmekylning i dagar/veckor — men i en total, långvarig kollaps utan bränsleleveranser och underhåll finns en verklig risk för härdskada eller utsläpp från bränslebassänger om kylningen till slut upphör <span class="ep-badge ep-gen">osäkert, beror på nedstängningsförlopp</span>.</p>
+<ul><li><strong>Avstånd och vindriktning:</strong> En bosättning bör helst ligga minst <strong>30–50+ km</strong> bort och inte i direkt huvudvindriktning från ett kärnkraftverk (även om radioaktiva moln vid regn kan ge lokalt nedfall mycket längre bort, som efter Tjernobyl 1986 i Gävleborg/Västernorrland).</li><li><strong>Inomhusvistelse <sup class="fn-ref"><a href="19-kallor.html#src-ssm-inomhus" data-ref-tag="SSM-inomhus" title="[90] SSM-inomhus">[90]</a></sup>:</strong> Vid misstänkt radioaktivt utsläpp är den viktigaste omedelbara åtgärden att <strong>stanna inomhus där väggar och tak är som tjockast</strong> (källare eller innersta rummet i stenhus/betonghus ger bäst avskärmning; även ett vanligt trähus minskar dosen betydligt). Stäng dörrar, fönster, vädringsluckor och all ventilation <sup class="fn-ref"><a href="19-kallor.html#src-ssm-inomhus" data-ref-tag="SSM-inomhus" title="[90] SSM-inomhus">[90]</a></sup>.</li><li><strong>Skydda djur, foder och vatten <sup class="fn-ref"><a href="19-kallor.html#src-ssm-inomhus" data-ref-tag="SSM-inomhus" title="[90] SSM-inomhus">[90]</a></sup>:</strong> Ta in boskap och husdjur i stallar/ladugårdar, stäng dörrar och ventiler, och <strong>täck över hö, foder och öppna vattenkar</strong> med presenning/plast så radioaktiva partiklar inte faller ned i näringskedjan <sup class="fn-ref"><a href="19-kallor.html#src-ssm-inomhus" data-ref-tag="SSM-inomhus" title="[90] SSM-inomhus">[90]</a></sup>.</li><li><strong>Jodtabletter (kaliumjodid) — exakt regelverk <sup class="fn-ref"><a href="19-kallor.html#src-ssm-jod" data-ref-tag="SSM-jod" title="[91] SSM-jod">[91]</a></sup>:</strong></li><li>Skyddar <em>enbart</em> mot radioaktiv jod-131 i sköldkörteln (inte mot cesium-137 eller yttre gammastrålning!).</li><li>Enligt Strålsäkerhetsmyndigheten gäller jodtabletter <strong>gravida, ammande och personer upp till 40 år</strong> — för personer över 40 år gör de ingen nytta (ingen visad risk för sköldkörtelcancer från radioaktiv jod) och <strong>djur ska inte äta jodtabletter</strong> <sup class="fn-ref"><a href="19-kallor.html#src-ssm-jod" data-ref-tag="SSM-jod" title="[91] SSM-jod">[91]</a></sup>.</li><li>Tajmingen är avgörande (bäst effekt strax före eller inom några timmar efter exponering); följ åldersdoseringen på förpackningen <sup class="fn-ref"><a href="19-kallor.html#src-ssm-jod" data-ref-tag="SSM-jod" title="[91] SSM-jod">[91]</a></sup>.</li><li><strong>Sanering efter nödvändig utomhusvistelse <sup class="fn-ref"><a href="19-kallor.html#src-ssm-inomhus" data-ref-tag="SSM-inomhus" title="[90] SSM-inomhus">[90]</a></sup>:</strong> Om du absolut måste gå ut, bär mun-/nässkydd och täckande regnkläder som lätt kan spolas av. Ta av ytterkläder och skor <em>utanför</em> bostaden (lägg i sluten påse), duscha/tvätta hud och hår med ljummet vatten och vanlig tvål — använd <strong>inte</strong> hårbalsam (binder radioaktiva partiklar till håret!) <span class="ep-badge ep-gen">allmän strålskyddskunskap</span>.</li></ul>
+<hr/>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="10-bransle-gengas-etanol-biodiesel.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">10. Bränsle, gengas &amp; kolning</span></a>
+          <a class="pager-link pager-next" href="12-hantverk-smide-urban-mining.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">12. Hantverk, smide &amp; urban mining</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

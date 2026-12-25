@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>14. Nordiska transporter &amp; logistik — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#14-2-cykelunderhall-vintertransporter-och-dragkarror-utan-re">14.2 Cykelunderhåll, vintertransporter och dragkärror utan reservdelsbutik</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="current-article">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 14 / 19</span>
+          <span>~458 ord</span>
+          <span>·</span>
+          <span>ca 2 min läsning</span>
+        </div>
+        <h1 class="article-title">14. Nordiska transporter och logistik</h1>
+        <p class="article-subtitle">Cyklar utan reservdelsbutik, vintertransporter, kälkar, dragkärror, båtar och arbetshästar.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 14 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~458 ord (ca 2 min)</td></tr>
+            <tr><th>Avsnitt</th><td>1 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Vinterlogistik</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Efter att bilarna stannat (år 1–3) krymper världens praktiska radie från 500 km per dag till <strong>15–40 km per dag</strong>. Rätt transportmedel för rätt svensk årstid avgör om byn kan hämta salt från kusten, forsla ut timmer ur skogen och byta överskott med grannbyar.</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Transportmedel</th><th>Säsong</th><th>Lastkapacitet</th><th>Dagsetapp</th><th>Styrkor &amp; begränsningar</th></tr></thead><tbody><tr><td><strong>Till fots med ryggsäck</strong></td><td>Året runt</td><td>15–25 kg/person</td><td>15–30 km</td><td>Tar sig fram överallt; hög kalorikostnad per ton-km</td></tr><tr><td><strong>Skidor (träskidor / breda turskidor) + pulka</strong></td><td>Vinter (snö)</td><td><strong>40–80+ kg</strong> i pulka per person</td><td>15–30 km</td><td><strong>Överlägset i djupsnö!</strong> Träskidor (tjärade) kan repareras/tillverkas lokalt; pulkan skonar knän och rygg</td></tr><tr><td><strong>Sparkstötting (spark)</strong></td><td>Vinter (packad väg/is)</td><td>30–60 kg</td><td>20–40 km</td><td>Snabb och enkel på plogade/upptrampade vägar och blankis</td></tr><tr><td><strong>Cykel &amp; lastcykel / cykelkärra</strong></td><td>Barmark (apr–nov)</td><td><strong>50–150 kg</strong> med tvåhjulig kärra</td><td>40–80 km</td><td><strong>Högst energieffektivitet av alla landfordon!</strong> Lagra massor av slangar, däck (gärna punkteringsskyddade), kedjor, lagningslappar, ekrar och lagerfett!</td></tr><tr><td><strong>Roddbåt, kanot &amp; timmerflotte</strong></td><td>Isfria vatten</td><td><strong>200–1 000+ kg</strong></td><td>20–50 km</td><td><strong>Sveriges historiska motorvägar</strong> (älvar, sjösystem, skärgård). Flyttar tunga laster (spannmål, salt, järn) med minimal ansträngning</td></tr><tr><td><strong>Dragdjur (arbetshäst / oxe med vagn eller kälke)</strong></td><td>Året runt</td><td><strong>500–1 500+ kg</strong> (ännu mer på vinterföre med kälke!)</td><td>20–35 km</td><td>Enda förnybara tunga dragkraften för plöjning och timmer; kostar 0,6–1,0 ha hö/år <sup class="fn-ref"><a href="19-kallor.html#src-equidiary-h-st" data-ref-tag="Equidiary-häst" title="[12] Equidiary-häst">[12]</a></sup> och kräver kunskap om seldon/hovslageri</td></tr></tbody></table></div>
+<p><strong>Väg- och brounderhåll utan asfalt:</strong> Asfaltvägar bryts ned av tjäle och rötter på 10–20 år, och träbroar ruttnar. En bygemenskap måste avsätta gemensamma arbetsdagar varje vår för att rensa vägdiken (vatten i vägkroppen förstör vägen!), fylla potthål med grus och inspektera brofästen.</p>
+<hr/>
+<h3 id="14-2-cykelunderhall-vintertransporter-och-dragkarror-utan-re">14.2 Cykelunderhåll, vintertransporter och dragkärror utan reservdelsbutik <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>När bränslet tar slut blir <strong>cykeln</strong> det absolut mest energieffektiva person- och lättgodsfordonet på barmark — en cyklist färdas 3–4 gånger snabbare och bär 3–4 gånger mer last per kalori än en gående person.</p>
+<ul><li><strong>Val av "kollapscykel":</strong> En enkel, robust stålramscykel med <strong>fotbroms eller mekaniska fälgbromsar</strong>, utan hydraulik, utan fjädring och med vanliga 26" eller 28" hjul (lättast att hitta donatordelar till överallt i Sverige). En enkel <strong>cykelkärra</strong> på två hjul gör att en enda person kan frakta 50–80 kg potatis, ved eller vatten.</li><li><strong>Reservdelslager per cykel (tar minimal plats):</strong> 4–6 extra innerslangar + 2 punkteringslagningssatser (solution + lappar), 2 kraftiga ytterdäck, 2 extra kedjor + kedjebrytare + snabblänkar, bromsvajrar/bromsklossar, ekrar + ekernyckel, kullagerfett och en pålitlig golvpump i metall.</li><li><strong>Vintertransporter i snö:</strong> När vägar inte längre plogas är cyklar och bilar värdelösa 4–6 månader per år i stora delar av Sverige. Säkra i förväg <strong>träskidor/turskidor med bred bäryta</strong> (typ Tegsnäs eller Vita Blixten med tåliga kabelbindningar som passar vanliga vinterstövlar), <strong>snöskor</strong>, <strong>fjällpulka</strong> (för 30–60 kg last bakom skidåkare) och <strong>sparkstötting</strong> (suverän på packad snö och is). För tyngre timmer- och hötransporter vintertid krävs <strong>dragsälke/kälke</strong> (för handkraft eller nordsvensk brukshäst, se avsnitt 5).</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="13-kommunikation-navigation.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">13. Kommunikation &amp; navigation</span></a>
+          <a class="pager-link pager-next" href="15-sakerhet-vakt-begravning.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">15. Säkerhet, vakt &amp; begravning</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

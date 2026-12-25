@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>2. Skydd, boende &amp; vinter — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#2-1-kyla-hypotermi-och-koldskador">2.1 Kyla, hypotermi och köldskador</a></li><li class="toc-item"><a class="toc-link" href="#2-2-kladsel-enligt-flerlagersprincipen-i-svenskt-klimat">2.2 Klädsel enligt flerlagersprincipen i svenskt klimat</a></li><li class="toc-item"><a class="toc-link" href="#2-3-det-som-fungerar-direkt-i-en-kall-bostad-varmzon-teknik">2.3 Det som fungerar direkt i en kall bostad (&quot;varmzon&quot;-teknik)</a></li><li class="toc-item"><a class="toc-link" href="#2-4-val-av-langsiktig-boplats-ar-1-och-framat">2.4 Val av långsiktig boplats (år 1 och framåt)</a></li><li class="toc-item"><a class="toc-link" href="#2-5-barriarer-larm-och-passiv-sakerhet-i-boendet">2.5 Barriärer, larm och passiv säkerhet i boendet</a></li><li class="toc-item"><a class="toc-link" href="#svenska-klimatzoner-och-dimensionering-efter-smhi">Svenska klimatzoner och dimensionering efter SMHI</a></li><li class="toc-item"><a class="toc-link" href="#varmehushallning-mikroklimat-och-brandskydd-i-eldstad">Värmehushållning, mikroklimat och brandskydd i eldstad</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="current-article">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 2 / 19</span>
+          <span>~1 420 ord</span>
+          <span>·</span>
+          <span>ca 7 min läsning</span>
+        </div>
+        <h1 class="article-title">2. Skydd, boende, värmefysik och nordisk vinteröverlevnad</h1>
+        <p class="article-subtitle">Hypotermi, klädsel, varmzon-teknik, SMHI:s klimatzoner och långsiktig boplats.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 2 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 420 ord (ca 7 min)</td></tr>
+            <tr><th>Avsnitt</th><td>7 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>SMHI-zoner</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>I Sverige råder uppvärmningsbehov under 6–9 månader per år beroende på breddgrad. En person i vila producerar ungefär 80–100 W kroppsvärme; i -15 °C och blåst förlorar en dåligt klädd kropp värme många gånger snabbare. Att förstå värmeförlustens fyra mekanismer — <strong>ledning</strong> (kontakt med kall mark/golv), <strong>konvektion</strong> (vind och drag), <strong>strålning</strong> (från bar hud och huvud) och <strong>avdunstning</strong> (svett och blöta kläder) — är direkt livsavgörande <span class="ep-badge ep-gen">allmän kunskap</span>.</p>
+<h3 id="2-1-kyla-hypotermi-och-koldskador">2.1 Kyla, hypotermi och köldskador</h3>
+<p>Medicinskt definieras accidentell hypotermi som en kärntemperatur på <strong>35 °C eller lägre</strong> <sup class="fn-ref"><a href="19-kallor.html#src-narkosguiden-hypo" data-ref-tag="Narkosguiden-hypo" title="[46] Narkosguiden-hypo">[46]</a></sup>. Kombinationen av stort trauma (t.ex. fraktur eller blödning) och hypotermi ned till 33 °C kan öka dödligheten med upp till <strong>40 %</strong> eftersom blodkoagulationen försämras kraftigt i kyla <sup class="fn-ref"><a href="19-kallor.html#src-narkosguiden-hypo" data-ref-tag="Narkosguiden-hypo" title="[46] Narkosguiden-hypo">[46]</a></sup>.</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Hypotermistadium (Schweiziska skalan)</th><th>Ungefärlig kärntemp</th><th>Typiska symtom</th><th>Fältåtgärd utan sjukhus</th></tr></thead><tbody><tr><td><strong>Stadie 1 (Mild)</strong></td><td>35–32 °C</td><td>Vaken, kraftiga frossbrytningar, fumliga händer, nedsatt omdöme</td><td>In i skydd, byt blöta kläder mot torrt, varm söt dryck, isolera från marken, lätt rörelse om personen är stabil</td></tr><tr><td><strong>Stadie 2 (Måttlig)</strong></td><td>32–28 °C</td><td>Slö, förvirrad, <strong>frossbrytningarna avtar eller slutar</strong> (livsfarligt varningstecken!), långsam puls/andning</td><td>Hantera ytterst varsamt (häftig rörelse kan utlösa hjärtarytmi), ingen dryck om medvetandesänkt, isolera i sovsäck/filtar med värmepåsar/varmvattenflaskor mot bål, armhålor och ljumskar (ej direkt mot bar hud)</td></tr><tr><td><strong>Stadie 3 (Svår)</strong></td><td>28–24 °C</td><td>Medvetslös, knappt kännbar puls, mycket långsam andning</td><td>Extremt varsam horisontell hantering, passiv + aktiv båluppvärmning, håll luftväg fri. Mycket hög dödlighet utan sjukhus</td></tr><tr><td><strong>Stadie 4 (Kliniskt död)</strong></td><td>&lt;24 °C</td><td>Inga tydliga livstecken</td><td>I fält utan ECLS/sjukhus nästan alltid dödlig, men kontrollera andning/puls i minst 60 sekunder innan någon dödförklaras</td></tr></tbody></table></div>
+<p><strong>Köldskador (förfrysning):</strong> Drabbar främst fingrar, tår, öron, näsa och kinder <sup class="fn-ref"><a href="19-kallor.html#src-1177-koldskador" data-ref-tag="1177-koldskador" title="[1] 1177-koldskador">[1]</a></sup>. Tidiga tecken är smärta följt av känselbortfall och kall, blek hud (senare röd/blå vid djupare skada).</p>
+<ul><li><strong>Gör så här <sup class="fn-ref"><a href="19-kallor.html#src-1177-koldskador" data-ref-tag="1177-koldskador" title="[1] 1177-koldskador">[1]</a></sup>:</strong> Ta personen i skydd från vind, byt till torra kläder, ge varm söt dryck, <strong>ta genast av ringar och trånga klockor</strong> (svullnad vid upptining kan strypa blodflödet), och värm försiktigt <strong>hud mot hud</strong> (fingrar i armhåla, tår mot annans mage/armhåla, kind mot varm hand).</li><li><strong>Gör ALDRIG:</strong> Gnugga aldrig förfrusen hud med snö eller händer (krossar iskristaller genom cellväggar), värm aldrig framför öppen eld eller element (känsellös hud bränns svårt), och tina aldrig upp en djup köldskada på fötter om personen strax måste gå vidare i kyla — <strong>återfrysning</strong> orsakar mycket värre vävnadsdöd än att fördröja upptiningen tills man nått säkert skydd <span class="ep-badge ep-gen">allmän kunskap</span> <sup class="fn-ref"><a href="19-kallor.html#src-1177-koldskador" data-ref-tag="1177-koldskador" title="[1] 1177-koldskador">[1]</a></sup>.</li></ul>
+<h3 id="2-2-kladsel-enligt-flerlagersprincipen-i-svenskt-klimat">2.2 Klädsel enligt flerlagersprincipen i svenskt klimat <span class="ep-badge ep-gen">allmän kunskap</span></h3>
+<p>Bomull binder fukt, leder bort värme snabbt och torkar långsamt ("cotton kills"). För långsiktig överlevnad i Norden är <strong>ull</strong> (merino eller vanlig fårull) och <strong>vadmal/läder</strong> överlägsna eftersom ull värmer även fuktig och är gnisttålig vid vedeldning (syntetfleece smälter av glöd).</p>
+<ol><li><strong>Lager 1 (närmast kroppen):</strong> Ullunderställ som transporterar bort fukt. Undvik svettning vid hårt arbete — ta av ett lager <em>innan</em> du börjar svettas.</li><li><strong>Lager 2 (mellanlager/isolering):</strong> Tjock ylletröja, ullfrotté eller dun-/fiberväst. Skapar stillastående luftfickor.</li><li><strong>Lager 3 (skal):</strong> Vind- och snötätt, ej helt plasttätt (ventilerande bomulls-/polyesterväv som G-1000, vadmal eller vaxad duk) så kondens kan vädras ut.</li><li><strong>Extremiteter:</strong> Mössa/balaklava, dubbla vantar (tunn ullinnervante + rymlig tumvante i läder/vadmal) och rymliga kängor/stövlar med tjocka ullsula + två par ullsockor (trånga skor stryper blodcirkulationen och ger snabb förfrysning).</li></ol>
+<h3 id="2-3-det-som-fungerar-direkt-i-en-kall-bostad-varmzon-teknik">2.3 Det som fungerar direkt i en kall bostad ("varmzon"-teknik)</h3>
+<p>När fjärrvärme eller el försvinner i januari sjunker temperaturen i ett vanligt svenskt hus snabbt. Målet är inte att hålla 21 °C i hela huset, utan att hålla <strong>ett rum över +10 till +15 °C</strong> med minimal bränsleåtgång <sup class="fn-ref"><a href="19-kallor.html#src-msb-varme" data-ref-tag="MSB-varme" title="[44] MSB-varme">[44]</a></sup>:</p>
+<ul><li><strong>Välj rätt rum:</strong> Ett litet rum på nedre botten eller mitt i huset med få ytterväggar, gärna med eldstad eller i direkt anslutning till den.</li><li><strong>Täta och isolera:</strong> Häng tjocka filtar, mattor eller täcken över fönster (lämna ljusinsläpp dagtid om solen ligger på) och dörrspringor. Lägg mattor, liggunderlag eller kartong på kalla golv.</li><li><strong>Tält i rummet:</strong> Ett vanligt campingtält (eller en koja byggd av filtar över ett matbord) inne i det varmaste rummet skapar en mikroklimatzon som ofta blir 5–10 °C varmare än rumsluften enbart av kroppsvärmen från 2–4 sovande personer <span class="ep-badge ep-est">uppskattning</span>.</li><li><strong>Värmeflaskor i sovsäcken:</strong> Koka vatten, fyll en tät metall- eller Nalgene-flaska, linda i en ullsocka och lägg vid fötterna i sovsäcken.</li><li><strong>Ventilation:</strong> Täta aldrig helt lufttätt! Människor producerar fukt och koldioxid, och varje eldstad kräver förbränningsluft. Lämna alltid en kontrollerad tilluftsventil.</li></ul>
+<h3 id="2-4-val-av-langsiktig-boplats-ar-1-och-framat">2.4 Val av långsiktig boplats (år 1 och framåt) <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>En plats som känns idyllisk i juli kan vara obeboelig i februari. Utvärdera en långsiktig bosättning efter dessa sju hårda kriterier:</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Kriterium</th><th>Önskvärt läge i Sverige</th><th>Varningssignal / fälla</th></tr></thead><tbody><tr><td><strong>Vatten</strong></td><td>Grävd brunn (&lt;7 m till vattenyta för handpump) + naturlig källa/bäck/sjö i närheten</td><td>Enbart djupborrad brunn (50–120 m) utan manuell djupbrunnspump eller bäck</td></tr><tr><td><strong>Odlingsmark</strong></td><td>Sydsluttning med djup, stenfattig morän/lerjord, frostfritt mikroklimat (inte i dalbotten!)</td><td>Kalluftssänka/mosse där nattfrost slår ut potatis i juni och augusti</td></tr><tr><td><strong>Skog &amp; ved</strong></td><td>Minst 2–4 hektar blandskog (björk, al, gran, tall) per hushåll för uthålligt veduttag</td><td>Öppen slättbygd utan tillgång till ved</td></tr><tr><td><strong>Fiske &amp; vilt</strong></td><td>Närhet till näringsrik insjö eller kustvatten (ger fett, protein och ev. jod)</td><td>Helt isolerat höglänt område med näringsfattiga vatten</td></tr><tr><td><strong>Avstånd till faror</strong></td><td>Minst 10–30 km från större tätorter, kärnkraftverk (Ringhals, Forsmark, Oskarshamn), stora Seveso-industrier och motorvägar</td><td>Nedströms industrier eller direkt vid genomfartsled</td></tr><tr><td><strong>Byggnadsstomme</strong></td><td>Timmerhus eller tjockt trähus med befintlig murstock, kakelugn/vedspis och jordkällare</td><td>Modernt eluppvärmt hus utan skorsten eller murstock</td></tr><tr><td><strong>Grannskap</strong></td><td>Glesbygd med 5–20 fungerande gårdar inom 5 km som kan samarbeta om vakt, vård och arbetsbyte</td><td>Helt ensam stuga 30 km från alla andra (en bruten fotled blir dödlig)</td></tr></tbody></table></div>
+<h3 id="2-5-barriarer-larm-och-passiv-sakerhet-i-boendet">2.5 Barriärer, larm och passiv säkerhet i boendet <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>Utan elnät och polis bygger grundläggande skalskydd på <strong>förvarning, avskräckning och flyktvägar</strong> snarare än fästningsbygge:</p>
+<ul><li><strong>Siktlinjer:</strong> Röj sly inom 20–30 meter från bostadshus och uthus så ingen kan närma sig oupptäckt, samtidigt som huset inte syns direkt från större väg.</li><li><strong>Mekaniska barriärer:</strong> Rejäla dörrbommar inifrån, fönsterluckor i trä (isolerar dessutom mot vinterkyla!), och låsbara förråd/jordkällare.</li><li><strong>Enkla larm:</strong> Grusgångar som knastrar, uppspända snubbeltrådar kopplade till metallburkar/bjällror runt uthus, samt vakthund (som dock kostar mat).</li><li><strong>Minst två utgångar:</strong> Varje sovrum och byggnad måste ha en alternativ utrymningsväg vid brand (fönster med stege/rep på övervåning) eller intrång.</li></ul>
+<hr/>
+<h3 id="svenska-klimatzoner-och-dimensionering-efter-smhi">Svenska klimatzoner och dimensionering efter SMHI</h3>
+<p>Sverige spänner över mycket olika vinterförhållanden. Enligt SMHI:s normalperiod 1991–2020 ligger medeltemperaturen i januari på <strong>1–2 plusgrader</strong> vid Götalands kuster men ned mot <strong>−15 °C</strong> i inre Lapplands dalgångar, med extremtemperaturer ibland <strong>under −40 °C</strong> <sup class="fn-ref"><a href="19-kallor.html#src-smhi-klimat" data-ref-tag="SMHI-klimat" title="[84] SMHI-klimat">[84]</a></sup>. Medan södra Sveriges kuster mest har regn och kortvarigt snötäcke har norra Sverige och fjällen snötäcke i <strong>genomsnitt drygt sex månader per år</strong> <sup class="fn-ref"><a href="19-kallor.html#src-smhi-klimat" data-ref-tag="SMHI-klimat" title="[84] SMHI-klimat">[84]</a></sup>. Det innebär att bostad, vedlager och vinterkläder måste dimensioneras efter den lokala klimatzonen — inte efter riksgenomsnittet:</p>
+<ul><li><strong>Götaland och södra kusterna:</strong> Största faran är långvarig rå fukt runt 0 °C (hög risk för nedkylning genom blöta kläder, mögel i ouppvärmda rum och ruttnande ved om tak saknas).</li><li><strong>Svealand och södra Norrland:</strong> Stabil vinterkyla (−10 till −25 °C i perioder) kräver fungerande eldstad, rejäla vedlager (ofta 10–15 m³ travat per år för ett äldre hus, mindre om man stänger av rum <span class="ep-badge ep-est">uppskattning</span>) och snöröjning.</li><li><strong>Inre Norrland och fjällnära lägen:</strong> Extremkyla (−30 till −40 °C) gör varje fel i isolering, ventilation eller skorsten livshotande inom timmar.</li></ul>
+<h3 id="varmehushallning-mikroklimat-och-brandskydd-i-eldstad">Värmehushållning, mikroklimat och brandskydd i eldstad <span class="ep-badge ep-est">uppskattning</span></h3>
+<ul><li><strong>Stäng av huset och bygg ett mikrorum:</strong> Värmeförlusten är proportionell mot ytterväggsytan och temperaturskillnaden. Genom att stänga dörrar, täta med filtar, hänga tjocka gardiner för fönster och samla alla i ett enda rum på 12–20 m² (helst rummen runt murstocken) sjunker vedbehovet med 50–70 %. Ett vanligt kupoltält uppslaget inne i vardagsrummet höjer sovtemperaturen med 4–8 °C enbart av kroppsvärme.</li><li><strong>Undvik frostfickor vid val av ny eller långsiktig plats:</strong> Kall luft är tyngre än varm och rinner ned i låga dalgångar (vilket SMHI bekräftar: de kallaste vintertemperaturerna finns i dalgångarna <sup class="fn-ref"><a href="19-kallor.html#src-smhi-klimat" data-ref-tag="SMHI-klimat" title="[84] SMHI-klimat">[84]</a></sup>). Placera bostad och köksträdgård en bit upp på en syd- eller sydvästsluttning med skyddande skog i norr och nordost — det ger både varmare vinternätter och flera veckors längre odlingssäsong.</li><li><strong>Skorstensbrand och tjärbildning (kreosot):</strong> Eldning med sur/fuktig ved eller hårt strypt lufttillförsel (pyreldning över natten) avsätter brandfarlig tjära i rökgången. Elda kort och hett med torr ved (&lt;20 % fukthalt <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup>), sota skorstenen regelbundet med sotningslod och viska, och ha alltid en hink sand eller torrpulversläckare redo (häll aldrig vatten rakt ned i en glödhet murstock — ångexplosionen kan spränga skorstenen).</li><li><strong>Kondens och fukt:</strong> Människors utandningsluft och matlagning avger 1–2 liter vattenånga per person och dygn. Vädra kort och kraftigt (tvärdrag 2–3 minuter mitt på dagen) hellre än att ha ett fönster på glänt hela dagen; fuktiga väggar och kläder isolerar drastiskt sämre.</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="01-forsta-72-timmarna.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">1. Första 72 timmarna</span></a>
+          <a class="pager-link pager-next" href="03-vatten-brunnar-sanitet.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">3. Vatten, brunnar &amp; sanitet</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

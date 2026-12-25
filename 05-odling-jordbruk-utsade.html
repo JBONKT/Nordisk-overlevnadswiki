@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>5. Odling, jordbruk &amp; utsäde — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#5-1-svenska-skordenivaer-2025-konventionellt-kontra-ekologis">5.1 Svenska skördenivåer 2025: konventionellt kontra ekologiskt</a></li><li class="toc-item"><a class="toc-link" href="#5-2-sjalvhushallsareal-per-person">5.2 Självhushållsareal per person</a></li><li class="toc-item"><a class="toc-link" href="#5-3-sexarig-svensk-vaxtfoljd-utan-konstgodsel">5.3 Sexårig svensk växtföljd utan konstgödsel</a></li><li class="toc-item"><a class="toc-link" href="#5-4-de-storsta-hoten-i-falt-potatisbladmogel-och-skadedjur">5.4 De största hoten i fält: potatisbladmögel och skadedjur</a></li><li class="toc-item"><a class="toc-link" href="#5-5-froodling-och-utsade-overlevnad-efter-ar-1">5.5 Fröodling och utsäde — överlevnad efter år 1</a></li><li class="toc-item"><a class="toc-link" href="#4-arig-nordisk-vaxtfoljd-och-kaloriutbyte-per-100-m">4-årig nordisk växtföljd och kaloriutbyte per 100 m²</a></li><li class="toc-item"><a class="toc-link" href="#froodling-livslangd-och-groningstest">Fröodling, livslängd och groningstest</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="current-article">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 5 / 19</span>
+          <span>~1 328 ord</span>
+          <span>·</span>
+          <span>ca 6 min läsning</span>
+        </div>
+        <h1 class="article-title">5. Odling, kretsloppsjordbruk utan konstgödsel och utsädesförsörjning</h1>
+        <p class="article-subtitle">Slutliga 2025-skördar (konv./eko), 6- och 4-årig växtföljd, bladmögel och fröodling.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 5 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 328 ord (ca 6 min)</td></tr>
+            <tr><th>Avsnitt</th><td>7 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Växtföljd, Frötabell</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Utan importerad mineralgödsel (Haber-Bosch-kväve och bruten fosfor), dieseltraktorer och kemiska bekämpningsmedel sjunker hektarskördarna kraftigt och arbetsinsatsen per kalori mångdubblas. Att planera utifrån konventionella rekordsiffror leder till svält redan år 2.</p>
+<h3 id="5-1-svenska-skordenivaer-2025-konventionellt-kontra-ekologis">5.1 Svenska skördenivåer 2025: konventionellt kontra ekologiskt</h3>
+<p>Jordbruksverkets slutliga statistik för 2025 (publicerad 22 april 2026) <sup class="fn-ref"><a href="19-kallor.html#src-jbv-slutlig-2025" data-ref-tag="JBV-slutlig-2025" title="[28] JBV-slutlig-2025">[28]</a></sup> och den ekologiska skördestatistiken för 2025 (publicerad 16 juni 2026) <sup class="fn-ref"><a href="19-kallor.html#src-jbv-eko-2025" data-ref-tag="JBV-eko-2025" title="[27] JBV-eko-2025">[27]</a></sup> ger ett konkret, modernt svenskt riktmärke — men kom ihåg att <strong>2025 var ett gynnsamt toppår</strong> (näst högsta spannmåls- och potatisskörden). I en kollaps utan modern gödsel, traktorer och besprutning måste man räkna med <strong>ekologiska nivåer minus ytterligare 20–40 %</strong> som säkerhetsmarginal, samt enskilda missväxtår (som torkan 2018 eller det våta 2023) <span class="ep-badge ep-est">uppskattning</span>.</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Gröda</th><th>Slutlig riksskörd 2025 (konv.) <sup class="fn-ref"><a href="19-kallor.html#src-jbv-slutlig-2025" data-ref-tag="JBV-slutlig-2025" title="[28] JBV-slutlig-2025">[28]</a></sup></th><th>Ekologisk skörd 2025 <sup class="fn-ref"><a href="19-kallor.html#src-jbv-eko-2025" data-ref-tag="JBV-eko-2025" title="[27] JBV-eko-2025">[27]</a></sup></th><th>Eko i % av konv.</th><th>Ungefärlig energi (kcal/kg ätbar råvara)</th></tr></thead><tbody><tr><td><strong>Matpotatis</strong></td><td><strong>35 130 kg/ha</strong></td><td><strong>~23 750 kg/ha</strong> (28 500 t / 1 200 ha)</td><td>~68 %</td><td>~750–800 kcal/kg (ca <strong>18–26 M kcal/ha</strong> vid eko/konv!)</td></tr><tr><td><strong>Höstvete</strong></td><td><strong>7 610 kg/ha</strong></td><td><strong>4 650 kg/ha</strong></td><td>~61 %</td><td>~3 300 kcal/kg (ca <strong>15 M kcal/ha</strong> eko)</td></tr><tr><td><strong>Vårkorn</strong></td><td><strong>5 690 kg/ha</strong></td><td><em>(ej särredov. i utdrag, typ ~60–70 %)</em></td><td>~60–70 %</td><td>~3 300 kcal/kg</td></tr><tr><td><strong>Havre</strong></td><td><strong>4 890 kg/ha</strong></td><td><strong>~3 466 kg/ha</strong> (96 000 t / 27 700 ha)</td><td>~71 %</td><td>~3 700 kcal/kg (hög fetthalt ~7 %!)</td></tr><tr><td><strong>Ärter</strong></td><td><strong>3 640 kg/ha</strong></td><td><strong>2 530 kg/ha</strong></td><td>~70 %</td><td>~3 400 kcal/kg (ca 22 % protein!)</td></tr><tr><td><strong>Åkerbönor</strong></td><td><em>(se eko)</em></td><td><strong>3 070 kg/ha</strong></td><td>~65–75 %</td><td>~3 400 kcal/kg (ca 26 % protein!)</td></tr><tr><td><strong>Höstraps</strong></td><td><strong>3 810 kg/ha</strong></td><td><strong>2 460 kg/ha</strong></td><td>~65 %</td><td>~40–45 % olja (~9 000 kcal/kg olja)</td></tr><tr><td><strong>Slåttervall (grovfoder)</strong></td><td><strong>5 310 kg ts/ha</strong></td><td><em>(lägre utan N-gödsel, ofta 3 000–4 500 kg ts/ha)</em></td><td>—</td><td>Foder till idisslare/häst</td></tr></tbody></table></div>
+<p><strong>Varför potatis + baljväxter + havre/råg vinner i Sverige:</strong> Potatis ger mer kalorier per kvadratmeter än någon annan nordisk basgröda och kan odlas med enbart spade/grep. Havre tål magrare, surare svenska jordar och ger både kolhydrater och värdefullt fett. Ärter och åkerbönor fixerar sitt eget kväve ur luften och levererar nödvändigt protein. Kålrot, morot, palsternacka och vitkål kompletterar med lagringsbara vitaminer.</p>
+<h3 id="5-2-sjalvhushallsareal-per-person">5.2 Självhushållsareal per person</h3>
+<p>En vuxen med hårt arbete behöver ca <strong>1 000 000–1 200 000 kcal per år</strong>.</p>
+<ul><li>I svenskt konventionellt jordbruk visar beräkningar (SLU 2026) att ren växtodling kräver omkring 0,07–0,15 ha/person medan dagens blandkost med mycket kött/mejeri kräver ~0,4–0,5 ha/person <sup class="fn-ref"><a href="19-kallor.html#src-slu-areal" data-ref-tag="SLU-areal" title="[70] SLU-areal">[70]</a></sup>.</li><li><strong>Utan konstgödsel, med växtföljd, utsädesandel (10–20 % av skörden måste sparas som utsäde!), lagringssvinn (15–25 %) och marginal för dåliga år:</strong></li><li><strong>Huvudsakligen vegetabilisk kost (potatis, spannmål, baljväxter, oljeväxter, rotfrukter):</strong> <strong>2 000–4 000 m² (0,2–0,4 ha) odlad åkermark per person</strong> <span class="ep-badge ep-est">uppskattning</span>.</li><li><strong>Blandkost med mjölkko/får/get och dragdjur:</strong> Lägg till <strong>0,6–1,2 ha betes- och slåttermark per stort djur</strong> (se Kapitel 6) — en självförsörjande familj på 4 personer med kor/får och häst behöver realistiskt <strong>3–6 hektar</strong> öppen mark + 3–5 hektar skog <span class="ep-badge ep-est">uppskattning</span>.</li></ul>
+<h3 id="5-3-sexarig-svensk-vaxtfoljd-utan-konstgodsel">5.3 Sexårig svensk växtföljd utan konstgödsel <span class="ep-badge ep-gen">allmän agronomi</span></h3>
+<p>Att odla potatis eller kål på samma plätt år efter år bygger snabbt upp jordburna sjukdomar (potatiscystnematod, klumprotsjuka, bladmögel) och tömmer marken på kväve. En klassisk nordisk <strong>6-årig växtföljd</strong> löser både näring och sjukdomstryck:</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Skifte / År</th><th>Gröda</th><th>Biologisk funktion i kretsloppet</th></tr></thead><tbody><tr><td><strong>År 1</strong></td><td><strong>Klöver-gräsvall (skörd/bete)</strong></td><td>Röd- och vitklöver fixerar luftkväve (50–150+ kg N/ha/år); bygger mullhalt och jordstruktur</td></tr><tr><td><strong>År 2</strong></td><td><strong>Klöver-gräsvall (bryts höst/vår)</strong></td><td>Fortsatt kväveuppbyggnad, ogräskonkurrens</td></tr><tr><td><strong>År 3</strong></td><td><strong>Potatis och kålväxter</strong> <em>(får stallgödsel/kompost)</em></td><td>Näringskrävande grödor utnyttjar det lagrade kvävet; kupning bekämpar rotogräs. <strong>OBS <sup class="fn-ref"><a href="19-kallor.html#src-slu-ekopotatis" data-ref-tag="SLU-ekopotatis" title="[71] SLU-ekopotatis">[71]</a></sup>:</strong> Övergödsla inte potatis sent på säsongen (t.ex. vid regn efter torka i augusti) — ger dålig kokkvalitet och mer bladmögel!</td></tr><tr><td><strong>År 4</strong></td><td><strong>Höstspannmål (råg / höstvete) eller oljeväxter</strong></td><td>Utnyttjar kvarvarande näring från år 3</td></tr><tr><td><strong>År 5</strong></td><td><strong>Baljväxter (ärter, åkerbönor, bruna bönor) + rotfrukter (morot, kålrot, rödbeta)</strong></td><td>Ny kvävefixering; rotfrukter får <em>inte</em> färsk stallgödsel (ger greniga rötter och sämre lagring)</td></tr><tr><td><strong>År 6</strong></td><td><strong>Vårspannmål (havre / korn) med insådd av ny klövervall</strong></td><td>Tålig gröda som skyddar den nya klöverinsådden till år 1</td></tr></tbody></table></div>
+<p><strong>Näringscirkulation på gården:</strong></p>
+<ul><li><strong>Stallgödsel:</strong> Den viktigaste resursen — lagra på tät platta/under tak så regn inte lakar ur kväve och kalium.</li><li><strong>Urin (guldvatten):</strong> Späds 1:8–1:10 till kål, spannmål och fruktträd på våren/försommaren (se Kapitel 3.5) <sup class="fn-ref"><a href="19-kallor.html#src-who-wastewater" data-ref-tag="WHO-wastewater" title="[100] WHO-wastewater">[100]</a></sup>.</li><li><strong>Träaska (från ren ved):</strong> Rik på kalium, kalcium och fosfor; höjer pH i sura svenska skogsjordar. Sprid tunt (aldrig tjocka högar på potatis — högt pH gynnar potatisskorv!).</li><li><strong>Biokol:</strong> Krossat träkol som "laddas" i urin eller gödselvatten i 2–4 veckor innan det myllas ner i jorden binder både vatten och näringsämnen i decennier <span class="ep-badge ep-gen">allmän kunskap</span>.</li></ul>
+<h3 id="5-4-de-storsta-hoten-i-falt-potatisbladmogel-och-skadedjur">5.4 De största hoten i fält: potatisbladmögel och skadedjur</h3>
+<ul><li>**Potatisbladmögel (<em>Phytophthora infestans</em>):<strong> Orsakade den irländska svälten och kan förstöra en hel svensk potatisskörd på 1–2 veckor under varm, fuktig sensommar (juli–augusti). </strong>Motåtgärder utan fungicider:<strong> (1) Odla </strong>bladmögelresistenta sorter<strong> (t.ex. Sarpo Mira, Connect, Carolus) samt </strong>tidiga sorter<strong> som hinner ge skörd före augusti; (2) förgro sättpotatisen inomhus för försprång; (3) kupa högt så sporer inte regnar ned på knölarna; (4) </strong>slå av och bränn/bortför blasten direkt** vid första angreppet och vänta 2 veckor innan upptagning så skalet hinner hårdna <span class="ep-badge ep-gen">allmän kunskap</span>.</li><li><strong>Kålfjäril/kålmal &amp; jordloppor:</strong> Täck unga plantor med fiberduk eller finmaskigt nät; plocka larver manuellt dagligen.</li><li><strong>Mördarsniglar (spansk skogssnigel):</strong> Håll gräskanter kortklippta, samla och avliva manuellt i skymning/gryning, eller håll myskankor/löpankor som betar sniglar.</li></ul>
+<h3 id="5-5-froodling-och-utsade-overlevnad-efter-ar-1">5.5 Fröodling och utsäde — överlevnad efter år 1</h3>
+<p>F1-hybrider (vanliga i moderna fröpåsar) ger ojämna, svaga eller sterila avkommor i nästa generation. Bygg alltid fröbanken på <strong>fröäkta (öppet pollinerade) nordiska kultursorter</strong> <span class="ep-badge ep-gen">allmän kunskap</span>:</p>
+<ul><li><strong>Enkla självbefruktare (lättast att börja med):</strong> Ärter, bönor, tomat, sallat, vete, korn, havre — kräver litet isoleringsavstånd (ofta några meter).</li><li><strong>Korspollinerare (kräver isolering):</strong> Kålväxter, pumpa/squash, lök, råg, majs — odla bara en sort per art eller håll stort avstånd (100–500+ m) för att undvika oönskad korsning.</li><li><strong>Tvååriga grödor (måste övervintras i jordkällare!):</strong> Morot, kålrot, rödbeta, vitkål, palsternacka och gul lök sätter frö först <strong>år 2</strong>. Välj ut de friskaste rötterna/huvudena på hösten, lagra dem frostfritt i sand/jordkällare och plantera ut dem igen på våren för fröskörd!</li><li><strong>Sättpotatis:</strong> Spara alltid <strong>10–15 %</strong> av skörden (mellanstora, helt friska knölar från de kraftigaste plantorna — ej de minsta, som oftare bär på virus!).</li></ul>
+<hr/>
+<h3 id="4-arig-nordisk-vaxtfoljd-och-kaloriutbyte-per-100-m">4-årig nordisk växtföljd och kaloriutbyte per 100 m² <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>Att odla potatis eller kål på samma jordplätt år efter år leder snabbt till jordburna sjukdomar (potatisbladmögel, klumprotsjuka, nematoder) och utarmad jord. Dela alltid köksträdgården i <strong>fyra lika stora skiften</strong> som roterar ett steg varje vår:</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Skifte</th><th>Grödgrupper</th><th>Näringskrav / gödsling</th><th>Huvudnytta i vinterförrådet</th></tr></thead><tbody><tr><td><strong>År 1: Näringskrävande</strong></td><td>Vitkål, grönkål, brysselkål, kålrot, squash, purjolök</td><td>Rikligt med välbrunnen stallgödsel/kompost</td><td>Surkål, C-vitamin, lagringskål</td></tr><tr><td><strong>År 2: Potatis</strong></td><td>Lagringspotatis (t.ex. King Edward, Asterix, Sarpo Mira)</td><td>Måttlig gödsling, kupning, kväver ogräs</td><td>Huvudkälla till kalorier (ca 150–300 kg per 100 m² = ~115 000–230 000 kcal)</td></tr><tr><td><strong>År 3: Rotfrukter &amp; lök</strong></td><td>Morot, rödbeta, palsternacka, gul lök, vitlök</td><td>Ingen färsk gödsel (ger greniga rötter och angrepp)</td><td>Jordkällarlagring, smak, kolhydrater</td></tr><tr><td><strong>År 4: Baljväxter &amp; gröngödsling</strong></td><td>Torkärter, bondbönor, bruna bönor, klöver/vicker</td><td>Kvävefixerande — laddar jorden inför år 1</td><td>Protein (ca 15–25 kg torkade baljväxter per 100 m²), jordförbättring</td></tr></tbody></table></div>
+<h3 id="froodling-livslangd-och-groningstest">Fröodling, livslängd och groningstest</h3>
+<p>Enligt Riksförbundet Svensk Trädgård avtar fröers grobarhet med tiden men många fröer förblir livskraftiga i flera år om de förvaras <strong>helt torrt</strong>; torra fröer tål även frost utan problem, medan fuktiga fröer som fryser förstörs <sup class="fn-ref"><a href="19-kallor.html#src-rst-fro" data-ref-tag="RST-fro" title="[65] RST-fro">[65]</a></sup>. Innan vårsådden görs ett enkelt <strong>groningstest</strong>: lägg 10–20 frön på fuktigt hushållspapper i en burk/påse i rumstemperatur och mörker; efter några dagar räknas hur många som grott — <strong>över 50 % grobarhet räknas som okej</strong> <sup class="fn-ref"><a href="19-kallor.html#src-rst-fro" data-ref-tag="RST-fro" title="[65] RST-fro">[65]</a></sup>.</p>
+<p>Riktlinjer för förvaringstid vid sval, torr lagring <span class="ep-badge ep-est">uppskattning</span>:</p>
+<ul><li><strong>Kort livslängd (1–2 år — måste fröodlas oftast):</strong> Palsternacka, gul lök, purjolök, dill, persilja.</li><li><strong>Medellång (3–4 år):</strong> Morot, bönor, ärter, majs, spenat, sallat.</li><li><strong>Lång (4–6+ år):</strong> Kålväxter, rädisa, rödbeta, tomat, gurka, pumpa, squash.</li><li><strong>Självpollinerare (lättast att få sortäkta frö från):</strong> Ärter, bönor, tomat, sallat, havre, korn, vete.</li><li><strong>Korspollinerare (kräver avstånd eller isolering för att inte korsa sig):</strong> Kålsläktet, pumpa/squash, lök, morot, majs. Tvååriga grödor (morot, kålrot, rödbeta, vitkål, lök) måste övervintras frostfritt i jordkällare och planteras ut år 2 för att gå i blom och ge frö.</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="04-nordisk-kost-lagring.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">4. Nordisk kost &amp; lagring</span></a>
+          <a class="pager-link pager-next" href="06-boskap-fiske-jakt-konservering.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">6. Boskap, fiske, jakt &amp; konservering</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

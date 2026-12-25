@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>9. Energi: ved, sol &amp; batterier — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#9-1-ved-energiinnehall-per-tradslag-torkning-och-arsbudget">9.1 Ved: energiinnehåll per trädslag, torkning och årsbudget</a></li><li class="toc-item"><a class="toc-link" href="#9-2-eldstader-kakelugn-finsk-massugn-vedspis-och-raketspis">9.2 Eldstäder: kakelugn, finsk massugn, vedspis och raketspis</a></li><li class="toc-item"><a class="toc-link" href="#9-3-solceller-och-vaxelriktare-verklig-livslangd-enligt-nrel">9.3 Solceller och växelriktare: verklig livslängd enligt NREL</a></li><li class="toc-item"><a class="toc-link" href="#9-4-batterikemi-i-svenskt-klimat-lifepo4-kontra-blysyra">9.4 Batterikemi i svenskt klimat: LiFePO4 kontra blysyra</a></li><li class="toc-item"><a class="toc-link" href="#9-5-smaskalig-vattenkraft-vindkraft-och-generatorer">9.5 Småskalig vattenkraft, vindkraft och generatorer</a></li><li class="toc-item"><a class="toc-link" href="#energiinnehall-i-svenska-vedslag-och-effektiv-eldning">Energiinnehåll i svenska vedslag och effektiv eldning</a></li><li class="toc-item"><a class="toc-link" href="#svensk-solel-over-aret-och-batterier-i-vinterkyla">Svensk solel över året och batterier i vinterkyla</a></li><li class="toc-item"><a class="toc-link" href="#smaskalig-vattenkraft-sa-raknar-du-ut-om-din-back-racker">Småskalig vattenkraft: så räknar du ut om din bäck räcker</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="current-article">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 9 / 19</span>
+          <span>~1 742 ord</span>
+          <span>·</span>
+          <span>ca 8 min läsning</span>
+        </div>
+        <h1 class="article-title">9. Energi: ved, eldstäder, solceller, batterier och småskalig kraft</h1>
+        <p class="article-subtitle">Vedslag (kWh/m³t), kakelugn/massugn, NREL solceller, LiFePO4 &lt;0 °C-förbud och vattenkraft.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 9 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 742 ord (ca 8 min)</td></tr>
+            <tr><th>Avsnitt</th><td>8 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Interaktiv vedgraf, Graf: Solel &amp; batteri</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>I norra Europa är energi först och främst <strong>värme</strong> (70–85 % av ett hushålls verkliga energibehov) och först därefter <strong>elektricitet</strong> (ljus, radio, vattenpump, laddning, småverktyg) och <strong>mekanisk kraft</strong> (malning, sågning, plöjning). Att försöka värma ett hus i januari med solceller i Sverige fungerar inte — bygg alltid energiplanen kring <strong>ved för värme</strong> och <strong>sol/vatten/vind för el</strong>.</p>
+<h3 id="9-1-ved-energiinnehall-per-tradslag-torkning-och-arsbudget">9.1 Ved: energiinnehåll per trädslag, torkning och årsbudget</h3>
+<p>Färsk ved består till omkring hälften av vatten <sup class="fn-ref"><a href="19-kallor.html#src-fao-uwet" data-ref-tag="FAO-uwet" title="[15] FAO-uwet">[15]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-purefire-kakelugn" data-ref-tag="Purefire-kakelugn" title="[60] Purefire-kakelugn">[60]</a></sup>. Eldar du sur ved går en stor del av energin åt att koka bort vatten, rökgastemperaturen blir för låg och tjära/kreosot sätter igen skorstenen (direkt orsak till soteld!). Ved ska klyvas och torkas luftigt under tak i <strong>minst 6–12 månader</strong> (ek/bok ofta 18–24 månader) tills fukthalten ligger <strong>under 20 %</strong> <sup class="fn-ref"><a href="19-kallor.html#src-purefire-kakelugn" data-ref-tag="Purefire-kakelugn" title="[60] Purefire-kakelugn">[60]</a></sup>.</p>
+<p><strong>Energiinnehåll i torr svensk ved (ca 20 % fukthalt) <sup class="fn-ref"><a href="19-kallor.html#src-vedura-hsy" data-ref-tag="Vedura-HSY" title="[96] Vedura-HSY">[96]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-fao-uwet" data-ref-tag="FAO-uwet" title="[15] FAO-uwet">[15]</a></sup>:</strong></p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Trädslag</th><th>Densitet / typ</th><th>Ungefärligt energiinnehåll per travad m³ (m³t) <sup class="fn-ref"><a href="19-kallor.html#src-vedura-hsy" data-ref-tag="Vedura-HSY" title="[96] Vedura-HSY">[96]</a></sup></th><th>Praktiska egenskaper</th></tr></thead><tbody><tr><td><strong>Bok / Ek / Ask</strong></td><td>Tungt lövträ</td><td><strong>~1 900–2 100 kWh/m³t</strong></td><td>Högst värmevärde per volym, lång glödbädd; ek kräver lång torkning och innehåller garvsyra</td></tr><tr><td><strong>Björk</strong></td><td>Medeltungt lövträ (svensk standard)</td><td><strong>~1 700 kWh/m³t</strong> (ca 4,0–4,2 kWh/kg)</td><td>Utmärkt allroundved; <strong>näver</strong> är naturens bästa tändmaterial (brinner även blöt!)</td></tr><tr><td><strong>Tall</strong></td><td>Barrträ</td><td><strong>~1 350–1 400 kWh/m³t</strong></td><td>Bra tänd- och kaminved, men mer kåda/sot vid dålig lufttillförsel</td></tr><tr><td><strong>Gran / Asp / Al</strong></td><td>Lätt barr-/lövträ</td><td><strong>~1 250–1 350 kWh/m³t</strong></td><td>Snabb torkning, gnistrar (gran — använd ej i öppen spis utan gnistskydd!), al sotar mycket lite (utmärkt till rökning av fisk/kött)</td></tr></tbody></table></div>
+<p><strong>Årsbudget för ved i Sverige <span class="ep-badge ep-est">uppskattning</span>:</strong></p>
+<ul><li>Ett välisolerat mindre hus eller en "varmzon" med effektiv <strong>kakelugn eller massugn</strong> (75–85 % verkningsgrad): <strong>6–10 m³t</strong> björkved/år.</li><li>Ett äldre, dragigare timmerhus med vedspis + kamin: <strong>12–20 m³t</strong> björkved/år.</li><li>En öppen spis har ofta bara <strong>10–20 % verkningsgrad</strong> (och drar ibland ut mer varm rumsluft genom skorstenen än den tillför!) — bygg om eller installera insats/kamin så tidigt som möjligt.</li></ul>
+
+<div class="wiki-widget" id="widget-wood">
+  <div class="widget-head">
+    <div>
+      <h3 class="widget-title">Graf: Svenska träslags energiinnehåll (vid ~20 % fukthalt)</h3>
+      <p class="widget-sub">Jämför volymenergi (kWh/m³ travat) och viktenergi (kWh/kg) — källor: Vedura-HSY, Roos-ved, FAO</p>
+    </div>
+    <div class="btn-group" role="group" aria-label="Enhet för vedgraf">
+      <button type="button" class="seg-btn active" data-wood-unit="m3">kWh / m³ travat</button>
+      <button type="button" class="seg-btn" data-wood-unit="kg">kWh / kg (torrvikt)</button>
+    </div>
+  </div>
+  <div class="widget-body">
+    <svg id="wood-chart-svg" viewBox="0 0 760 265" role="img" aria-label="Energiinnehåll i svenska träslag" style="width:100%;height:auto;background:var(--svg-bg);border:1px solid var(--border);border-radius:8px;"></svg>
+    <p id="wood-chart-note" style="font-size:0.8rem;color:var(--ink-muted);margin:8px 0 0;"></p>
+  </div>
+</div>
+
+<h3 id="9-2-eldstader-kakelugn-finsk-massugn-vedspis-och-raketspis">9.2 Eldstäder: kakelugn, finsk massugn, vedspis och raketspis</h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Eldstadstyp</th><th>Verkningsgrad</th><th>Värmelagring</th><th>Bästa användning</th><th>Kritisk skötsel</th></tr></thead><tbody><tr><td><strong>Kakelugn / finsk massugn</strong> <sup class="fn-ref"><a href="19-kallor.html#src-purefire-kakelugn" data-ref-tag="Purefire-kakelugn" title="[60] Purefire-kakelugn">[60]</a></sup></td><td>75–85 %</td><td><strong>12–24 timmar</strong> (tung murmassa)</td><td>Huvudvärme i nordisk vinter: elda 1–2 korta, heta brasor/dygn, stäng spjället först när <strong>all glöd slocknat helt</strong> (annars CO-död!)</td><td>Tänd uppifrån för ren förbränning <sup class="fn-ref"><a href="19-kallor.html#src-purefire-kakelugn" data-ref-tag="Purefire-kakelugn" title="[60] Purefire-kakelugn">[60]</a></sup>; elda aldrig för hårt i kall/ny murstock (sprickrisk)</td></tr><tr><td><strong>Gjutjärnsvedspis</strong></td><td>50–70 %</td><td>Kort (1–3 h)</td><td>Matlagning, bakning, vattenkokning + snabb köksvärme</td><td>Rensa asklåda och rökgångar runt ugnen regelbundet</td></tr><tr><td><strong>Raketspis (rocket stove)</strong> <span class="ep-badge ep-gen">allmän kunskap</span></td><td>Hög vid småved</td><td>Låg (om ej kopplad till massbänk)</td><td>Utomhus- eller sommarkök: kokar vatten på en handfull pinnar/kvistar med minimal rök</td><td>Isolerad brännkammare (t.ex. eldfast tegel/aska) för hög temperatur</td></tr></tbody></table></div>
+<p><strong>Sotning:</strong> Utan yrkessotare måste gården själv äga <strong>skorstensviska, lod, lina och askskopa</strong>. Sota minst <strong>2–4 gånger per eldningssäsong</strong> vid daglig vedeldning (oftare om du eldar barrträ eller halvfuktig ved). Kontrollera murstocken på vinden för sprickor och rökläckage!</p>
+<h3 id="9-3-solceller-och-vaxelriktare-verklig-livslangd-enligt-nrel">9.3 Solceller och växelriktare: verklig livslängd enligt NREL</h3>
+<p>Solceller ger tyst, pålitlig el utan rörliga delar, men i Sverige är produktionen extremt ojämn över året: i Mellansverige och norrut ger december–januari ofta bara <strong>5–15 %</strong> av en junidags produktion (p.g.a. låg solhöjd, korta dagar, moln och snö på panelerna) <span class="ep-badge ep-gen">allmän kunskap</span>.</p>
+<ul><li><strong>Panelernas livslängd <sup class="fn-ref"><a href="19-kallor.html#src-nrel-pv" data-ref-tag="NREL-PV" title="[52] NREL-PV">[52]</a></sup>:</strong> NREL:s långtidsdata (Jordan &amp; Kurtz 2013; NREL PV Fleet Initiative 2022/2024 över 8 GW) visar en mediandegradering på <strong>0,5–0,75 % per år</strong> <sup class="fn-ref"><a href="19-kallor.html#src-nrel-pv" data-ref-tag="NREL-PV" title="[52] NREL-PV">[52]</a></sup>. Kvalitetspaneler levererar därmed fortfarande ~75–85 % av sin ursprungseffekt efter <strong>25–30 år</strong> och ofta över 50 % efter 40+ år om glaset förblir helt!</li><li><strong>Systemets svaga länkar <sup class="fn-ref"><a href="19-kallor.html#src-nrel-pv" data-ref-tag="NREL-PV" title="[52] NREL-PV">[52]</a></sup>:</strong> Det är nästan aldrig panelerna som dör först — det är <strong>växelriktare (inverters) och MPPT-laddregulatorer</strong> (typisk livslängd <strong>10–15 år</strong>, känsliga för värme, kondens och överspänning/blixtnedslag) samt <strong>batterierna</strong> (3–15 år beroende på kemi).</li><li><strong>Långsiktig överlevnadsdesign:</strong></li><li>Bygg huvudsystemet på <strong>12 V eller 24 V likström (DC)</strong> direkt för LED-belysning, radio, laddning och DC-vattenpumpar — då fungerar det även om 230 V-växelriktaren går sönder!</li><li>Förvara minst <strong>en extra MPPT-laddregulator och en extra ren sinus-växelriktare</strong> i torr, sval reserv (gärna i en enkel plåtlåda som skydd mot fukt och överspänning).</li><li>Montera paneler brant (50–70° vinkel) eller justerbara i Sverige så vintersolen träffar rakt och snö glider av lättare.</li></ul>
+<h3 id="9-4-batterikemi-i-svenskt-klimat-lifepo4-kontra-blysyra">9.4 Batterikemi i svenskt klimat: LiFePO4 kontra blysyra</h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Egenskap</th><th>LiFePO4 (litiumjärnfosfat) <sup class="fn-ref"><a href="19-kallor.html#src-offgrid-lifepo4" data-ref-tag="OffGrid-LiFePO4" title="[55] OffGrid-LiFePO4">[55]</a></sup></th><th>Blysyra (AGM / öppna våta djupcykel) <span class="ep-badge ep-gen">allmän teknik</span></th></tr></thead><tbody><tr><td><strong>Livslängd (cykler)</strong></td><td><strong>3 000–6 000+ cykler</strong> (10–15+ år)</td><td>300–1 200 cykler (3–7 år)</td></tr><tr><td><strong>Användbar kapacitet (DoD)</strong></td><td>80–90 % utan skada</td><td>Max 50 % (djupare urladdning dödar blybatteriet snabbt)</td></tr><tr><td><strong>Urladdning i kyla</strong></td><td>Fungerar ned till <strong>-20 °C</strong> (viss spänningssänkning) <sup class="fn-ref"><a href="19-kallor.html#src-offgrid-lifepo4" data-ref-tag="OffGrid-LiFePO4" title="[55] OffGrid-LiFePO4">[55]</a></sup></td><td>Fungerar i kyla, men tappar 30–50 % kapacitet och fryser sönder om urladdat!</td></tr><tr><td><strong>Laddning i kyla — KRITISK RISK!</strong></td><td><strong>FÅR ALDRIG LADDAS UNDER 0 °C!</strong> Orsakar permanent <strong>litiumplätering</strong> på grafitanoden som förstör cellen och kan skapa intern kortslutning <sup class="fn-ref"><a href="19-kallor.html#src-offgrid-lifepo4" data-ref-tag="OffGrid-LiFePO4" title="[55] OffGrid-LiFePO4">[55]</a></sup>. BMS måste låsa laddning tills cellkärnan är ≥0–5 °C!</td><td>Kan laddas i minusgrader (kräver temperaturkompenserad högre laddspänning), men långsammare.</td></tr><tr><td><strong>Underhåll &amp; säkerhet</strong></td><td>Underhållsfritt, mycket termiskt stabilt (ej samma brandrisk som NMC/Li-ion), men kräver fungerande BMS-elektronik</td><td>Öppna våta celler kräver destillerat vatten och <strong>ventilation mot knallgas (vätgas)</strong> vid laddning; klarar enkel laddning utan avancerad BMS</td></tr></tbody></table></div>
+<p><strong>Praktisk slutsats för Sverige:</strong> Placera alltid <strong>LiFePO4-batterier inomhus i en frostfri zon</strong> (eller i en isolerad batterilåda med termostatstyrd värmematta + BMS med lågtemperaturskydd <sup class="fn-ref"><a href="19-kallor.html#src-offgrid-lifepo4" data-ref-tag="OffGrid-LiFePO4" title="[55] OffGrid-LiFePO4">[55]</a></sup>). Komplettera gärna med ett robust blysyrasystem för ouppvärmda uthus/fordon.</p>
+
+<figure class="wiki-figure" id="fig-solar-battery">
+  <svg viewBox="0 0 840 295" role="img" aria-label="Solel över året i Sverige och batteriers temperaturområde">
+    <text x="20" y="26" font-size="14" font-weight="700" fill="var(--svg-text)">Solel i Sverige (säsongsvariation) &amp; batterikemi i vinterkyla</text>
+
+    <!-- Left panel: Monthly Solar Output -->
+    <rect x="18" y="42" width="420" height="236" rx="8" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+    <text x="34" y="64" font-size="12" font-weight="700" fill="var(--svg-text)">Månatlig andel av årsproduktion (Mellansverige, ca %)</text>
+    <!-- Grid lines -->
+    <line x1="50" y1="236" x2="420" y2="236" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+    <line x1="50" y1="186" x2="420" y2="186" stroke="var(--svg-grid)" stroke-dasharray="3,3"/>
+    <line x1="50" y1="136" x2="420" y2="136" stroke="var(--svg-grid)" stroke-dasharray="3,3"/>
+    <line x1="50" y1="86" x2="420" y2="86" stroke="var(--svg-grid)" stroke-dasharray="3,3"/>
+    <text x="44" y="240" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">0%</text>
+    <text x="44" y="190" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">5%</text>
+    <text x="44" y="140" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">10%</text>
+    <text x="44" y="90" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">15%</text>
+
+    <!-- Bars for Jan-Dec (1, 3, 7, 11, 15, 16, 15, 12, 9, 5, 2, 1 %) -->
+    <g id="solar-bars">
+      <rect x="56" y="226" width="22" height="10" rx="2" fill="#94a3b8"/>
+      <rect x="86" y="206" width="22" height="30" rx="2" fill="#94a3b8"/>
+      <rect x="116" y="166" width="22" height="70" rx="2" fill="#60a5fa"/>
+      <rect x="146" y="126" width="22" height="110" rx="2" fill="#3b82f6"/>
+      <rect x="176" y="86" width="22" height="150" rx="2" fill="#eab308"/>
+      <rect x="206" y="76" width="22" height="160" rx="2" fill="#f59e0b"/>
+      <rect x="236" y="86" width="22" height="150" rx="2" fill="#eab308"/>
+      <rect x="266" y="116" width="22" height="120" rx="2" fill="#3b82f6"/>
+      <rect x="296" y="146" width="22" height="90" rx="2" fill="#60a5fa"/>
+      <rect x="326" y="186" width="22" height="50" rx="2" fill="#94a3b8"/>
+      <rect x="356" y="216" width="22" height="20" rx="2" fill="#94a3b8"/>
+      <rect x="386" y="226" width="22" height="10" rx="2" fill="#94a3b8"/>
+    </g>
+    <g font-size="9.5" fill="var(--svg-muted)" text-anchor="middle">
+      <text x="67" y="251">Jan</text><text x="97" y="251">Feb</text><text x="127" y="251">Mar</text>
+      <text x="157" y="251">Apr</text><text x="187" y="251">Maj</text><text x="217" y="251">Jun</text>
+      <text x="247" y="251">Jul</text><text x="277" y="251">Aug</text><text x="307" y="251">Sep</text>
+      <text x="337" y="251">Okt</text><text x="367" y="251">Nov</text><text x="397" y="251">Dec</text>
+    </g>
+    <text x="235" y="269" text-anchor="middle" font-size="10" font-weight="600" fill="var(--svg-muted)">Nov–Feb ger ofta &lt;10 % av årsproduktionen (10–15× lägre än juni)</text>
+
+    <!-- Right panel: Battery charging temperature -->
+    <rect x="454" y="42" width="368" height="236" rx="8" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+    <text x="470" y="64" font-size="12" font-weight="700" fill="var(--svg-text)">Laddningstemperatur: LiFePO4 vs Blysyra</text>
+
+    <!-- Temp axis (-20 to +45 C) -> x=480 (-20) to x=792 (+45), 4.8 px/deg; 0C is at 480 + 20*4.8 = 576 -->
+    <line x1="576" y1="84" x2="576" y2="232" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="576" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">0 °C</text>
+
+    <!-- LiFePO4 row -->
+    <text x="470" y="110" font-size="11.5" font-weight="700" fill="var(--svg-text)">LiFePO4 (litiumjärnfosfat)</text>
+    <rect x="480" y="118" width="96" height="28" rx="4" fill="#dc2626" fill-opacity="0.85"/>
+    <text x="528" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">FÖRBJUDET</text>
+    <rect x="576" y="118" width="216" height="28" rx="4" fill="#16a34a" fill-opacity="0.82"/>
+    <text x="684" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Säker laddning (0 till +45 °C)</text>
+    <text x="480" y="160" font-size="9.5" fill="#dc2626">Laddning &lt;0 °C ger irreversibel litiumplätering!</text>
+
+    <!-- Lead-acid row -->
+    <text x="470" y="188" font-size="11.5" font-weight="700" fill="var(--svg-text)">Blysyra (AGM / djupcykel)</text>
+    <rect x="480" y="196" width="96" height="28" rx="4" fill="#f59e0b" fill-opacity="0.82"/>
+    <text x="528" y="214" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">Låg ström ≤0,3C</text>
+    <rect x="576" y="196" width="216" height="28" rx="4" fill="#16a34a" fill-opacity="0.82"/>
+    <text x="684" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Normal laddning (tempkompenserad)</text>
+
+    <!-- Axis labels -->
+    <g font-size="9.5" fill="var(--svg-muted)" text-anchor="middle">
+      <text x="480" y="246">−20 °C</text>
+      <text x="528" y="246">−10 °C</text>
+      <text x="576" y="246">0 °C</text>
+      <text x="672" y="246">+20 °C</text>
+      <text x="792" y="246">+45 °C</text>
+    </g>
+    <text x="638" y="268" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">Ställ batteribank i frostfritt utrymme; använd BMS med köldspärr.</text>
+  </svg>
+  <figcaption><strong>Graf 4 — Svensk solel och batterier i kyla:</strong> Solceller producerar nästan all el april–september och degenererar ~0,5–0,75 %/år (NREL), men växelriktare håller ofta 10–15 år. LiFePO4 har högst livslängd men får <em>aldrig</em> laddas under 0 °C.</figcaption>
+</figure>
+
+<h3 id="9-5-smaskalig-vattenkraft-vindkraft-och-generatorer">9.5 Småskalig vattenkraft, vindkraft och generatorer</h3>
+<ul><li><strong>Mikrovattenkraft (bäck/fall):</strong> Den <strong>överlägset bästa</strong> nordiska vinterkällan för el om du har ett rinnande vattendrag med minst 2–5 meters fallhöjd som inte bottenfryser. Levererar kontinuerligt 24/7 även i december. En enkel pelton- eller turgoturbin kopplad till en permanentmagnetgenerator kan drivas i decennier med lagerbyte som enda underhåll <span class="ep-badge ep-gen">allmän teknik</span>.</li><li><strong>Små vindkraftverk:</strong> Ofta överskattade i skogsbygd (turbulens från träd dödar effekten och sliter ut lagren snabbt). Lönar sig främst på helt öppna kust-, skärgårds- eller slättlägen på minst 12–18 m mast.</li><li><strong>Bensin-/dieselgeneratorer och kolmonoxid:</strong> Kör en generator bara som <strong>batteriladdare</strong> (hög last under korta pass, t.ex. 2 timmar/dag) eller för tunga elverktyg (svets, kap) — att låta en 3 kW-generator stå på tomgång dygnet runt för en lampa äter upp ett helt års bränslelager på två veckor! Placera alltid generatorn <strong>utomhus, minst 6–8 meter från huset och i lä om fönster/ventiler</strong> mot kolmonoxid. Spara motorolja, tändstift och oljefilter!</li></ul>
+<hr/>
+<h3 id="energiinnehall-i-svenska-vedslag-och-effektiv-eldning">Energiinnehåll i svenska vedslag och effektiv eldning</h3>
+<p>Den enskilt viktigaste faktorn för att få ut maximal värme ur ved är att veden är <strong>ordentligt torkad — under 20 % fukthalt</strong> (normalt 1–2 somrars lufttorkning under tak, kluven och staplad luftigt) <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup>. Fuktig ved slösar en stor del av energin på att koka bort vatten och kletar igen skorstenen med tjära. En kubikmeter travad björkved motsvarar ungefär 200–250 liter eldningsolja (ref. Skogsstyrelsen 2023 i <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup>).</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Träslag</th><th>Energi per kg torrvikt (kWh/kg)</th><th>Energi per m³ travad ved (kWh/m³)</th><th>Praktisk eldningskaraktär</th></tr></thead><tbody><tr><td><strong>Ek</strong></td><td>4,2 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>2 100 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>Högst energitäthet; kräver 2 års torkning, lång glöd</td></tr><tr><td><strong>Bok</strong></td><td>4,2 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>2 000 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>Tät, mycket bra glöd, låg gnistbildning</td></tr><tr><td><strong>Ask</strong></td><td>4,2 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>1 900 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>Torkar snabbt, brinner lugnt och hett</td></tr><tr><td><strong>Björk</strong></td><td>4,2 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>1 900 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>Svensk standardved — bästa balans mellan tillgång och energi</td></tr><tr><td><strong>Tall</strong></td><td>4,5 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>1 600 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>Hög energi/kg men lägre densitet; bra tänd- och blandved</td></tr><tr><td><strong>Al</strong></td><td>4,1 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>1 400 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>Lättkluven, ger lite sot, utmärkt för rökning av kött/fisk</td></tr><tr><td><strong>Gran</strong></td><td>4,4 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>1 400 <sup class="fn-ref"><a href="19-kallor.html#src-roos-ved" data-ref-tag="Roos-ved" title="[64] Roos-ved">[64]</a></sup></td><td>Sprätter gnistor (stängd eldstad!), bra som tändved</td></tr></tbody></table></div>
+<ul><li><strong>Kakelugn / tung massugn kontra gjutjärnskamin <span class="ep-badge ep-gen">allmän kunskap</span>:</strong> En tung murad kakelugn eller täljstenskamin lagrar värmen i 1–2 ton sten/tegel, kräver bara 1–2 korta, heta brasor per dygn (ca 75–85 % verkningsgrad) och håller rummet varmt hela natten utan pyreldning. En lätt gjutjärnskamin ger snabb värme men svalnar så fort elden slocknar och kräver ständig passning. En öppen spis har katastrofalt låg verkningsgrad (~10–20 %) och drar ofta ut mer uppvärmd rumsluft genom skorstenen än den ger.</li></ul>
+<h3 id="svensk-solel-over-aret-och-batterier-i-vinterkyla">Svensk solel över året och batterier i vinterkyla</h3>
+<ul><li><strong>Solceller i Sverige:</strong> En solcellsanläggning i Sverige producerar normalt ca <strong>800–1 100 kWh per installerad kW och år</strong>, men produktionen är extremt skev över årstiderna: maj–augusti står för över hälften av årsproduktionen, medan <strong>november–januari ofta ger under 1–3 % per månad</strong> p.g.a. låg solhöjd, kort dag och snötäckta paneler <span class="ep-badge ep-est">uppskattning</span>. Dimensionera därför aldrig ett svenskt off-grid-system efter årsmedelvärde — planera för att vinterel enbart täcker nödkritisk drift (LED-belysning, radio, laddning av batteriverktyg, eventuellt cirkulationspump) och att tunga laster (vattenpumpning, tvätt, sågning) läggs soliga dagar eller drivs mekaniskt/med ved.</li><li><strong>Batterikemi i svensk vinter (kritisk regel från Battery University <sup class="fn-ref"><a href="19-kallor.html#src-bu-410" data-ref-tag="BU-410" title="[3] BU-410">[3]</a></sup>):</strong></li><li><strong>Blysyra (AGM/GEL/öppna traktionsbatterier):</strong> Kan laddas och laddas ur i temperaturer från <strong>−20 °C till +50 °C</strong>, men under fryspunkten måste laddströmmen begränsas till <strong>0,3C eller lägre</strong> <sup class="fn-ref"><a href="19-kallor.html#src-bu-410" data-ref-tag="BU-410" title="[3] BU-410">[3]</a></sup>. Urladdade blybatterier fryser sönder snabbt i kyla — håll dem alltid väl laddade.</li><li><strong>Litiumjon / LiFePO4:</strong> Har mycket längre livslängd (ofta 2 000–4 000+ cykler mot 300–800 för blysyra <span class="ep-badge ep-est">uppskattning</span>), men <strong>får inte laddas under 0 °C</strong> utan inbyggd värmare eller uppvärmt utrymme <sup class="fn-ref"><a href="19-kallor.html#src-bu-410" data-ref-tag="BU-410" title="[3] BU-410">[3]</a></sup> — laddning i minusgrader orsakar permanent litiumplätering som förstör cellerna och ökar brandrisken. Placera alltid litiumbatterier i frostfritt utrymme (t.ex. isolerad låda inne i det uppvärmda rummet).</li></ul>
+<h3 id="smaskalig-vattenkraft-sa-raknar-du-ut-om-din-back-racker">Småskalig vattenkraft: så räknar du ut om din bäck räcker</h3>
+<p>Till skillnad från sol och vind ger en strömmande bäck eller å <strong>jämn effekt dygnet runt</strong>, även i novembermörker. Den grundläggande formeln för elektrisk effekt från mikro-vattenkraft är <sup class="fn-ref"><a href="19-kallor.html#src-engbible-hydro" data-ref-tag="EngBible-hydro" title="[11] EngBible-hydro">[11]</a></sup>:</p>
+<blockquote><strong>P = ρ · g · Q · H_n · η</strong></blockquote>
+<p>där <strong>ρ</strong> = vattnets densitet (1 000 kg/m³), <strong>g</strong> = 9,81 m/s², <strong>Q</strong> = vattenflöde (m³/s), <strong>H_n</strong> = nettofallhöjd (meter, efter rörfriktion) och <strong>η</strong> = total verkningsgrad (typiskt ca 0,50–0,65 för rör, turbin och generator).</p>
+<p><em>Räkneexempel från Engineering Bible <sup class="fn-ref"><a href="19-kallor.html#src-engbible-hydro" data-ref-tag="EngBible-hydro" title="[11] EngBible-hydro">[11]</a></sup>:</em> En bäck som ger <strong>50 L/s</strong> (0,05 m³/s) med <strong>40 meters fallhöjd</strong> bär 19,6 kW brutto, vilket vid 60 % total verkningsgrad ger ca <strong>11 kW kontinuerlig el dygnet runt</strong>. Även en mycket blygsam svensk skogsbäck med <strong>5 L/s</strong> och <strong>5 meters fallhöjd</strong> ger vid 50 % verkningsgrad ca <strong>120 W kontinuerligt</strong> — nästan <strong>3 kWh per dygn</strong>, vilket räcker för belysning, radio och batteriladdning under hela vintern utan en enda liter diesel! Största praktiska utmaningarna i Sverige är <strong>isbildning i intaget</strong>, löv/skräp på gallret och sommartorka.</p>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="08-tandvard-forlossning-lakemedel-hygien.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">8. Tandvård, förlossning &amp; läkemedel</span></a>
+          <a class="pager-link pager-next" href="10-bransle-gengas-etanol-biodiesel.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">10. Bränsle, gengas &amp; kolning</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

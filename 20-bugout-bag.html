@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>20. Nödryggsäck (Bug-Out Bag) — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list">
+<li class="toc-item"><a class="toc-link" href="#bob-builder">Interaktiv packningskonfigurator</a></li>
+<li class="toc-item"><a class="toc-link" href="#bob-fordelning">Ryggsäckens viktfördelning</a></li>
+<li class="toc-item"><a class="toc-link" href="#bob-inte">Vad man inte ska packa</a></li>
+<li class="toc-item"><a class="toc-link" href="#bob-principer">Packningsprinciper</a></li>
+<li class="toc-item"><a class="toc-link" href="#bob-sasong">Säsongsskillnader i Sverige</a></li>
+</ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="current-article">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="current-article">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+        <div class="article-kicker">
+          <span class="kicker-pill">Artikel 20</span>
+          <span>Interaktiv packningslista</span>
+        </div>
+        <h1 class="article-title">20. Nödryggsäck (Bug-Out Bag)</h1>
+        <p class="article-subtitle">Vad som ska med, vad som inte ska med, och hur tung säcken får bli.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+<aside class="infobox" aria-label="Faktaruta">
+  <div class="infobox-title">Nödryggsäck (Bug-Out Bag)</div>
+  <div class="infobox-sub">Artikel 20 · Offline-konfigurator</div>
+  <table>
+    <tr><th>Syfte</th><td>Packa för 72 timmar eller 5–7 dagar när hemmet måste lämnas</td></tr>
+    <tr><th>Viktregel</th><td>Högst cirka 15–20 % av kroppsvikten <span class="ep-badge ep-est">tumregel</span></td></tr>
+    <tr><th>Säsonger</th><td>Sommar, vår/höst och svensk vinter</td></tr>
+    <tr><th>Verktyg</th><td>Interaktiv packlista, viktmätare och utskriftslista</td></tr>
+    <tr><th>Se även</th><td><a href="01-forsta-72-timmarna.html">1. Första 72 timmarna</a> · <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">Nödkort</a></td></tr>
+  </table>
+  <div class="infobox-jumps">
+    <a href="#bob-builder">Packningsverktyg</a>
+    <a href="#bob-inte">Packa inte</a>
+    <a href="#bob-principer">Packningsprinciper</a>
+  </div>
+</aside>
+
+<p>En <strong>nödryggsäck</strong> (bug-out bag) är den packning du kan bära om bostaden måste lämnas med kort varsel. Den ersätter inte hemberedskapen, men den ska räcka för vatten, värme, mat, första hjälpen och orientering tills du når en säkrare plats. Innehållet beror på årstid, hur länge du måste klara dig och om du går eller åker bil.</p>
+<p>Vikterna nedan är <span class="ep-badge ep-est">uppskattningar</span> för planering. Väg den färdiga ryggsäcken på en våg och gå en provtur innan du litar på listan. Se också <a href="01-forsta-72-timmarna.html#1-3-evakuering-fran-tatort-kontra-att-stanna-bug-in-vs-bug-o">evakuering kontra att stanna</a> i kapitel 1.</p>
+
+<h2 id="bob-builder">Interaktiv packningskonfigurator</h2>
+<p>Välj säsong, tid, färdsätt och kroppsvikt. Listan föreslår innehåll med ungefärlig vikt. Bocka av det du packar, lägg till egna saker och följ viktmätaren. Valen sparas i webbläsaren.</p>
+
+<div class="wiki-widget" id="bob-builder-widget">
+  <div class="widget-head">
+    <div>
+      <h3 class="widget-title">Bygg din nödryggsäck</h3>
+      <p class="widget-sub">Rekommenderad maxvikt: 15–20 % av kroppsvikten</p>
+    </div>
+    <button type="button" class="seg-btn" id="bob-print">Skriv ut packlista</button>
+  </div>
+  <div class="widget-body">
+    <div class="bob-controls">
+      <div>
+        <div class="bob-label">Säsong</div>
+        <div class="btn-group" id="bob-season">
+          <button type="button" class="seg-btn" data-season="sommar">Sommar</button>
+          <button type="button" class="seg-btn active" data-season="varhost">Vår/Höst</button>
+          <button type="button" class="seg-btn" data-season="vinter">Svensk vinter</button>
+        </div>
+      </div>
+      <div>
+        <div class="bob-label">Varaktighet</div>
+        <div class="btn-group" id="bob-duration">
+          <button type="button" class="seg-btn active" data-duration="72">72 timmar</button>
+          <button type="button" class="seg-btn" data-duration="7">5–7 dagar</button>
+        </div>
+      </div>
+      <div>
+        <div class="bob-label">Transport</div>
+        <div class="btn-group" id="bob-transport">
+          <button type="button" class="seg-btn active" data-transport="fot">Till fots</button>
+          <button type="button" class="seg-btn" data-transport="bil">Bil / evakuering</button>
+        </div>
+      </div>
+      <div class="slider-wrap">
+        <label for="bob-weight"><strong>Kroppsvikt:</strong></label>
+        <input type="range" id="bob-weight" min="35" max="140" value="75" step="1"/>
+        <span class="slider-val" id="bob-weight-val">75 kg</span>
+      </div>
+      <div class="bob-toggles">
+        <label><input type="checkbox" id="bob-child"/> Barn</label>
+        <label><input type="checkbox" id="bob-pet"/> Husdjur</label>
+        <label><input type="checkbox" id="bob-glasses"/> Glasögon/mediciner</label>
+      </div>
+    </div>
+
+    <div class="bob-gauge" id="bob-gauge" aria-live="polite">
+      <div class="bob-gauge-top">
+        <div><div class="kpi-label">Packad vikt</div><div class="kpi-val" id="bob-total">0 kg</div></div>
+        <div><div class="kpi-label">Andel av kroppsvikt</div><div class="kpi-val" id="bob-pct">0 %</div></div>
+        <div><div class="kpi-label">Rekommenderat tak</div><div class="kpi-val" id="bob-limit">11,3–15,0 kg</div></div>
+      </div>
+      <div class="bob-meter" aria-hidden="true"><div class="bob-meter-fill" id="bob-meter-fill"></div><div class="bob-meter-mark" id="bob-mark-15"></div><div class="bob-meter-mark bob-mark-20" id="bob-mark-20"></div></div>
+      <p id="bob-gauge-text" class="bob-gauge-text"></p>
+    </div>
+
+    <svg id="bob-chart" viewBox="0 0 760 280" role="img" aria-label="Vikt per kategori" style="width:100%;height:auto;background:var(--svg-bg);border:1px solid var(--border);border-radius:8px;margin:12px 0;"></svg>
+
+    <div id="bob-lists"></div>
+
+    <div class="bob-custom">
+      <h3>Lägg till egen sak</h3>
+      <div class="bob-custom-row">
+        <input type="text" id="bob-custom-name" placeholder="Namn, t.ex. extra batterier" maxlength="80"/>
+        <input type="number" id="bob-custom-grams" placeholder="Gram" min="1" max="30000" step="1"/>
+        <select id="bob-custom-cat" aria-label="Kategori"></select>
+        <button type="button" class="seg-btn" id="bob-custom-add">Lägg till</button>
+      </div>
+    </div>
+    <p style="margin-top:10px;"><button type="button" class="seg-btn" id="bob-reset">Återställ packning till förslag</button></p>
+  </div>
+</div>
+
+<h2 id="bob-fordelning">Ryggsäckens viktfördelning</h2>
+<figure class="wiki-figure" id="fig-bob-pack">
+  <svg viewBox="0 0 820 360" role="img" aria-label="Ryggsäckens viktfördelning i zoner">
+    <text x="24" y="28" font-size="15" font-weight="700" fill="var(--svg-text)">Viktfördelning: tungt nära ryggen, lätt och skrymmande längst ned</text>
+    <rect x="250" y="52" width="250" height="270" rx="28" fill="var(--svg-panel)" stroke="#1f5c48" stroke-width="3"/>
+    <path d="M 275,78 Q 375,48 475,78" fill="none" stroke="#1f5c48" stroke-width="8"/>
+    <rect x="268" y="96" width="214" height="58" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="375" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">ÖVERST</text>
+    <text x="375" y="140" text-anchor="middle" font-size="12" fill="#1e3a8a">Regnskydd, karta, pannlampa</text>
+    <rect x="268" y="162" width="214" height="78" rx="8" fill="#dcfce7" stroke="#15803d"/>
+    <text x="375" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">MITTEN, NÄRA RYGGEN</text>
+    <text x="375" y="212" text-anchor="middle" font-size="12" fill="#14532d">Vatten, mat, första hjälpen</text>
+    <text x="375" y="228" text-anchor="middle" font-size="12" fill="#14532d">Tyngdpunkten ska ligga här</text>
+    <rect x="268" y="248" width="214" height="54" rx="8" fill="#fef3c7" stroke="#b45309"/>
+    <text x="375" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">NEDERST</text>
+    <text x="375" y="288" text-anchor="middle" font-size="12" fill="#7c2d12">Sovsäck, liggunderlag, ombyte</text>
+    <rect x="188" y="168" width="52" height="90" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="214" y="206" text-anchor="middle" font-size="11" fill="var(--svg-text)">Sid-</text>
+    <text x="214" y="222" text-anchor="middle" font-size="11" fill="var(--svg-text)">ficka</text>
+    <rect x="510" y="168" width="52" height="90" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="536" y="214" text-anchor="middle" font-size="11" fill="var(--svg-text)">Flaska</text>
+    <path d="M 300,322 Q 375,348 450,322" fill="none" stroke="#b45309" stroke-width="10"/>
+    <text x="375" y="356" text-anchor="middle" font-size="12" fill="var(--svg-muted)">Höftbältet ska bära större delen av vikten</text>
+    <text x="40" y="120" font-size="13" fill="var(--svg-text)">Axelremmarna</text>
+    <text x="40" y="140" font-size="13" fill="var(--svg-text)">stabiliserar,</text>
+    <text x="40" y="160" font-size="13" fill="var(--svg-text)">de ska inte</text>
+    <text x="40" y="180" font-size="13" fill="var(--svg-text)">bära allt.</text>
+    <text x="590" y="120" font-size="13" fill="var(--svg-text)">Lägg tunga saker</text>
+    <text x="590" y="140" font-size="13" fill="var(--svg-text)">nära ryggen så</text>
+    <text x="590" y="160" font-size="13" fill="var(--svg-text)">säcken inte drar</text>
+    <text x="590" y="180" font-size="13" fill="var(--svg-text)">dig bakåt.</text>
+    <text x="590" y="230" font-size="13" fill="var(--svg-text)">Vattentäta påsar</text>
+    <text x="590" y="250" font-size="13" fill="var(--svg-text)">(drybags) skyddar</text>
+    <text x="590" y="270" font-size="13" fill="var(--svg-text)">kläder, tändmedel</text>
+    <text x="590" y="290" font-size="13" fill="var(--svg-text)">och dokument.</text>
+  </svg>
+  <figcaption><strong>Illustration — Ryggsäckens zoner:</strong> Tungt innehåll i mitten och nära ryggen, lätt och skrymmande längst ned, sådant du behöver ofta överst eller i sidofickor. Höftbältet bär huvuddelen av lasten.</figcaption>
+</figure>
+
+<h2 id="bob-inte">Vad man inte ska packa (och varför)</h2>
+<ul>
+<li><strong>Bomullskläder och jeans på vintern.</strong> Bomull håller kvar fukt, torkar långsamt och kyler kroppen. Välj ull eller syntet närmast kroppen och ett vindtätt ytterlager.</li>
+<li><strong>Tunga våtkonserver utan plan för vatten och öppnare.</strong> Konservburkar väger mycket per kalori, kan frysa och spricka, och kräver öppnare. Torra eller frystorkade portioner är lättare att bära till fots.</li>
+<li><strong>Billiga multiverktyg av typen ”25-i-1” och stora prydnadsknivar.</strong> Många funktioner blir svaga och går sönder. En stadig kniv med fast blad och ett fåtal verktyg du kan använda är bättre.</li>
+<li><strong>För stor eller för tung ryggsäck.</strong> En säck på 70–90 liter frestar att fyllas. För 72 timmar räcker ofta cirka 30–45 liter till fots. Volym som inte behövs blir extra vikt.</li>
+<li><strong>Oprövade kängor.</strong> Nya skor ger skavsår. Gå in skorna och packa plåster eller skavsårsvård.</li>
+<li><strong>Överdriven taktisk utrustning.</strong> Extra hölster, tunga västar och prylar som inte ger vatten, värme eller orientering tar plats från det som håller dig vid liv.</li>
+<li><strong>Sugrörsfilter som enda vattenrening på vintern.</strong> Vatten i filtret kan frysa och spräcka membranet. Bär filtret innanför kläderna i kyla och ha kokning eller kemisk rening som reserv.</li>
+<li><strong>Vanliga alkaliska engångsbatterier som enda strömkälla i kyla.</strong> De tappar kapacitet snabbt i minusgrader. Litiumbatterier klarar kyla bättre. Förvara reservbatterier varmt, nära kroppen.</li>
+<li><strong>Glasflaskor och öppna förpackningar.</strong> Glas går sönder och läcker. Använd täta flaskor eller påsar.</li>
+<li><strong>Bara kontanter i stora sedlar, eller bara kort.</strong> Kortbetalning kan sluta fungera, och stora sedlar är svåra att växla. Ha mindre sedlar och mynt.</li>
+<li><strong>Doftande hygienprodukter och onödig kosmetika.</strong> De väger mer än de hjälper. Prioritera tvål, tandborste och mensskydd vid behov.</li>
+</ul>
+
+<h2 id="bob-principer">Packningsprinciper</h2>
+<ul>
+<li><strong>Viktfördelning:</strong> Lägg det tunga i mitten och nära ryggen. Sovsäck och ombyte kan ligga längst ned. Det du behöver under dagen ska gå att nå utan att tömma säcken.</li>
+<li><strong>Vattentätning:</strong> Packa kläder, tändmedel, papper och elektronik i täta påsar. Ett regnskydd utanpå säcken räcker inte ensamt i ihållande regn eller snöslask.</li>
+<li><strong>Rotation:</strong> Byt mat, vatten, mediciner och batterier efter bäst-före och säsong. Kontrollera säcken minst två gånger om året, inför vintern och inför sommaren.</li>
+<li><strong>Provbärning:</strong> Gå minst en timme med den packade säcken. Justera remmarna så att höftbältet bär lasten och axelremmarna bara stabiliserar.</li>
+<li><strong>Barn och husdjur:</strong> Barn ska inte bära en vuxens last. En liten egen ryggsäck med vatten, mössa och något välbekant räcker. Husdjur behöver koppel, vatten, mat och en skål.</li>
+<li><strong>Till fots eller bil:</strong> Till fots styr vikten. I bil kan du ta med mer vatten, varmare sovutrustning och en extra väska, men bilen kan bli stående. Ha därför en bärbar kärna även vid bilevakuering.</li>
+</ul>
+
+<h2 id="bob-sasong">Säsongsskillnader i Sverige</h2>
+<div class="table-wrap"><table class="wiki-table">
+<thead><tr><th>Säsong</th><th>Det som tillkommer</th><th>Det som kan minska</th></tr></thead>
+<tbody>
+<tr><td>Sommar</td><td>Solskydd, myggmedel, extra vatten</td><td>Tung sovsäck och tjocka vinterkläder</td></tr>
+<tr><td>Vår/höst</td><td>Regnkläder, extra strumpor, vindtätt lager</td><td>Extrem kyla-utrustning om nätterna är milda</td></tr>
+<tr><td>Svensk vinter</td><td>Ull, mössa, vantar, varm sovsäck, liggunderlag med högre isolering, litiumbatterier</td><td>Bomull och vattenfilter som lämnas kallt</td></tr>
+</tbody>
+</table></div>
+<p>Dricksvatten och värme väger mest. Om säcken blir för tung: minska matens förpackningar, byt burkar mot torrfoder och lämna reservprylar innan du lämnar vatten, varma kläder eller första hjälpen.</p>
+
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">18. Lagerlistor, dödsfällor &amp; nödkort</span></a>
+          <a class="pager-link pager-next" href="19-kallor.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">19. Källor (verifierad källförteckning)</span></a>
+        </nav>
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+<script>
+
+(function () {
+  "use strict";
+  const root = document.getElementById("bob-builder-widget");
+  if (!root) return;
+
+  const CATS = [
+    "Vatten",
+    "Mat & kök",
+    "Skydd & värme",
+    "Eld & ljus",
+    "Verktyg & reparation",
+    "Första hjälpen & hygien",
+    "Navigation & kommunikation",
+    "Dokument & kontanter",
+    "Kläder"
+  ];
+
+  const ITEMS = [
+    { id: "flaska", cat: "Vatten", name: "Vattenflaska 1 liter, fylld", g: 1050, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "vatten2", cat: "Vatten", name: "Extra vatten 1 liter", g: 1050, seasons: ["sommar"], dur: "all", tr: "fot" },
+    { id: "dunk", cat: "Vatten", name: "Vattendunk 5 liter, fylld", g: 5200, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "bil" },
+    { id: "tabletter", cat: "Vatten", name: "Vattenreningstabletter", g: 30, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "kokkaerl", cat: "Vatten", name: "Litet kokkärl med lock", g: 180, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "filter", cat: "Vatten", name: "Vattenfilter (förvara frostfritt)", g: 65, seasons: ["sommar", "varhost"], dur: "all", tr: "all" },
+    { id: "mat72", cat: "Mat & kök", name: "Energimat för 72 timmar", g: 900, seasons: ["sommar", "varhost", "vinter"], dur: "72", tr: "all" },
+    { id: "mat7", cat: "Mat & kök", name: "Energimat för 5–7 dagar", g: 2200, seasons: ["sommar", "varhost", "vinter"], dur: "7", tr: "all" },
+    { id: "sked", cat: "Mat & kök", name: "Sked eller spork", g: 20, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "opp", cat: "Mat & kök", name: "Konservöppnare, liten", g: 35, seasons: ["sommar", "varhost", "vinter"], dur: "7", tr: "bil" },
+    { id: "tarp", cat: "Skydd & värme", name: "Presenning eller tarp 3×3 m", g: 550, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "poncho", cat: "Skydd & värme", name: "Regnponcho", g: 280, seasons: ["sommar", "varhost"], dur: "all", tr: "all" },
+    { id: "sovs-s", cat: "Skydd & värme", name: "Lätt sovsäck eller filt", g: 900, seasons: ["sommar"], dur: "all", tr: "all" },
+    { id: "sovs-v", cat: "Skydd & värme", name: "Tresäsongssovsäck", g: 1400, seasons: ["varhost"], dur: "all", tr: "all" },
+    { id: "sovs-w", cat: "Skydd & värme", name: "Vintersovsäck", g: 2100, seasons: ["vinter"], dur: "all", tr: "all" },
+    { id: "ligg", cat: "Skydd & värme", name: "Liggunderlag", g: 450, seasons: ["sommar", "varhost"], dur: "all", tr: "all" },
+    { id: "ligg-w", cat: "Skydd & värme", name: "Isolerande liggunderlag för vinter", g: 700, seasons: ["vinter"], dur: "all", tr: "all" },
+    { id: "nodfilt", cat: "Skydd & värme", name: "Nödfolie / räddningsfilt", g: 60, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "stal", cat: "Eld & ljus", name: "Tändstål", g: 55, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "tandare", cat: "Eld & ljus", name: "Tändare, 2 st", g: 40, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "stickor", cat: "Eld & ljus", name: "Stormtändstickor i tät ask", g: 35, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "panna", cat: "Eld & ljus", name: "Pannlampa", g: 90, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "li-batt", cat: "Eld & ljus", name: "Litiumbatterier, reserv", g: 45, seasons: ["vinter", "varhost"], dur: "all", tr: "all" },
+    { id: "ljus", cat: "Eld & ljus", name: "Värmeljus, 2 st", g: 30, seasons: ["vinter"], dur: "all", tr: "all" },
+    { id: "kniv", cat: "Verktyg & reparation", name: "Kniv med fast blad", g: 160, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "tejp", cat: "Verktyg & reparation", name: "Silvertejp, liten rulle", g: 70, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "snore", cat: "Verktyg & reparation", name: "Snöre / paracord 10 m", g: 80, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "sag", cat: "Verktyg & reparation", name: "Liten viksåg", g: 180, seasons: ["vinter", "varhost"], dur: "7", tr: "all" },
+    { id: "fhj", cat: "Första hjälpen & hygien", name: "Första hjälpen-kit", g: 350, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "hygien", cat: "Första hjälpen & hygien", name: "Tvål, tandborste, toalettpapper", g: 120, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "skav", cat: "Första hjälpen & hygien", name: "Skavsårsplåster", g: 25, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "fot" },
+    { id: "karta", cat: "Navigation & kommunikation", name: "Papperskarta över närområdet", g: 80, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "kompass", cat: "Navigation & kommunikation", name: "Kompass", g: 40, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "vissla", cat: "Navigation & kommunikation", name: "Visselpipa", g: 10, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "radio", cat: "Navigation & kommunikation", name: "Vev- eller batteriradio", g: 280, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "power", cat: "Navigation & kommunikation", name: "Liten powerbank", g: 220, seasons: ["sommar", "varhost"], dur: "all", tr: "all" },
+    { id: "id", cat: "Dokument & kontanter", name: "Kopior av ID och viktiga papper i tät påse", g: 40, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "cash", cat: "Dokument & kontanter", name: "Kontanter i små valörer", g: 30, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "penn", cat: "Dokument & kontanter", name: "Penna och anteckningsblock", g: 40, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "strumpor", cat: "Kläder", name: "Extra strumpor, 2 par", g: 120, seasons: ["sommar", "varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "under-s", cat: "Kläder", name: "Ombyte, lätt", g: 350, seasons: ["sommar"], dur: "all", tr: "all" },
+    { id: "ull", cat: "Kläder", name: "Ullunderställ", g: 450, seasons: ["varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "mossa", cat: "Kläder", name: "Mössa och vantar", g: 180, seasons: ["varhost", "vinter"], dur: "all", tr: "all" },
+    { id: "vinterjacka", cat: "Kläder", name: "Varm jacka / skaljacka", g: 900, seasons: ["vinter"], dur: "all", tr: "all" },
+    { id: "barn-kl", cat: "Kläder", name: "Extra kläder och mössa till barn", g: 400, need: "child" },
+    { id: "barn-mat", cat: "Mat & kök", name: "Barnmat eller mellanmål", g: 350, need: "child" },
+    { id: "barn-trygg", cat: "Skydd & värme", name: "Liten filt och något välbekant till barn", g: 250, need: "child" },
+    { id: "pet-mat", cat: "Mat & kök", name: "Foder till husdjur, 3 dagar", g: 600, need: "pet" },
+    { id: "pet-koppel", cat: "Verktyg & reparation", name: "Koppel, bajspåsar och hopfällbar skål", g: 180, need: "pet" },
+    { id: "glas", cat: "Första hjälpen & hygien", name: "Reservglasögon", g: 40, need: "glasses" },
+    { id: "medicin", cat: "Första hjälpen & hygien", name: "Personliga mediciner för flera dagar", g: 80, need: "glasses" }
+  ];
+
+  const KEY = "wiki_bob_v1";
+  const state = {
+    season: "varhost",
+    duration: "72",
+    transport: "fot",
+    weight: 75,
+    child: false,
+    pet: false,
+    glasses: false,
+    packed: {},
+    custom: []
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") Object.assign(state, saved);
+  } catch (e) {}
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  function recommended(item) {
+    if (item.need === "child") return !!state.child;
+    if (item.need === "pet") return !!state.pet;
+    if (item.need === "glasses") return !!state.glasses;
+    if (item.seasons && item.seasons.indexOf(state.season) === -1) return false;
+    if (item.dur && item.dur !== "all" && item.dur !== state.duration) return false;
+    if (item.tr && item.tr !== "all" && item.tr !== state.transport) return false;
+    return true;
+  }
+
+  function isPacked(id, fallback) {
+    if (Object.prototype.hasOwnProperty.call(state.packed, id)) return !!state.packed[id];
+    return fallback;
+  }
+
+  function fmtKg(g) {
+    return (g / 1000).toFixed(2).replace(".", ",") + " kg";
+  }
+
+  function visibleItems() {
+    return ITEMS.filter(recommended);
+  }
+
+  function packedEntries() {
+    const rows = [];
+    visibleItems().forEach(it => {
+      if (isPacked(it.id, true)) rows.push(it);
+    });
+    state.custom.forEach(it => {
+      if (isPacked(it.id, true)) rows.push(it);
+    });
+    return rows;
+  }
+
+  function renderChart(rows) {
+    const svg = document.getElementById("bob-chart");
+    const sums = {};
+    CATS.forEach(c => sums[c] = 0);
+    rows.forEach(it => { sums[it.cat] = (sums[it.cat] || 0) + it.g; });
+    const max = Math.max(1, ...CATS.map(c => sums[c] || 0));
+    let html = '<text x="16" y="22" font-size="13" font-weight="700" fill="var(--svg-text)">Packad vikt per kategori</text>';
+    CATS.forEach((c, i) => {
+      const y = 36 + i * 26;
+      const w = Math.round(((sums[c] || 0) / max) * 390);
+      html += '<text x="16" y="' + (y + 14) + '" font-size="11.5" fill="var(--svg-text)">' + c + '</text>';
+      html += '<rect x="230" y="' + y + '" width="' + Math.max(w, sums[c] ? 4 : 0) + '" height="16" rx="3" fill="#1f5c48" fill-opacity="0.85"/>';
+      html += '<text x="' + (238 + Math.max(w, 0)) + '" y="' + (y + 13) + '" font-size="11" fill="var(--svg-muted)">' + Math.round(sums[c] || 0) + ' g</text>';
+    });
+    svg.innerHTML = html;
+  }
+
+  function render() {
+    document.querySelectorAll("#bob-season [data-season]").forEach(b => b.classList.toggle("active", b.getAttribute("data-season") === state.season));
+    document.querySelectorAll("#bob-duration [data-duration]").forEach(b => b.classList.toggle("active", b.getAttribute("data-duration") === state.duration));
+    document.querySelectorAll("#bob-transport [data-transport]").forEach(b => b.classList.toggle("active", b.getAttribute("data-transport") === state.transport));
+    document.getElementById("bob-weight").value = state.weight;
+    document.getElementById("bob-weight-val").textContent = state.weight + " kg";
+    document.getElementById("bob-child").checked = !!state.child;
+    document.getElementById("bob-pet").checked = !!state.pet;
+    document.getElementById("bob-glasses").checked = !!state.glasses;
+
+    const lists = document.getElementById("bob-lists");
+    const groups = {};
+    CATS.forEach(c => groups[c] = []);
+    visibleItems().forEach(it => groups[it.cat].push(it));
+    state.custom.forEach(it => {
+      if (!groups[it.cat]) groups[it.cat] = [];
+      groups[it.cat].push(it);
+    });
+
+    let html = "";
+    CATS.forEach(cat => {
+      const items = groups[cat] || [];
+      if (!items.length) return;
+      html += '<section class="bob-cat"><h3>' + cat + '</h3><ul class="bob-items">';
+      items.forEach(it => {
+        const checked = isPacked(it.id, true);
+        html += '<li class="' + (checked ? "" : "bob-off") + '">' +
+          '<label><input type="checkbox" data-bob-id="' + it.id + '"' + (checked ? " checked" : "") + '/> ' +
+          '<span>' + it.name + '</span></label>' +
+          '<span class="bob-g">' + it.g + ' g</span>' +
+          (it.custom ? '<button type="button" class="bob-del" data-del="' + it.id + '" aria-label="Ta bort">✕</button>' : '') +
+          '</li>';
+      });
+      html += "</ul></section>";
+    });
+    lists.innerHTML = html;
+
+    const rows = packedEntries();
+    const total = rows.reduce((s, it) => s + it.g, 0);
+    const bw = Number(state.weight) || 75;
+    const pct = bw > 0 ? (total / 1000) / bw * 100 : 0;
+    const low = bw * 0.15;
+    const high = bw * 0.20;
+    document.getElementById("bob-total").textContent = fmtKg(total);
+    document.getElementById("bob-pct").textContent = pct.toFixed(1).replace(".", ",") + " %";
+    document.getElementById("bob-limit").textContent = low.toFixed(1).replace(".", ",") + "–" + high.toFixed(1).replace(".", ",") + " kg";
+
+    const gauge = document.getElementById("bob-gauge");
+    gauge.classList.remove("bob-ok", "bob-warn", "bob-bad");
+    let msg = "";
+    if (pct <= 15) {
+      gauge.classList.add("bob-ok");
+      msg = "Vikten ligger inom den lägre delen av tumregeln (högst 15 %).";
+    } else if (pct <= 20) {
+      gauge.classList.add("bob-warn");
+      msg = "Vikten ligger mellan 15 och 20 % av kroppsvikten. Bärbart, men nära taket.";
+    } else {
+      gauge.classList.add("bob-bad");
+      msg = "Vikten överstiger 20 % av kroppsvikten. Ta bort eller flytta saker, särskilt om du ska gå.";
+    }
+    if (state.transport === "bil" && pct > 20) {
+      msg += " I bil kan mer last ligga i bagaget, men behåll en bärbar kärna under 20 %.";
+    }
+    document.getElementById("bob-gauge-text").textContent = msg;
+    const fill = document.getElementById("bob-meter-fill");
+    fill.style.width = Math.min(100, pct / 30 * 100) + "%";
+    document.getElementById("bob-mark-15").style.left = (15 / 30 * 100) + "%";
+    document.getElementById("bob-mark-20").style.left = (20 / 30 * 100) + "%";
+    renderChart(rows);
+    save();
+  }
+
+  document.querySelectorAll("#bob-season [data-season]").forEach(b => b.addEventListener("click", () => {
+    state.season = b.getAttribute("data-season");
+    render();
+  }));
+  document.querySelectorAll("#bob-duration [data-duration]").forEach(b => b.addEventListener("click", () => {
+    state.duration = b.getAttribute("data-duration");
+    render();
+  }));
+  document.querySelectorAll("#bob-transport [data-transport]").forEach(b => b.addEventListener("click", () => {
+    state.transport = b.getAttribute("data-transport");
+    render();
+  }));
+  document.getElementById("bob-weight").addEventListener("input", (e) => {
+    state.weight = parseInt(e.target.value, 10);
+    render();
+  });
+  ["child", "pet", "glasses"].forEach(k => {
+    document.getElementById("bob-" + k).addEventListener("change", (e) => {
+      state[k] = e.target.checked;
+      render();
+    });
+  });
+
+  document.getElementById("bob-lists").addEventListener("change", (e) => {
+    const id = e.target.getAttribute("data-bob-id");
+    if (!id) return;
+    state.packed[id] = e.target.checked;
+    render();
+  });
+  document.getElementById("bob-lists").addEventListener("click", (e) => {
+    const id = e.target.getAttribute("data-del");
+    if (!id) return;
+    state.custom = state.custom.filter(it => it.id !== id);
+    delete state.packed[id];
+    render();
+  });
+
+  const catSel = document.getElementById("bob-custom-cat");
+  catSel.innerHTML = CATS.map(c => '<option value="' + c + '">' + c + "</option>").join("");
+  document.getElementById("bob-custom-add").addEventListener("click", () => {
+    const name = document.getElementById("bob-custom-name").value.trim();
+    const grams = parseInt(document.getElementById("bob-custom-grams").value, 10);
+    const cat = catSel.value;
+    if (!name || !grams || grams < 1) return;
+    const id = "custom-" + Date.now();
+    state.custom.push({ id: id, name: name, g: grams, cat: cat, custom: true });
+    state.packed[id] = true;
+    document.getElementById("bob-custom-name").value = "";
+    document.getElementById("bob-custom-grams").value = "";
+    render();
+  });
+  document.getElementById("bob-reset").addEventListener("click", () => {
+    state.packed = {};
+    render();
+  });
+  document.getElementById("bob-print").addEventListener("click", () => {
+    document.body.classList.add("print-bob-only");
+    window.print();
+    setTimeout(() => document.body.classList.remove("print-bob-only"), 400);
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>

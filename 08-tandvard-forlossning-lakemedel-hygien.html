@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>8. Tandvård, förlossning &amp; läkemedel — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#8-1-tandvard-utan-tandlakare">8.1 Tandvård utan tandläkare</a></li><li class="toc-item"><a class="toc-link" href="#8-2-forlossningsvard-och-nyfodda">8.2 Förlossningsvård och nyfödda</a></li><li class="toc-item"><a class="toc-link" href="#8-3-lakemedelshallbarhet-vad-haller-faktiskt-efter-bast-fore">8.3 Läkemedelshållbarhet: vad håller faktiskt efter bäst-före-datum?</a></li><li class="toc-item"><a class="toc-link" href="#8-4-synhjalpmedel-glasogon-och-ogonskador">8.4 Synhjälpmedel, glasögon och ögonskador</a></li><li class="toc-item"><a class="toc-link" href="#8-5-hygien-skadedjur-pa-kroppen-och-kemisk-forfining-av-tval">8.5 Hygien, skadedjur på kroppen och kemisk förfining av tvål</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="current-article">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 8 / 19</span>
+          <span>~1 416 ord</span>
+          <span>·</span>
+          <span>ca 7 min läsning</span>
+        </div>
+        <h1 class="article-title">8. Tandvård, förlossningsvård, läkemedelshållbarhet, synhjälpmedel och hygien</h1>
+        <p class="article-subtitle">Tandabscesser, förlossning (Hesperian), Cochrane insulin, FDA SLEP, glasögon och tvål.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 8 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 416 ord (ca 7 min)</td></tr>
+            <tr><th>Avsnitt</th><td>5 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Cochrane insulin</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Dessa fem områden är de mest underskattade i vanlig krisberedskap men hör till de största källorna till lidande och dödlighet när samhällets vård- och apotekskedjor saknas under flera år.</p>
+<h3 id="8-1-tandvard-utan-tandlakare">8.1 Tandvård utan tandläkare <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-dentist" data-ref-tag="Hesperian-dentist" title="[23] Hesperian-dentist">[23]</a></sup></h3>
+<p>En obehandlad djup karies eller tandfraktur utvecklas till en <strong>tandabscess (varböld vid rotspetsen)</strong>. Sprider sig infektionen från underkäken ned i halsens djupa vävnader (Ludwigs angina) eller från överkäken upp mot ögonhåla/hjärna kan den bli direkt <strong>dödlig</strong> utan antibiotika eller dränering <span class="ep-badge ep-gen">allmän medicin</span> <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-dentist" data-ref-tag="Hesperian-dentist" title="[23] Hesperian-dentist">[23]</a></sup>.</p>
+<ul><li><strong>Förebyggande är 90 % av tandvården:</strong></li><li>Borsta tänderna morgon och kväll (när fluortandkrämen tar slut fungerar ren borste + vatten, lite bikarbonat eller rent finkrossat träkol/salt mycket försiktigt utan att slipa sönder emaljen; en tuggpinne av sälg/björk fungerar som reservborste).</li><li>Använd tandtråd eller rengör mellan tänderna dagligen.</li><li>Minimera socker och kladdiga sötsaker mellan måltiderna — skölj munnen med rent vatten efter mat.</li><li><strong>Akut egenvård vid tandvärk och begynnande svullnad <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-dentist" data-ref-tag="Hesperian-dentist" title="[23] Hesperian-dentist">[23]</a></sup>:</strong></li><li>Skölj munnen ofta med <strong>varm koksaltlösning</strong> (½ tsk salt i ett glas varmt kokt vatten) för att lugna vävnaden och hjälpa en ytlig böld att mogna och tömma sig <em>in i munnen</em>.</li><li><strong>Kryddnejlika / nejlikolja (eugenol):</strong> En droppe nejlikolja på en liten bomullstuss direkt i ett karieshål (undvik att bränna slemhinnan!) ger beprövad tillfällig lokalbedövning och lätt antiseptisk effekt <span class="ep-badge ep-gen">allmän kunskap</span> <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-dentist" data-ref-tag="Hesperian-dentist" title="[23] Hesperian-dentist">[23]</a></sup>.</li><li><strong>Temporär fyllning:</strong> En skadad tand med skarpt hål kan tillfälligt tätas med apotekets temporära fyllningsmaterial (zinkoxid-eugenol / Cavit) eller rent bivax (endast om tanden <em>inte</em> har tecken på varböld — täpp aldrig igen en infekterad tand där var måste komma ut!).</li><li><strong>Tandutdragning (absolut sista utväg):</strong> Vid svår, återkommande infektion eller lös, förstörd tand i ett långtidssamhälle krävs grundläggande tandutdragningsinstrument (tång, hävel), god belysning, steriliserade verktyg (kokta ≥20 min), lokalbedövning om sådan finns, och **Hesperians *Where There Is No Dentist*** i tryckt form <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-dentist" data-ref-tag="Hesperian-dentist" title="[23] Hesperian-dentist">[23]</a></sup> för att undvika käkfraktur, rotrester och svår blödning. Efter utdragning: bit hårt på en ren, fuktig kompress i 30–60 min; skölj <em>inte</em> kraftigt första dygnet (stör blodkoaglet och ger smärtsam "dry socket").</li></ul>
+<h3 id="8-2-forlossningsvard-och-nyfodda">8.2 Förlossningsvård och nyfödda <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-midwives" data-ref-tag="Hesperian-midwives" title="[24] Hesperian-midwives">[24]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-owid-maternal" data-ref-tag="OWID-maternal" title="[57] OWID-maternal">[57]</a></sup></h3>
+<p>I ett flergenerationssamhälle är förlossningar oundvikliga. Historiska data visar att mödradödligheten före modern obstetrik, aseptik och blodtransfusion låg omkring <strong>500–1 000 dödsfall per 100 000 levande födda</strong> (dvs. 0,5–1 % per förlossning, och betydligt högre över en kvinnas livstid med flera barn) <sup class="fn-ref"><a href="19-kallor.html#src-owid-maternal" data-ref-tag="OWID-maternal" title="[57] OWID-maternal">[57]</a></sup>. De tre största dödsorsakerna är <strong>efterblödning (postpartumblödning), barnsängsfeber (infektion) och eklampsi/svår havandeskapsförgiftning</strong>.</p>
+<p>En tryckt utgåva av Hesperians <em><strong>A Book for Midwives</strong></em> <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-midwives" data-ref-tag="Hesperian-midwives" title="[24] Hesperian-midwives">[24]</a></sup> och en dedikerad by-barnmorska/lärling är en av de bästa livförsäkringarna en bosättning kan ha. Kärnprinciperna för ren och säker enkel förlossning <sup class="fn-ref"><a href="19-kallor.html#src-hesperian-midwives" data-ref-tag="Hesperian-midwives" title="[24] Hesperian-midwives">[24]</a></sup>:</p>
+<ol><li><strong>De tre renheterna (mot barnsängsfeber):</strong> Rena händer (tvättade noggrant med tvål och varmt vatten), ren förlossningsyta (nytvättade/kokta lakan eller ren plast) och rena instrument (sax/kniv + snören för navelsträngen <strong>kokta i minst 20 minuter</strong>). Undvik onödiga vaginala undersökningar som för in bakterier!</li><li><strong>Stöd under utdrivningen:</strong> Låt mamman inta den ställning som känns bäst (ofta upprätt, knästående eller sidoläge). Stressa inte ut barnet; stöd mellangården varsamt för att minska bristningar.</li><li><strong>Direkt efter födseln (nyfödd):</strong> Torka barnet torrt omedelbart (nyfödda förlorar värme extremt snabbt!), lägg barnet <strong>hud mot hud på mammans bröst</strong> och täck båda med en varm, torr filt + mössa på barnets huvud. Rensa bara mun/näsa varsamt med ren duk om barnet inte andas spontant, stimulera genom att gnida ryggen/fotsulorna. Kläm/knyt navelsträngen först när den slutat pulsera (ca 1–3 min) med två kokta snören (ca 3–4 cm och 6–7 cm från barnets mage) och klipp däremellan med kokt sax. Håll navelstumpen ren och torr!</li><li><strong>Moderkakan och blödningskontroll:</strong> Dra <strong>aldrig</strong> hårt i navelsträngen (kan vränga livmodern ut och in — akut livsfara!). Låt barnet börja amma tidigt — amningen frisätter eget <strong>oxytocin</strong> som får livmodern att dra ihop sig och minskar blödningen. Massera livmodern varsamt genom bukväggen (<em>fundusmassage</em>) tills den känns fast som en grapefrukt om blödningen är riklig. Kontrollera att hela moderkakan kommit ut hel (kvarvarande rester ger livshotande blödning och infektion).</li><li><strong>Amning:</strong> Utan modersmjölksersättning och rent vatten är <strong>exklusiv amning de första 6 månaderna</strong> i princip livsavgörande för spädbarnets överlevnad.</li></ol>
+<h3 id="8-3-lakemedelshallbarhet-vad-haller-faktiskt-efter-bast-fore">8.3 Läkemedelshållbarhet: vad håller faktiskt efter bäst-före-datum?</h3>
+<p>Apotekens utgångsdatum är tillverkarens garanti för 100 % styrka, inte den dag ett läkemedel plötsligt blir värdelöst eller giftigt. Två tunga primärkällor ger avgörande vägledning för långtidsberedskap:</p>
+<ol><li><strong>FDA / DoD Shelf-Life Extension Program (SLEP) <sup class="fn-ref"><a href="19-kallor.html#src-fda-slep" data-ref-tag="FDA-SLEP" title="[16] FDA-SLEP">[16]</a></sup>:</strong></li><li>Amerikanska FDA och försvarsdepartementet har i decennier testat lagrade läkemedel i oöppnade originalförpackningar under kontrollerade förhållanden <sup class="fn-ref"><a href="19-kallor.html#src-fda-slep" data-ref-tag="FDA-SLEP" title="[16] FDA-SLEP">[16]</a></sup>.</li><li>Resultatet visar att en mycket stor andel <strong>fasta tabletter och kapslar</strong> behåller tillräcklig styrka långt efter tryckt utgångsdatum — ofta <strong>flera år upp till 5–15+ år</strong> — förutsatt att de förvaras <strong>svalt, mörkt och helt torrt</strong> <sup class="fn-ref"><a href="19-kallor.html#src-fda-slep" data-ref-tag="FDA-SLEP" title="[16] FDA-SLEP">[16]</a></sup>.</li><li><strong>Undantag som bryts ned snabbt och INTE bör litas på länge efter utgångsdatum:</strong> Flytande läkemedel (antibiotikamixturer, ögondroppar), adrenalinpennor (EpiPen — tappar styrka snabbare men kan i absolut nödläge ge viss effekt om vätskan är klar, inte brun/grumlig), nitroglycerin (mycket känsligt för ljus/luft/fukt) samt biologiska läkemedel och vacciner <span class="ep-badge ep-gen">allmän farmakologi</span>.</li><li><strong>Tetracyklin-varning:</strong> Äldre formuleringar av tetracyklin (från 1960-talet) bildade njurskadande nedbrytningsprodukter efter utgångsdatum; moderna formuleringar är ändrade, men försiktighetsprincipen gäller fortfarande för utgångna tetracykliner <span class="ep-badge ep-gen">allmän farmakologi</span>.</li><li><strong>Insulin utan kylskåp — Cochrane-översikten (oktober 2023) <sup class="fn-ref"><a href="19-kallor.html#src-cochrane-insulin" data-ref-tag="Cochrane-insulin" title="[9] Cochrane-insulin">[9]</a></sup>:</strong></li><li>Tidigare trodde man att insulin förstördes mycket snabbt utanför kylskåp (2–8 °C). En stor systematisk Cochrane-granskning från oktober 2023 <sup class="fn-ref"><a href="19-kallor.html#src-cochrane-insulin" data-ref-tag="Cochrane-insulin" title="[9] Cochrane-insulin">[9]</a></sup> visade att <strong>oöppnat humant insulin</strong> i injektionsflaskor/ampuller kan lagras vid temperaturer upp till <strong>25 °C i upp till 6 månader</strong> och upp till <strong>37 °C i upp till 2 månader</strong> utan kliniskt relevant förlust av insulinaktivitet (dvs. &lt;5 % förlust)! Även oscillerande temperaturer (25–37 °C dag/natt) gav begränsad förlust upp till 3 månader <sup class="fn-ref"><a href="19-kallor.html#src-cochrane-insulin" data-ref-tag="Cochrane-insulin" title="[9] Cochrane-insulin">[9]</a></sup>.</li><li><strong>Viktiga begränsningar:</strong> Insulin får <strong>ALDRIG frysa</strong> (fryser vid ca 0 °C och förstörs direkt!) och ska skyddas från direkt solljus. I en svensk jordkällare (+2 till +6 °C, frostfri) kan oöppnat insulin alltså förvaras stabilt mycket länge utan eldrivet kylskåp!</li></ol>
+<h3 id="8-4-synhjalpmedel-glasogon-och-ogonskador">8.4 Synhjälpmedel, glasögon och ögonskador <span class="ep-badge ep-gen">allmän kunskap</span></h3>
+<p>Många vuxna och äldre är funktionellt handikappade utan sina glasögon — utan synskärpa kan man inte sy kläder, rensa sår, plocka fästingar, läsa manualer, fiska eller hålla vakt. Precisionsslipade linser är omöjliga att tillverka i ett tidigt återuppbyggnadssamhälle.</p>
+<ul><li><strong>Förberedelse:</strong> Ha minst <strong>2–3 reservpar</strong> av dina exakta styrkor (i robusta bågar med hårda fodral), en liten glasögonreparationssats (mikroskruvar, näskuddar) samt en uppsättning billiga <strong>läsglasögon (+1,0 till +3,0)</strong> i byns förråd (nästan alla över 45–50 år utvecklar ålderssynthet).</li><li><strong>Skyddsglasögon:</strong> Använd alltid skyddsglasögon vid vedhuggning, metallslipning, smide, kalkhantering och tvåltillverkning — en enda träflisa, glöd eller lutstänk i ögat kan ge bestående blindhet!</li><li><strong>Akut ögonsköljning:</strong> Vid lut, aska, kalk eller kemikalier i ögat — <strong>spola omedelbart och kontinuerligt i minst 15–30 minuter</strong> med rent ljummet vatten (håll ögonlocken isär!). Vid främmande kropp som inte lossnar av sköljning: gnugga <em>aldrig</em> ögat!</li></ul>
+<h3 id="8-5-hygien-skadedjur-pa-kroppen-och-kemisk-forfining-av-tval">8.5 Hygien, skadedjur på kroppen och kemisk förfining av tvål</h3>
+<p>Handtvätt med tvål efter toalettbesök, före matlagning och före sårvård är den billigaste medicinen i världen.</p>
+<ul><li><strong>Kroppslöss, skabb och loppor:</strong> Kroppslöss sprider historiskt fläcktyfus och återfallsfeber. Bekämpas utan kemikalier genom <strong>tvätt/kokning av kläder och sängkläder i ≥60 °C</strong> (eller strykning av sömmar med hett järn, eller frysning vid -18 °C i flera dygn på vintern) samt regelbunden kroppstvätt.</li><li><strong>Tvåltillverkning från grunden — tre nivåer <span class="ep-badge ep-gen">allmän kemi</span>:</strong></li><li><em>Nivå 1 (direkt, om du lagrat NaOH):</em> Kaustiksoda (NaOH) + fett/olja + vatten → hård natriumtvål.</li><li><em>Nivå 2 (asklut — ger mjuk såpa):</em> Lakning av ren <strong>lövträaska</strong> (björk, bok, ek, ask — barrträaska är svagare) med mjukt regnvatten ger en lösning av <strong>kaliumkarbonat (K₂CO₃)</strong>. Luten kokas in tills ett färskt ägg (eller en liten potatis) flyter så att en yta stor som en krona syns ovanför ytan. Kokas med rensat djurfett (talg/ister) eller rapsolja → <strong>mjuk kaliumtvål (såpa)</strong>.</li><li><em>Nivå 3 (flergenerationskemi — kausticering och utsaltning):</em> För att få en <strong>starkare lut</strong> och <strong>hård lagringsbar tvål</strong> utan fabrikskemikalier:</li><li><strong>Kausticering:</strong> Blanda din varma asklut (K₂CO₃) med <strong>släckt kalk Ca(OH)₂</strong> (från byns kalkugn, se Kapitel 12!). Reaktionen K₂CO₃ + Ca(OH)₂ → 2 KOH + CaCO₃ (fällning) ger olöslig kalk på botten och lämnar en betydligt starkare <strong>kaliumhydroxidlösning (KOH)</strong> som förtvålar fett mycket effektivare.</li><li><strong>Utsaltning till hård tvål:</strong> Tillsätt koksalt (NaCl) till den färdigkokta, varma kaliumtvålen — natriumjoner byter plats med kaliumjoner och hård <strong>natriumtvål</strong> flyter upp som en kaka på ytan, skummas av, pressas i form och får mogna i 4–6 veckor!</li><li><strong>Säkerhet:</strong> All lut (NaOH, KOH, stark K₂CO₃) och osläckt/släckt kalk är <strong>starkt frätande</strong> och orsakar svåra kemiska brännskador och blindhet. Använd skyddsglasögon, handskar, långärmat, arbeta utomhus och använd <strong>aldrig aluminiumkärl</strong> (lut löser upp aluminium och utvecklar explosiv vätgas!). Ha ättika/vatten nära till hands för snabb sköljning.</li></ul>
+<hr/>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="07-akutmedicin-sarvard-psykisk-halsa.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">7. Akutmedicin &amp; psykisk uthållighet</span></a>
+          <a class="pager-link pager-next" href="09-energi-ved-solceller-batterier.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">9. Energi: ved, sol &amp; batterier</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

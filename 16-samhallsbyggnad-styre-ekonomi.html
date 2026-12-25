@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>16. Samhällsbyggnad, styre &amp; ekonomi — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#16-1-styre-och-gemensamma-resurser-elinor-ostroms-8-principe">16.1 Styre och gemensamma resurser: Elinor Ostroms 8 principer</a></li><li class="toc-item"><a class="toc-link" href="#16-2-markratt-nyttjanderatt-och-rattskipning">16.2 Markrätt, nyttjanderätt och rättskipning</a></li><li class="toc-item"><a class="toc-link" href="#16-3-ekonomi-fran-kriskommunism-till-bokford-byteshandel">16.3 Ekonomi: från kriskommunism till bokförd byteshandel</a></li><li class="toc-item"><a class="toc-link" href="#16-4-arbetsorganisation-specialisering-och-arbetsbyte">16.4 Arbetsorganisation, specialisering och arbetsbyte</a></li><li class="toc-item"><a class="toc-link" href="#16-5-skola-larlingskap-och-kunskapsbevarande-over-generation">16.5 Skola, lärlingskap och kunskapsbevarande över generationer</a></li><li class="toc-item"><a class="toc-link" href="#16-6-praktisk-samhallsmodell-for-15-50-personer-beslut-bokfo">16.6 Praktisk samhällsmodell för 15–50 personer: beslut, bokföring och konfliktlösning</a></li><li class="toc-item"><a class="toc-link" href="#16-7-offline-kunskapsarkiv-och-lokal-ai">16.7 Offline-kunskapsarkiv och lokal AI när internet är borta</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="current-article">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 16 / 19</span>
+          <span>~1 170 ord</span>
+          <span>·</span>
+          <span>ca 6 min läsning</span>
+        </div>
+        <h1 class="article-title">16. Samhällsbyggnad: styre, rättskipning, ekonomi, skola och arkiv</h1>
+        <p class="article-subtitle">Ostroms 8 principer, rättskipning, bokförd byteshandel, samhällsmodell 15–50 pers och arkiv.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 16 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 170 ord (ca 6 min)</td></tr>
+            <tr><th>Avsnitt</th><td>6 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Ostroms 8 principer</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Teknik och matlager räddar dig under år 1–2. Därefter avgör <strong>social organisation</strong> om en bosättning utvecklas till en stabil bygd eller slits sönder av misstro, snålskjutsåkande ("free riders"), maktmissbruk och utebliven kunskapsöverföring.</p>
+<h3 id="16-1-styre-och-gemensamma-resurser-elinor-ostroms-8-principe">16.1 Styre och gemensamma resurser: Elinor Ostroms 8 principer <sup class="fn-ref"><a href="19-kallor.html#src-ostrom-tufts" data-ref-tag="Ostrom-Tufts" title="[56] Ostrom-Tufts">[56]</a></sup></h3>
+<p>Ekonomipristagaren Elinor Ostrom studerade hundratals verkliga, långlivade lokalsamhällen (allmänningsskogar, bevattningssystem, betesmarker och fiskevatten som överlevt i århundraden utan centralstat) och fann åtta designprinciper som skiljer stabila samhällen från sådana som kollapsar <sup class="fn-ref"><a href="19-kallor.html#src-ostrom-tufts" data-ref-tag="Ostrom-Tufts" title="[56] Ostrom-Tufts">[56]</a></sup>:</p>
+<ol><li><strong>Tydliga gränser:</strong> Det måste vara glasklart <em>vilka</em> som tillhör gemenskapen (med rättigheter och plikter) och <em>vilka</em> resurser (skog, sjö, betesmark, kvarn, lager) som är gemensamma respektive privata.</li><li><strong>Anpassning till lokala förhållanden och proportionalitet:</strong> Regler om skörd, veduttag, vakt och arbetsplikt måste stämma med lokalt klimat och ge rättvis proportion mellan vad en familj bidrar med och vad den får ut.</li><li><strong>Kollektivt beslutsfattande:</strong> De som berörs av reglerna måste ha verklig rösträtt i att ändra dem (t.ex. månads- eller årstidsstämmor med protokoll).</li><li><strong>Ömsesidig övervakning:</strong> Resursuttag (ved, fiske, skördelager) övervakas av utsedda personer ur gruppen som själva är ansvariga inför stämman — hemlighetsmakeri föder rykten och splittring.</li><li><strong>Gradvisa sanktioner:</strong> En första liten förseelse möts med samtal/varning eller extra arbetsplikt — inte direkt utvisning. Först vid upprepat eller grovt brott trappas påföljden upp.</li><li><strong>Snabba, billiga konfliktlösningsarenor:</strong> Tvister om gränser, djur som betat fel åker eller orättvis arbetsbörda måste lösas snabbt inför ett neutralt byråd/skiljenämnd innan de blir personliga fejder.</li><li><strong>Rätt att självorganisera:</strong> När flera byar börjar samarbeta (handel, försvar, vägunderhåll) måste varje by behålla självstyre över sina egna inre frågor.</li><li><strong>Nästlade institutioner (federation):</strong> En by på 30–80 personer är lagom för vardagsdrift; för fjärrhandel (salt från Västkusten, järn, kalk, läkare) kopplas flera byar ihop i ett regionalt ting/förbund med valda ombud.</li></ol>
+<h3 id="16-2-markratt-nyttjanderatt-och-rattskipning">16.2 Markrätt, nyttjanderätt och rättskipning <span class="ep-badge ep-est">uppskattning</span></h3>
+<ul><li><strong>Nyttjanderätt före pappersägande:</strong> Efter en kollaps slutar gamla lagfarter och banklån att fungera i praktiken, men godtycklig beslagtagning leder till blodiga konflikter. Etablera tidigt en <strong>skriven bystadga</strong> där den som faktiskt brukar och sköter en åker, skogslott eller bostad har tryggad, ärftlig nyttjanderätt så länge hushållet uppfyller sina gemensamma byplikter (vakt, vägunderhåll, brandskydd, fattig-/sjukvårdsstöd).</li><li><strong>Rättskipning utan polis och fängelse:</strong> Ett litet samhälle har inte råd att hålla långa fängelsestraff (en fånge äter mat utan att arbeta och kräver vakter). Historiskt använde stabila småsamhällen i stället:</li><li><strong>Skadestånd / gottgörelse i arbete eller varor</strong> (t.ex. dubbel ersättning vid stöld).</li><li><strong>Tillfällig förlust av rösträtt eller förmåner</strong> i byns gemensamma resurser.</li><li><strong>Förvisning (fredlöshet)</strong> vid grovt våldsbrott, mordbrand eller upprepad sabotage — yttersta sanktionen när tilliten är helt förbrukad.</li><li><em>Rättssäkerhetsprincip:</em> Ingen enskild ledare får både anklaga, döma och verkställa straff. Skilj på byråd/medlare och stämmobeslut, och för alltid skriftligt protokoll.</li></ul>
+<h3 id="16-3-ekonomi-fran-kriskommunism-till-bokford-byteshandel">16.3 Ekonomi: från kriskommunism till bokförd byteshandel <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>Under de första månaderna delar små grupper ofta allt efter behov. Men i en by över 25–30 personer slutar ren gåvoekonomi att fungera — folk börjar känna att vissa sliter medan andra smiter.</p>
+<ul><li><strong>Lokal kreditbokföring (by-liggare):</strong> Rent direktbyte ("jag har ägg, du har hästskor, men du vill bara ha ved") är trögt. Lösningen är en enkel <strong>avräkningsbok</strong> hos byns kassör/skrivare där varje hushåll har ett konto i en praktisk värdeenhet (t.ex. <em>1 arbetstimme</em>, <em>1 kg torrt vete</em> eller <em>1 m³ björkved</em>). Smeden får plus på kontot när han skor bondens häst, och löser in det mot smör, ull och ved från andra gårdar — <strong>utan att någon modern valuta behövs</strong>.</li><li><strong>Hårda bytesvaror för fjärrhandel mellan byar:</strong> Havssalt (från Västkusten), verktygsstål/filar/sågblad, socker/honung, sprit/etanol (desinfektion), tändstickor/tändstål, nålar/tråd, ullgarn, garvat läder, bivax, rapsolja, fröäkta utsäde och glasögon.</li></ul>
+<h3 id="16-4-arbetsorganisation-specialisering-och-arbetsbyte">16.4 Arbetsorganisation, specialisering och arbetsbyte</h3>
+<p>En ensam bonde som försöker vara sin egen smed, läkare, skomakare, snickare, fiskare och lärare gör allt halvdant. Redan vid <strong>30–50 personer</strong> lönar det sig starkt med delvis specialisering:</p>
+<ul><li>Alla deltar i säsongstopparna (<strong>vårsådd, höslåtter, potatisupptagning, vedklyvning och vakthållning</strong>).</li><li>Mellan topparna ägnar nyckelpersoner 30–60 % av sin tid åt sitt specialområde (smedja/mekanik, sjukvård/förlossning, textil/garvning, fiske/jakt, undervisning/arkiv) och kompenseras i mat och ved via byns avräkningsbok.</li></ul>
+<h3 id="16-5-skola-larlingskap-och-kunskapsbevarande-over-generation">16.5 Skola, lärlingskap och kunskapsbevarande över generationer</h3>
+<p>Den största långsiktiga faran efter en kollaps är <strong>kompetensklippan i generation 2</strong>: de som var vuxna före kollapsen kan läsa, räkna, förstå bakteriologi, el, mekanik och agronomi — men om barnen bara sätts i kroppsarbete utan systematisk utbildning försvinner 200 års vetenskap på 30 år!</p>
+<ul><li><strong>Vinterskola (november–mars):</strong> När jordbruket ligger i vila har byn tid. Avsätt 2–3 timmar om dagen under vinterhalvåret för att alla barn ska lära sig <strong>läsning, skrivning, praktisk matematik (bråk, procent, geometri, bokföring), grundläggande hygien/biologi, kartläsning och lokal historia</strong>.</li><li><strong>Lärlingssystem (från ca 12–14 år):</strong> Varje nyckelroll — smed, barnmorska/sjukvårdare, timmerman, djurskötare/hovslagare, fröodlare, radiotekniker — måste <strong>alltid ha minst en lärling</strong> så kunskapen inte dör med en enda person vid olycka eller sjukdom.</li><li><strong>Analogt bibliotek och pappersvård <sup class="fn-ref"><a href="19-kallor.html#src-ifla-black" data-ref-tag="IFLA-black" title="[25] IFLA-black">[25]</a></sup>:</strong></li><li>Digitala filer (USB-minnen, hårddiskar, PDF:er på surfplattor) är extremt värdefulla år 0–10 med solceller, men efter 15–30 år dör flashminnen, batterier och skärmar. <strong>Papper är det enda lagringsmediet som garanterat går att läsa om 100 år utan elektricitet!</strong></li><li><strong>Brandskilda dubbla kopior:</strong> Förvara aldrig byns enda exemplar av medicin-, odlings- och hantverksböcker i samma byggnad. Dela upp eller kopiera nyckeltabeller till minst <strong>två skilda, torra, gnagarsäkra hus</strong>.</li><li><strong>Bläckval för arkiv <sup class="fn-ref"><a href="19-kallor.html#src-ifla-black" data-ref-tag="IFLA-black" title="[25] IFLA-black">[25]</a></sup>:</strong> Historiskt <strong>järngallusbläck</strong> (ekgalläpplen + järnvitriol + gummi arabicum) är vattenfast och svårförfalskat, men är <strong>surt</strong> och kan över decennier och århundraden fräta rakt igenom papperet om det blandas för starkt <sup class="fn-ref"><a href="19-kallor.html#src-ifla-black" data-ref-tag="IFLA-black" title="[25] IFLA-black">[25]</a></sup>. För byns liggare och avskrifter är enkel <strong>sot-/kolbläck</strong> (fint lampsot/träkolssot rivet med vatten + lite lim/gummi/honung) kemiskt neutralt, ljusäkta och skonsammare mot modernt trämassapapper <span class="ep-badge ep-gen">allmän arkivkunskap</span>; blyerts (grafit) bleknar aldrig och fungerar även i minusgrader!</li></ul>
+<hr/>
+<h3 id="16-6-praktisk-samhallsmodell-for-15-50-personer-beslut-bokfo">16.6 Praktisk samhällsmodell för 15–50 personer: beslut, bokföring och konfliktlösning <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>Ostroms åtta principer (ovan) blir först levande när de översätts till konkreta vardagsrutiner i en liten bosättning:</p>
+<ul><li><strong>Två separata beslutsnivåer:</strong></li><li><em>Vardags- och akutsituationer</em> (brand, sjukdom, storm, yttre hot): En utsedd <strong>driftledare</strong> (eller skiftande veckoledare) fattar snabba beslut utan omröstning.</li><li><em>Regler, rättvisa, nya medlemmar och fördelning av stora resurser:</em> Beslutas av <strong>byrådet</strong> (alla vuxna medlemmar) på fasta veckomöten, med enkel majoritet för löpande frågor och 2/3-majoritet för grundregler och uteslutning.</li><li><strong>Konflikttrappa (gradvisa sanktioner enligt Ostrom):</strong></li><li><em>Steg 1:</em> Privat samtal mellan berörda (löser 80 % av missförstånd innan prestige låser sig).</li><li><em>Steg 2:</em> Medling inför två betrodda äldre/ombud med skriftlig överenskommelse.</li><li><em>Steg 3:</em> Offentlig erinran + konkret gottgörelse (t.ex. extra arbetspass i vedboden eller gödselhanteringen).</li><li><em>Steg 4:</em> Tillfällig inskränkning av privilegier (t.ex. rösträtt eller tillgång till gemensamma verktyg).</li><li><em>Steg 5 (sista utväg):</em> Ordnad utflyttning/uteslutning med skälig grundpackning — en kronisk sabotör eller våldsverkare får inte tillåtas förstöra gruppens överlevnad.</li><li><strong>Enkel arbets- och förrådsbokföring:</strong> För en inbunden huvudbok (med järngallusbläck eller blyerts på bra papper) över (a) gemensamma förråd (kg potatis, hö, salt, spannmål, verktygslån) och (b) utförda arbetsdagar eller byten med granngårdar. Öppen redovisning dödar misstankar om att någon smiter undan eller tar mer än sin del — den vanligaste orsaken till splittring i små kollektiv.</li><li><strong>Lärlingssystem för generation 2:</strong> Varje kritisk färdighet (smed, mejeri/ostystning, barnmorska/sjukvård, biodling, djuravel, timmerman, radioteknik) måste alltid ha <strong>minst en huvudansvarig och en lärling</strong> så att inte livsviktig kunskap dör med en enda person.</li></ul>
+        
+<h3 id="16-7-offline-kunskapsarkiv-och-lokal-ai">16.7 Offline-kunskapsarkiv och lokal AI när internet är borta</h3>
+<p>Ett digitalt kunskapsarkiv kan komplettera pappersbiblioteket under de första åren, så länge ström och fungerande datorer finns. En enskild språkmodell räcker inte: modeller kan blanda ihop medicinska doser, kemiska proportioner och tekniska scheman. Därför ska modellens svar alltid kontrolleras mot ett verifierbart uppslagsverk, till exempel en lokal kopia av Wikipedia eller ett medicinskt arkiv. <sup class="fn-ref"><a href="19-kallor.html#src-vakos-prepp" data-ref-tag="VAKOS-prepp" title="[103] VAKOS-prepp">[103]</a></sup></p>
+<p>Arkivet byggs i <strong>fem lager</strong>:</p>
+<ol>
+<li><strong>Nätverksoberoende motorer.</strong> Spara minst två oberoende program som kan köra modeller utan konto och utan nät. llama.cpp har flaggan <code>--offline</code>. KoboldCpp är en enda körbar fil utan installation. Spara både färdiga program och källkod så att de kan byggas om senare. Ollamas egen modellcache räcker inte ensam, eftersom den lagrar modeller som interna blobbar; spara därför alltid råa <code>.gguf</code>-filer parallellt. Slutna program som LM Studio kan vara ett komplement, men går inte att laga eller bygga om om de slutar fungera.</li>
+<li><strong>Öppna modeller efter tillgängligt minne.</strong> En dator med 8 GB minne klarar ungefär 5–5,5 GB till modell och kontext, till exempel Qwen3-4B-Instruct-2507 eller Gemma 4 E4B IT. En dator med 16 GB klarar ungefär 10–12 GB, till exempel Gemma 4 12B Unified, Qwen3-14B eller Qwen3.5-9B. Större modeller (cirka 18–32 GB) kan sparas på arkivdisk för framtida hårdvara, men ska inte prioriteras före de mindre.</li>
+<li><strong>Röst, textigenkänning och lokal dokumentsökning.</strong> whisper.cpp kan transkribera svenska och engelska offline. Piper med den svenska rösten <code>sv_SE-nst-medium</code> kan läsa upp manualer. Tesseract OCR med svenska och engelska språkdata gör skannade papper sökbara. En flerspråkig embedding-modell, till exempel BAAI bge-m3, gör sparade PDF:er och manualer sökbara på svenska.</li>
+<li><strong>Verifierbara kunskapsarkiv.</strong> Kiwix läser komprimerade ZIM-filer utan internet och kan dela arkivet till andra enheter i hemnätet. Prioritera WikiMed (cirka 1,86 GB), svenska Wikipedia utan bilder (cirka 7,6 GB) och iFixits reparationsguider (cirka 3,57 GB). Därefter kan ett överlevnads-, odlings- och teknikpaket (cirka 3,7 GB), engelska Wikipedia utan bilder (cirka 53 GB) och Projekt Gutenberg på svenska (cirka 210 MB) läggas till.</li>
+<li><strong>Kallagring och pappersmanual.</strong> En sliten konsument-SSD behöver enligt JEDEC JESD218 bara behålla data i cirka ett år utan ström vid 30 °C. Förvara därför aldrig den enda kopian på en SSD. Använd 3-2-1: en arbets-SSD, två mekaniska hårddiskar på skilda platser och ett optiskt arkiv (BD-R eller M-DISC) för kärnan. Formatera stora diskar som exFAT, eftersom FAT32 inte klarar filer över 4 GB. Spara SHA-256-kontrollsummor och en utskriven startpärm på cirka 15–25 sidor med startkommandon och felsökning.</li>
+</ol>
+<p><strong>Nedladdningsplan i tre steg</strong> (storlekarna är ungefärliga och kan ändras):</p>
+<div class="table-wrap"><table class="wiki-table">
+<thead><tr><th>Steg</th><th>Ungefärlig storlek</th><th>Innehåll</th></tr></thead>
+<tbody>
+<tr><td>Första timmen — minsta körbara arkiv</td><td>~48 GB (~38 GB om en större modell väntar)</td><td>Motorer, fem kärnmodeller, röst/OCR/dokumentsökning, WikiMed, svenska Wikipedia utan bilder och iFixit</td></tr>
+<tr><td>Första dagen — fullständigt arbetsarkiv</td><td>~163 GB</td><td>Dessutom Phi-4, gpt-oss-20b, kodmodell, engelska Wikipedia utan bilder, utvecklarpaket och två kopior på hårddisk</td></tr>
+<tr><td>Om mer tid — utökat arkiv</td><td>~340–355 GB</td><td>Dessutom Wikipedia med bilder och större modeller som Gemma 4 31B, Mistral Small 3.2 och Qwen4-35B</td></tr>
+</tbody>
+</table></div>
+<p>Lagring för hela det utökade arkivet kan planeras som två mekaniska 4 TB-diskar plus en 1 TB SSD. Kontrollera arkivdiskar var 6–12:e månad och provkör minst en modell med nätverket avstängt innan arkivet räknas som klart. macOS och Windows kan varna för osignerade program, och stora systemuppdateringar kan göra gamla program obrukbara. Arkivera därför installationsfiler, kompilatorer och källkod, och uppgradera inte operativsystemet i blindo efter ett nätbortfall.</p>
+<p>Strömförbrukningen spelar roll. En bärbar dator med Apple Silicon drar vid lokal modellkörning ungefär 8–35 W, medan en stationär dator med separat grafikkort kan dra 300–500 W. En LiFePO4-kraftstation på 1–2 kWh och hopfällbara solpaneler på 200–400 W kan därför driva en sådan bärbar dator länge, men LiFePO4 får inte laddas under 0 °C (se kapitel 9).</p>
+<p class="muted-note"><span class="ep-badge ep-est">uppskattning</span> Modellstorlekar i GGUF kan variera cirka ±5–15 %, och arkivens storlek ändras över tid. Mindre modeller under cirka 4 miljarder parametrar tappar snabbare i svensk fackterminologi. Lokala språkmodeller är hjälpmedel för att förklara och sammanfatta, inte en ersättning för kontrollerade källor.</p>
+
+</article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="15-sakerhet-vakt-begravning.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">15. Säkerhet, vakt &amp; begravning</span></a>
+          <a class="pager-link pager-next" href="17-arshjul-fasplan-checklistor.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">17. Svenskt årshjul, fasplan &amp; checklistor</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

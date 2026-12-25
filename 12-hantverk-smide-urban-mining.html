@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>12. Hantverk, smide &amp; urban mining — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#12-1-urban-mining-vad-som-maste-bargas-ar-0-3-innan-det-fors">12.1 &quot;Urban mining&quot; — vad som måste bärgas år 0–3 innan det förstörs</a></li><li class="toc-item"><a class="toc-link" href="#12-2-smide-assja-och-varmebehandling-hardning">12.2 Smide, ässja och värmebehandling (härdning)</a></li><li class="toc-item"><a class="toc-link" href="#12-3-skogsbruk-timring-och-underhall-med-handverktyg">12.3 Skogsbruk, timring och underhåll med handverktyg</a></li><li class="toc-item"><a class="toc-link" href="#12-4-textil-ull-lin-garvning-och-skomakeri">12.4 Textil, ull, lin, garvning och skomakeri</a></li><li class="toc-item"><a class="toc-link" href="#12-5-kalkbruk-tegel-och-keramik">12.5 Kalkbruk, tegel och keramik</a></li><li class="toc-item"><a class="toc-link" href="#12-6-praktiska-hantverk-for-ar-2-10-smide-garvning-kalkbruk">12.6 Praktiska hantverk för år 2–10: smide, garvning, kalkbruk och ull</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="current-article">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 12 / 19</span>
+          <span>~1 397 ord</span>
+          <span>·</span>
+          <span>ca 7 min läsning</span>
+        </div>
+        <h1 class="article-title">12. Hantverk, smide, byggande och "urban mining"</h1>
+        <p class="article-subtitle">Vad som måste bärgas år 0–3, smide/härdning, timring, garvning, ull, lin och kalkbruk.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 12 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~1 397 ord (ca 7 min)</td></tr>
+            <tr><th>Avsnitt</th><td>6 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Urban mining</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>Ett samhälle som inte kan reparera sina verktyg, sina kläder, sina skor och sina tak faller sönder inom 3–5 år, även om matförrådet räcker. Under de första åren finns enorma mängder färdigförädlade metaller, verktyg, glas och material i övergivna byggnader och fordon ("urban mining"), men mycket av detta förstörs snabbt av svenskt väder om det inte bärgas i tid.</p>
+<h3 id="12-1-urban-mining-vad-som-maste-bargas-ar-0-3-innan-det-fors">12.1 "Urban mining" — vad som måste bärgas år 0–3 innan det förstörs <span class="ep-badge ep-est">uppskattning</span></h3>
+<p>Frostsprängning, fukt, mögel, råttor och rost förstör obevakade förråd och byggnader snabbare än de flesta inser. Prioritera bärgning (inom etiska och överenskomna ramar i regionen) efter förgänglighet:</p>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Tidsfönster</th><th>Högsta prioritet att rädda/säkra</th><th>Varför det brinner i knutarna</th></tr></thead><tbody><tr><td><strong>Månad 0–6</strong></td><td><strong>Läkemedel, insulin, antibiotika, förbandsmaterial, glasögon, salt, utsäde (fröäkta), matolja, batterier (LiFePO4), bränsle (HVO100/alkylat/gasol)</strong></td><td>Frost förstör insulin/vätskor första vintern; råttor och fukt förstör frön och mat; B7-diesel och E10-bensin bryts ned inom månader</td></tr><tr><td><strong>Månad 6–24</strong></td><td><strong>Tryckta fackböcker/bibliotek, handverktyg, filar, sågblad, kullager, solpaneler, MPPT/växelriktare, kopparledning, fönsterglas, symaskiner (tramp/vev), läder/ulltyger</strong></td><td>Läckande tak och fukt förstör böcker, textilier och elektronik på 1–2 svenska vintrar; oskyddade verktyg rostar ihop</td></tr><tr><td><strong>År 2–10+</strong></td><td><strong>Fjäderstål (bladfjädrar från lastbilar/släp — guld för smeden!), verktygsstål, gjutjärnsspisar, vattenrör, kätting, spik/skruv, cykelramar, fälgar, tegel och plåttak</strong></td><td>Stål och tegel håller i decennier och blir råvarubas för smedjor och byggande i flera generationer</td></tr></tbody></table></div>
+<h3 id="12-2-smide-assja-och-varmebehandling-hardning">12.2 Smide, ässja och värmebehandling (härdning) <span class="ep-badge ep-gen">allmän hantverkskunskap</span></h3>
+<p>När fabrikstillverkade yxor, lieblad, hästskor, knivar, spik och gångjärn slits ut blir <strong>bysmedjan</strong> samhällets teknologiska hjärta.</p>
+<ul><li><strong>Enkel fältässja:</strong> En gjutjärnsgryta, bromstrumma från lastbil eller murad tegelram med ett 30–50 mm stålrör (form) i botten kopplat till en <strong>handdriven fläkt, bälg eller dubbelbälg</strong>. Bränsle: <strong>träkol</strong> (krossat i valnötsstora bitar) eller stenkol/koks.</li><li><strong>Städ:</strong> Ett riktigt smidesstäd är bäst, men en tung bit <strong>järnvägsräls</strong> eller en grov stålklump (50+ kg) stadigt fäst i en rejäl ek-/björkkubbe duger för allt bas-smide.</li><li><strong>Rätt stål till rätt uppgift (från skrot):</strong></li><li><em>Mjukt konstruktionsstål (armeringsjärn, plattjärn, bult):</em> Går inte att härda hårt — används till beslag, spik, hästskor, tänger och grytkrokar.</li><li><em>Kolstål / fjäderstål (bladfjädrar, spiralfjädrar, gamla filar, sågklingor):</em> Kan härdas! Används till knivar, yxegg, stämjärn, borrar och fjädrar.</li><li><strong>Härdning och anlöpning (enkelt fältprotokoll):</strong></li><li>Värm kolstålet jämnt till <strong>körsbärsrött (~800 °C)</strong> — kontrollera med en <strong>magnet</strong>: när stålet blir <em>omagnetiskt</em> (Curiepunkten ~770 °C) är det dags!</li><li>Kyl snabbt (härda) i varm <strong>rapsolja/motorolja</strong> (minskar sprickrisk jämfört med kallt vatten för de flesta legerade fjäderstål). Stålet är nu glashårt men sprött — en fil "glider" av det.</li><li><strong>Anlöpning (måste göras direkt!):</strong> Slipa en blank yta på stålet och värm försiktigt över glöd eller i ugn tills oxidsfärgen på metallen blir <strong>halmgul (~220 °C)</strong> för knivar/stämjärn, <strong>brons/lila (~260–280 °C)</strong> för yxor/mejslar, eller <strong>blå (~300 °C)</strong> för fjädrar. Kyl igen. Nu är eggen både vass och seg!</li></ul>
+<h3 id="12-3-skogsbruk-timring-och-underhall-med-handverktyg">12.3 Skogsbruk, timring och underhåll med handverktyg <span class="ep-badge ep-gen">allmän hantverkskunskap</span></h3>
+<p>När motorsågskedjor, tändstift och alkylatbensin till slut tar slut återgår skogsbruket till handverktyg — vilka kräver en <strong>helt annan skötsel</strong> för att vara effektiva:</p>
+<ul><li><strong>Nyckelverktyg:</strong> Timmersvans (tvåmanssåg), bågsåg (med reservblad), fällyxa + klyvyxa + täljyxa, bandkniv (barkning), navare (handborr), stämjärn, fogsvans, skrubb-/putshyvel, brynen och <strong>sågfil + skränktång</strong>. En slö såg fördubblar kalorikostnaden per kubikmeter ved; att kunna <strong>fila och skränka</strong> en handsåg är en nyckelfärdighet!</li><li><strong>Timmerfällning och torkning:</strong> Fäll byggnadstimmer (främst senvuxen tall och gran) på <strong>vintern</strong> (december–februari) när savhalten är lägst och snön gör det lättare att släpa stockarna med häst eller kälke. Barkas direkt på våren (hindrar barkborrar och blåyta) och ströläggs luftigt under tak i minst 1 år före byggnation.</li><li><strong>Tak är byggnadens livförsäkring:</strong> Ett läckande tak förstör ett helt timmerhus på 5–10 år. Lär dig reparera plåt- och tegeltak, samt tillverka traditionella <strong>stickspån (spåntak)</strong> av tätvuxen asp, gran eller furu (klyvs med spånkniv längs fibrerna, aldrig sågas tvärs över, så regn rinner av).</li></ul>
+<h3 id="12-4-textil-ull-lin-garvning-och-skomakeri">12.4 Textil, ull, lin, garvning och skomakeri <span class="ep-badge ep-gen">allmän hantverkskunskap</span></h3>
+<p>Kläder och skor slits ut överraskande snabbt vid hårt dagligt utomhusarbete (arbetsbyxor och kängsulor håller ofta bara 1–3 år).</p>
+<ul><li><strong>Ull och lin:</strong> Fårull tvättas försiktigt (ej för hett/hårt gnuggande — annars filtar den sig!), kardas, spinns på slända eller spinnrock och stickas/vävs. <strong>Spånadslin</strong> kan odlas i hela södra och mellersta Sverige (rötas, bråkas, skäktas, häcklas) och ger slitstarka skjortor, lakan, säckar, segel och sytråd.</li><li><strong>Garvning av hudar (till skor, vantar, seldon och remmar):</strong> En färsk djurhud (älg, ko, får, get) ruttnar på dagar om den inte konserveras (torrsaltas eller torkas sträckt).</li><li><em>Vegetabilisk barkgarvning:</em> Ger starkt, vattentåligt läder för skosulor och seldon. Huden avhåras i kalk- eller asklutbad, skrapas ren från kött/hinnor och läggs i successivt starkare bad av <strong>gran-, sälg- eller ekbark</strong> (rika på garvsyra/tanniner) under veckor till månader, och fettas sedan in med talg/tran/rapsolja.</li><li><em>Fettgarvning (hjärngarvning/äggulegarvning):</em> Snabbare (dagar), ger mjukt, smidigt sämskskinn för vantar och kläder (kräver efterföljande rökning över murket trä för att förbli mjukt efter väta).</li><li><strong>Skomakeri:</strong> Spara syl, vaxad lintråd/senor, kroknålar, skomakarhammare, pligg och gamla bildäck (utmärkta slitstarka reservsulor till arbetskängor!).</li></ul>
+<h3 id="12-5-kalkbruk-tegel-och-keramik">12.5 Kalkbruk, tegel och keramik</h3>
+<ul><li><strong>Bränd och släckt kalk (kalkugn) <span class="ep-badge ep-gen">allmän kemi</span>:</strong> Kalksten (CaCO₃ — riklig på Gotland, Öland, i Skåne, Västergötland, Närke, Dalarna, Jämtland) bränns vid ~900–1 000 °C i en enkel fältugn till <strong>osläckt kalk (CaO)</strong>. När vatten försiktigt tillsätts bildas under kraftig värmeutveckling <strong>släckt kalk Ca(OH)₂</strong> (frätande — skyddsglasögon!). Släckt kalk + skarp sand + vatten ger <strong>kalkbruk</strong> för murning av skorstenar, bakugnar och husgrunder (och används dessutom för kausticering av tvål i Kapitel 8.5, hudavhåring och latrinsanering!).</li><li><strong>Tegel och lerkärl:</strong> Svensk glaciallera kan formas och brännas i en enkel grop- eller kupolugn vid 850–1 000 °C till murtegel, takpannor och förvaringskrukor (för mjölksyrning och mjölk/vatten).</li></ul>
+<hr/>
+<h3 id="12-6-praktiska-hantverk-for-ar-2-10-smide-garvning-kalkbruk">12.6 Praktiska hantverk för år 2–10: smide, garvning, kalkbruk och ull</h3>
+<p>När reservdelar, skruv, betong och syntetkläder tar slut blir fyra basala hantverk avgörande för att upprätthålla ett fungerande samhälle:</p>
+<h4 id="1-smide-och-aterbruk-av-skrotstal">1. Smide och återbruk av skrotstål <span class="ep-badge ep-gen">allmän kunskap</span></h4>
+<ul><li>Sverige har enorma mängder högkvalitativt stål redan utspritt i form av skrotade bilar, jordbruksmaskiner och byggnader — man behöver inte bryta malm på generationer.</li><li><strong>Känn igen ståltyper:</strong> Bladfjädrar och spiralfjädrar från fordon, gamla filar och sågklingor är <strong>kolstål/fjäderstål</strong> (kan härdas till knivar, yxegg, huggmejslar och liar). Armeringsjärn och vanlig plåt är <strong>blött konstruktionsstål</strong> (kan inte härdas men är utmärkt för gångjärn, beslag, spik, krampor och verktygsfästen).</li><li><strong>Enkel fältässja:</strong> En bromstrumma från en lastbil eller en murad eldstad klädd med lera, en handdriven fläkt (eller dubbla läderbälgar) och träkol som bränsle räcker för att nå smidestemperatur (klarröd till gul glöd, ~850–1 100 °C).</li><li><strong>Härdning och anlöpning:</strong> Hetta upp kolstål tills en magnet inte längre fäster (Curie-punkten, ~770–800 °C), kyl snabbt i varm olja (eller vatten för enkla kolstål, men olja minskar sprickrisken) så blir stålet glashårt men skört. Slipa rent en fläck och värm försiktigt igen (<strong>anlöpning</strong>) tills ytan skiftar till halmgult (kniv/mejsel, ~220–240 °C) eller brons/lila (yxa/fjäder, ~260–290 °C) för seghet.</li></ul>
+<h4 id="2-vegetabilisk-garvning-av-hudar-och-skinn">2. Vegetabilisk garvning av hudar och skinn</h4>
+<p>En rå djurhud består främst av proteinerna kollagen, elastin och keratin och ruttnar snabbt om den inte behandlas <sup class="fn-ref"><a href="19-kallor.html#src-snl-garving" data-ref-tag="SNL-garving" title="[86] SNL-garving">[86]</a></sup>. Före garvning konserveras huden genom <strong>torrsaltning</strong> eller torkning; därefter sker förbehandling (uppblötning, renskrapning av kött- och fettrester på en skrapbom, samt avhårning i asklut eller kalkbad om man vill göra läder snarare än päls) innan själva garvningen binder garvämnen kemiskt till kollagenet så att lädret blir starkt och motståndskraftigt mot vatten och förruttnelse <sup class="fn-ref"><a href="19-kallor.html#src-snl-garving" data-ref-tag="SNL-garving" title="[86] SNL-garving">[86]</a></sup>.</p>
+<ul><li><strong>Svenska garvämnen (barkgarvning):</strong> Innerbark från <strong>ek, gran, sälg/vide och björk</strong> kokas/dras i vatten till ett tanninrikt garvbad (börja svagt och öka styrkan gradvis under 4–12 veckor så att inte ytan "bränns" och stänger ute garvämnet från kärnan). Alternativ för mjuka pälsskinn (får/kanin): <strong>fettgarvning</strong> (äggula, hjärna eller fiskolja som arbetas in mekaniskt tills skinnet torkar mjukt) eller <strong>alungarvning</strong> <span class="ep-badge ep-gen">allmän kunskap</span>.</li></ul>
+<h4 id="3-kalkbruk-och-enkelt-timmerhantverk">3. Kalkbruk och enkelt timmerhantverk <span class="ep-badge ep-gen">allmän kunskap</span></h4>
+<ul><li>När Portlandcementen hårdnat i säckarna (ofta inom 6–12 månader i fuktigt klimat) återgår murverk till <strong>kalkbruk</strong> (släckt kalk + skarp tvättad sand i volymförhållande ca 1:3) och <strong>lerbruk</strong> (lera + sand + hackad halm, perfekt för murning av kakelugnar och vedspisar eftersom lerbruk tål värmeutvidgning utan att spricka).</li><li><strong>Träfogning utan spik:</strong> Med skarpa stämjärn, navare (handborr), fogsvans och hyvel kan bärande konstruktioner fogas med tapp- och tapphål, laxstjärt och dymlingar av torr ek eller björk — en teknik som hållit svenska lador stående i 300 år.</li></ul>
+<h4 id="4-ullberedning-och-textilier">4. Ullberedning och textilier <span class="ep-badge ep-gen">allmän kunskap</span></h4>
+<ul><li>Kläder och skor slits ut mycket snabbare vid fysiskt utomhusarbete än i modernt liv. Lär gruppen tidigt att tvätta råull försiktigt (inte koka eller gnugga — då tovar den!), karda, spinna på slända eller spinnrock och sticka/väva vantar, sockor och tröjor av fårull (se avsnitt 5).</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="11-brandskydd-seveso-karnkraft.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">11. Brandskydd, Seveso &amp; kärnkraft</span></a>
+          <a class="pager-link pager-next" href="13-kommunikation-navigation.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">13. Kommunikation &amp; navigation</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

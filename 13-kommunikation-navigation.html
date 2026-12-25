@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>13. Kommunikation &amp; navigation — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+</head>
+<body>
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#13-1-radio-jamforelse-av-licensfria-och-amatorsystem">13.1 Radio: jämförelse av licensfria och amatörsystem</a></li><li class="toc-item"><a class="toc-link" href="#13-2-tradbunden-kommunikation-och-icke-elektroniska-signaler">13.2 Trådbunden kommunikation och icke-elektroniska signaler</a></li><li class="toc-item"><a class="toc-link" href="#13-3-nordisk-navigation-karta-kompass-och-magnetisk-missvisn">13.3 Nordisk navigation: karta, kompass och magnetisk missvisning</a></li><li class="toc-item"><a class="toc-link" href="#13-1b-antennval-nvis-kortvag-och-effektbudget-i-praktiken">13.1b Antennval, NVIS-kortvåg och effektbudget i praktiken</a></li><li class="toc-item"><a class="toc-link" href="#13-3b-papperskartor-missvisning-och-enkel-faltnavigering">13.3b Papperskartor, missvisning och enkel fältnavigering</a></li></ul>
+      <div class="toc-section-label">Alla 20 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="current-article">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main">
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 13 / 19</span>
+          <span>~997 ord</span>
+          <span>·</span>
+          <span>ca 5 min läsning</span>
+        </div>
+        <h1 class="article-title">13. Kommunikation och nordisk navigation</h1>
+        <p class="article-subtitle">PMR446, jaktradio, CB, Meshtastic 868 MHz, HF NVIS-kortvåg, kartor och missvisning.</p>
+        <article class="wiki-article" id="wiki-article">
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 13 av 19</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table>
+            <tr><th>Omfattning</th><td>~997 ord (ca 5 min)</td></tr>
+            <tr><th>Avsnitt</th><td>5 underrubriker</td></tr>
+            <tr><th>Höjdpunkter</th><td>Radiojämförelse</td></tr>
+            <tr><th>Källregister</th><td><a href="19-kallor.html">102 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        
+          <p>När mobilnäten (som ofta bara har 1–4 timmars batteribackup i basstationerna) och internet faller blir radio och fysiska budbärare enda sättet att varna grannbyar, samordna byteshandel och följa regionala händelser.</p>
+<h3 id="13-1-radio-jamforelse-av-licensfria-och-amatorsystem">13.1 Radio: jämförelse av licensfria och amatörsystem</h3>
+<div class="table-wrap"><table class="wiki-table"><thead><tr><th>System</th><th>Frekvensband</th><th>Typisk räckvidd i svensk skog/terräng</th><th>Fördelar</th><th>Begränsningar</th></tr></thead><tbody><tr><td><strong>FM / Kortvåg (mottagare)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-sr-vma" data-ref-tag="SR-VMA" title="[89] SR-VMA">[89]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-msb-komm" data-ref-tag="MSB-komm" title="[42] MSB-komm">[42]</a></sup></td><td>87,5–108 MHz (FM), 3–30 MHz (SW)</td><td>Lokalt (P4/VMA) till hela Europa (SW)</td><td>Minimal strömförbrukning; ger omvärldsbevakning om någon sändare/grannland sänder</td><td>Enbart mottagning</td></tr><tr><td><strong>PMR446</strong> <sup class="fn-ref"><a href="19-kallor.html#src-pmr446-ref" data-ref-tag="PMR446-ref" title="[58] PMR446-ref">[58]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-preppkartan" data-ref-tag="Preppkartan" title="[59] Preppkartan">[59]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-oeradio-kom" data-ref-tag="OERadio-kom" title="[54] OERadio-kom">[54]</a></sup></td><td>446 MHz (0,5 W, fast antenn)</td><td><strong>0,5–2 km</strong> i tät skog/bebyggelse (längre över öppet vatten/bergstopp)</td><td>Licensfri, billig, enkel inom gård/by och vaktrundor</td><td>Kort räckvidd, helt okrypterad (alla hör), fast antenn</td></tr><tr><td><strong>Svensk jaktradio</strong> <sup class="fn-ref"><a href="19-kallor.html#src-preppkartan" data-ref-tag="Preppkartan" title="[59] Preppkartan">[59]</a></sup></td><td>155 MHz (VHF) eller 31 MHz (5 W)</td><td><strong>3–8+ km</strong> i skog (155 MHz bäst allround, utbytbar antenn)</td><td>Robust, vädertålig, redan spridd på landsbygden, bra skogsgenomträngning</td><td>Okrypterad; kräver laddning av egna batteripack</td></tr><tr><td><strong>CB-radio (27 MHz)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-oeradio-kom" data-ref-tag="OERadio-kom" title="[54] OERadio-kom">[54]</a></sup></td><td>27 MHz (4 W AM/FM, 12 W SSB)</td><td><strong>5–20+ km</strong> lokalt (ibland hundratals km via skipp vid solaktivitet)</td><td>Licensfri, kanal 9 internationell nödkanal, bra i fordon/basstation med hög antenn <sup class="fn-ref"><a href="19-kallor.html#src-oeradio-kom" data-ref-tag="OERadio-kom" title="[54] OERadio-kom">[54]</a></sup></td><td>Stora antenner, sämre bärbarhet, mer atmosfäriskt brus</td></tr><tr><td><strong>Meshtastic / LoRa (868 MHz EU)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-meshtastic-eu" data-ref-tag="Meshtastic-EU" title="[38] Meshtastic-EU">[38]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-oeradio-kom" data-ref-tag="OERadio-kom" title="[54] OERadio-kom">[54]</a></sup></td><td>868 MHz (EU ISM-band, låg effekt)</td><td><strong>2–10+ km</strong> per hopp vid fri sikt; <strong>30–100+ km</strong> via högt placerade solcellsdrivna relänoder (mesh)</td><td><strong>Krypterade textmeddelanden &amp; GPS-position</strong>, extremt strömsnål (en liten solpanel driver en relänod året runt!)</td><td>Kräver fri sikt (dålig genom täta berg/skog utan relä); text, ej tal</td></tr><tr><td><strong>HF NVIS (kortvåg, amatörradio)</strong> <sup class="fn-ref"><a href="19-kallor.html#src-nvis-prac" data-ref-tag="NVIS-prac" title="[53] NVIS-prac">[53]</a></sup></td><td><strong>80 m (~3,5 MHz)</strong> natt/vinter &amp; <strong>40 m (~7 MHz)</strong> dag</td><td><strong>0–500 km utan dödzon!</strong> (studsar nästan rakt upp mot jonosfären och ner igen)</td><td><strong>Enda pålitliga tekniken för regional förbindelse mellan län/landsdelar</strong> utan satelliter eller master <sup class="fn-ref"><a href="19-kallor.html#src-nvis-prac" data-ref-tag="NVIS-prac" title="[53] NVIS-prac">[53]</a></sup></td><td>Kräver HF-transceiver, 12 V-batteri, kunskap och låg horisontell dipolantenn (höjd ~0,15–0,25 våglängd, dvs. ~5–15 m över mark)</td></tr></tbody></table></div>
+<p><strong>Radiodisciplin och operativ säkerhet:</strong> Alla vanliga analoga samtal (PMR446, jaktradio, CB, HF) kan avlyssnas av vem som helst. Använd fasta <strong>passningstider</strong> (t.ex. varje hel timme i 5 minuter — sparar 90 % batteri!), korta anrop, aldrig exakta lageruppgifter i klartext, och skydda reservradioapparater mot åska (koppla alltid ur utomhusantenner vid åskväder!).</p>
+<h3 id="13-2-tradbunden-kommunikation-och-icke-elektroniska-signaler">13.2 Trådbunden kommunikation och icke-elektroniska signaler</h3>
+<ul><li><strong>Fälttelefoner (t.ex. militära EE-8 eller svenska fältapa m/37) <sup class="fn-ref"><a href="19-kallor.html#src-ww2-ee8" data-ref-tag="WW2-EE8" title="[102] WW2-EE8">[102]</a></sup>:</strong> Två enkelledare (eller ståltråd + jord) dragna mellan vaktpost, uthus och grannhus ger <strong>avlyssningssäker, helt batterisnål talkommunikation</strong> på flera kilometer utan att sända ut en enda radiovåg!</li><li><strong>Akustiska och optiska signaler:</strong> Visselpipa (3 korta stötar = internationell nödsignal), skeppsklocka/järnbit vid byns samlingsplats (brandlarm vs samling), signalspegel (synlig &gt;10–20 km i solsken) och färgade dukar/rök vid avtalade punkter.</li></ul>
+<h3 id="13-3-nordisk-navigation-karta-kompass-och-magnetisk-missvisn">13.3 Nordisk navigation: karta, kompass och magnetisk missvisning</h3>
+<p>Utan GPS är <strong>tryckta topografiska kartor (Lantmäteriets Terrängkarta 1:50 000 + Vägkarta)</strong> i vattentäta fodral och en vätskefylld <strong>spegel-/linjalkompass</strong> helt oumbärliga.</p>
+<ul><li><strong>Magnetisk missvisning (deklination) i Sverige <sup class="fn-ref"><a href="19-kallor.html#src-lantm-teriet-missv" data-ref-tag="Lantmäteriet-missv" title="[32] Lantmäteriet-missv">[32]</a></sup> <sup class="fn-ref"><a href="19-kallor.html#src-sgu-geomag" data-ref-tag="SGU-geomag" title="[69] SGU-geomag">[69]</a></sup>:</strong> Kompassnålen pekar mot magnetiskt norr, inte geografiskt/kartnorr <sup class="fn-ref"><a href="19-kallor.html#src-lantm-teriet-missv" data-ref-tag="Lantmäteriet-missv" title="[32] Lantmäteriet-missv">[32]</a></sup>. I Sverige är missvisningen i dag typiskt <strong>östlig (ca +5° till +12°)</strong> beroende på landsdel (mindre i väster, större i öster/norr) och ändras långsamt över tid <sup class="fn-ref"><a href="19-kallor.html#src-sgu-geomag" data-ref-tag="SGU-geomag" title="[69] SGU-geomag">[69]</a></sup>. På 10 km marsch i obanad skog ger 10° fel nästan <strong>1,75 km sidofel</strong>! Lär dig formeln på kartkanten (r = k + m − c, där m är missvisning och c meridiankonvergens) <sup class="fn-ref"><a href="19-kallor.html#src-lantm-teriet-missv" data-ref-tag="Lantmäteriet-missv" title="[32] Lantmäteriet-missv">[32]</a></sup> och kontrollera alltid mot tydliga terrängledstänger (sjöar, kraftledningsgator, höjdryggar).</li><li><strong>Hitta norr utan kompass <sup class="fn-ref"><a href="19-kallor.html#src-rl-norr" data-ref-tag="RL-norr" title="[63] RL-norr">[63]</a></sup>:</strong></li><li><em>Nattetid:</em> Följ de två yttersta stjärnorna i Karlavagnens skopa 5 gånger uppåt → <strong>Polstjärnan (Polaris)</strong> står inom ~1° från exakt geografiskt norr <sup class="fn-ref"><a href="19-kallor.html#src-rl-norr" data-ref-tag="RL-norr" title="[63] RL-norr">[63]</a></sup>.</li><li><em>Dagtid:</em> Vid soltid (normaltid/vintertid) står solen i rakt söder kl. 12:00 (kl. 13:00 sommartid). Skuggpinnsmetoden (markera skuggspetsen med 15–30 min mellanrum — linjen mellan punkterna går väst→öst) fungerar på alla breddgrader.</li></ul>
+<hr/>
+<h3 id="13-1b-antennval-nvis-kortvag-och-effektbudget-i-praktiken">13.1b Antennval, NVIS-kortvåg och effektbudget i praktiken</h3>
+<p>När mobilmaster och internet är borta är radio den enda snabba kommunikationen bortom synhåll. De tre praktiska lagren kompletterar varandra:</p>
+<ol><li><strong>Närområde (0,5–5 km):</strong> Licensfri <strong>PMR446</strong> (446 MHz, låg effekt, enkel handapparat för gård, vakt och jaktlag) samt <strong>155 MHz jaktradio</strong> (bättre räckvidd i skog och kuperad terräng tack vare lägre frekvens och högre effekt). För båda gäller: räckvidden styrs mer av <strong>antennhöjd och fri sikt</strong> än av sändareffekt. Att sätta upp en enkel yttre basantenn på en 8–10 meters mast vid gården kan mångdubbla räckvidden jämfört med en handapparat inomhus <span class="ep-badge ep-est">uppskattning</span>.</li><li><strong>Regionalt (50–500 km utan relästationer — NVIS på kortvåg/HF):</strong> Med <strong>Near Vertical Incidence Skywave (NVIS)</strong> strålas radiosignalen nästan rakt upp mot jonosfären och reflekteras rakt ned igen, vilket ger täckning upp till <strong>ca 500 km</strong> med relativt låg effekt utan "död zon" bakom berg och skog <sup class="fn-ref"><a href="19-kallor.html#src-nvis-prac" data-ref-tag="NVIS-prac" title="[53] NVIS-prac">[53]</a></sup>. För att detta ska fungera måste frekvensen ligga under jonosfärens kritiska frekvens (normalt under ca 9 MHz på högre breddgrader), vilket i praktiken innebär amatörbanden <strong>160 m, 80 m, 60 m och 40 m</strong> (ca 1,8–7,3 MHz) <sup class="fn-ref"><a href="19-kallor.html#src-nvis-prac" data-ref-tag="NVIS-prac" title="[53] NVIS-prac">[53]</a></sup>. Vilket band som bär varierar mellan dag/natt, årstid och 11-årig solfläckscykel — framgångsrik NVIS kräver därför förmåga att byta frekvens efter aktuella förhållanden <sup class="fn-ref"><a href="19-kallor.html#src-nvis-prac" data-ref-tag="NVIS-prac" title="[53] NVIS-prac">[53]</a></sup>. En enkel horisontell dipolantenn monterad lågt (ca 0,15–0,25 våglängd över marken, t.ex. 6–10 m höjd för 80 m-bandet) strålar effektivt uppåt <span class="ep-badge ep-gen">allmän kunskap</span>.</li><li><strong>Effektbudget och fast tidsschema (skeds):</strong> En handradio som står på kontinuerlig mottagning dränerar batteriet på 12–24 timmar. Inför fasta <strong>passningstider</strong> (t.ex. 5 minuter varje jämn timme eller kl. 08:00 och 20:00) och skriv ned allt i en fysisk radiologg. Det sparar 85–90 % av batterikapaciteten och skapar tydlig rutin mellan grannbyar <span class="ep-badge ep-est">uppskattning</span>.</li></ol>
+<h3 id="13-3b-papperskartor-missvisning-och-enkel-faltnavigering">13.3b Papperskartor, missvisning och enkel fältnavigering <span class="ep-badge ep-gen">allmän kunskap</span></h3>
+<ul><li>Lagra tryckta <strong>topografiska kartor i skala 1:50 000</strong> (Lantmäteriets Terrängkarta/Topografisk webbkarta utskriven och laminerad) över minst 50 km radie kring boplatsen samt översiktskarta 1:250 000 över regionen.</li><li><strong>Magnetisk missvisning i Sverige:</strong> Kompassnålen pekar mot magnetiska nordpolen, inte geografiska norr; i Sverige ligger missvisningen idag på ca +4° till +10° ostlig (ökar norrut/österut). På korta skogsetapper spelar det liten roll, men på öppna fjällvidder eller långa kurser över 10 km ska missvisningen kompenseras.</li><li><strong>Klockmetoden med solen:</strong> På norra halvklotet pekar man timvisaren (på en analog klocka inställd på normaltid/vintertid) mot solen; mitt emellan timvisaren och siffran 12 ligger <strong>söder</strong>.</li></ul>
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan artiklar">
+          <a class="pager-link" href="12-hantverk-smide-urban-mining.html"><span class="pager-dir">← Föregående artikel</span><span class="pager-title">12. Hantverk, smide &amp; urban mining</span></a>
+          <a class="pager-link pager-next" href="14-transporter-logistik.html"><span class="pager-dir">Nästa artikel →</span><span class="pager-title">14. Nordiska transporter &amp; logistik</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script src="assets/sources.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/wiki.js"></script>
+</body>
+</html>

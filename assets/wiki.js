@@ -2,9 +2,33 @@
 (function() {
   "use strict";
 
+  function storageGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+  function storageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+  function isPlainObject(value) {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+  }
+  function isSafeKey(key) {
+    return typeof key === "string" && key !== "__proto__" && key !== "constructor" && key !== "prototype";
+  }
+
   // 1. Theme & Font Size persistence
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem("wiki_theme");
+  const savedTheme = storageGet("wiki_theme");
   if (savedTheme === "dark" || savedTheme === "light") {
     root.setAttribute("data-theme", savedTheme);
   }
@@ -20,18 +44,20 @@
     themeBtn.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("wiki_theme", next);
+      storageSet("wiki_theme", next);
       syncThemeBtn();
     });
   }
 
   const sizes = { sm: "14.5px", md: "16px", lg: "18px" };
-  const savedSize = localStorage.getItem("wiki_fontsize") || "md";
+  const savedSizeRaw = storageGet("wiki_fontsize");
+  const savedSize = (savedSizeRaw === "sm" || savedSizeRaw === "md" || savedSizeRaw === "lg") ? savedSizeRaw : "md";
   function applyFontSize(key) {
-    root.style.setProperty("--body-size", sizes[key] || "16px");
-    localStorage.setItem("wiki_fontsize", key);
+    const sizeKey = (key === "sm" || key === "md" || key === "lg") ? key : "md";
+    root.style.setProperty("--body-size", sizes[sizeKey] || "16px");
+    storageSet("wiki_fontsize", sizeKey);
     document.querySelectorAll("[data-fsize]").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-fsize") === key);
+      b.classList.toggle("active", b.getAttribute("data-fsize") === sizeKey);
     });
   }
   applyFontSize(savedSize);
@@ -99,10 +125,20 @@
     const tag = el.getAttribute("data-ref-tag");
     const info = refData[tag];
     if (!info) return;
-    tooltip.innerHTML =
-      '<div class="fn-tt-tag">[' + info.num + '] ' + tag + '</div>' +
-      '<div>' + info.text + '</div>' +
-      (info.url ? '<div class="fn-tt-url">' + info.url + '</div>' : '');
+    tooltip.replaceChildren();
+    const tagEl = document.createElement("div");
+    tagEl.className = "fn-tt-tag";
+    tagEl.textContent = "[" + String(info.num) + "] " + String(tag);
+    const textEl = document.createElement("div");
+    textEl.textContent = info.text == null ? "" : String(info.text);
+    tooltip.appendChild(tagEl);
+    tooltip.appendChild(textEl);
+    if (info.url) {
+      const urlEl = document.createElement("div");
+      urlEl.className = "fn-tt-url";
+      urlEl.textContent = String(info.url);
+      tooltip.appendChild(urlEl);
+    }
     const rect = el.getBoundingClientRect();
     tooltip.classList.add("visible");
     const tw = tooltip.offsetWidth || 340;
@@ -268,8 +304,15 @@
 
   // 8. Interactive Checklists (localStorage)
   const CHECK_KEY = "wiki_checklists_v1";
-  let savedChecks = {};
-  try { savedChecks = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}"); } catch (_) {}
+  let savedChecks = Object.create(null);
+  try {
+    const parsedChecks = JSON.parse(storageGet(CHECK_KEY) || "{}");
+    if (isPlainObject(parsedChecks)) {
+      Object.keys(parsedChecks).forEach(k => {
+        if (isSafeKey(k) && typeof parsedChecks[k] === "boolean") savedChecks[k] = parsedChecks[k];
+      });
+    }
+  } catch (_) {}
 
   document.querySelectorAll(".checklist-box").forEach(box => {
     const cbs = box.querySelectorAll("input[type='checkbox']");
@@ -289,15 +332,15 @@
     cbs.forEach(cb => {
       if (savedChecks[cb.id]) cb.checked = true;
       cb.addEventListener("change", () => {
-        savedChecks[cb.id] = cb.checked;
-        localStorage.setItem(CHECK_KEY, JSON.stringify(savedChecks));
+        if (isSafeKey(cb.id)) savedChecks[cb.id] = cb.checked;
+        storageSet(CHECK_KEY, JSON.stringify(savedChecks));
         updateCount();
       });
     });
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        cbs.forEach(cb => { cb.checked = false; delete savedChecks[cb.id]; });
-        localStorage.setItem(CHECK_KEY, JSON.stringify(savedChecks));
+        cbs.forEach(cb => { cb.checked = false; if (isSafeKey(cb.id)) delete savedChecks[cb.id]; });
+        storageSet(CHECK_KEY, JSON.stringify(savedChecks));
         updateCount();
       });
     }
@@ -392,6 +435,9 @@
       btnCow.classList.toggle("active", d.useCow);
       btnCow.disabled = (n === 1);
       btnCow.style.opacity = (n === 1) ? "0.45" : "1";
+      btnGoat.disabled = (n >= 7);
+      btnGoat.style.opacity = (n >= 7) ? "0.45" : "1";
+      btnGoat.title = (n >= 7) ? "Från 7 personer används fjällko som mjölkdjur" : "";
     }
 
     kpiWrap.innerHTML = [
@@ -458,7 +504,12 @@
     });
     document.querySelectorAll("[data-dairy]").forEach(btn => {
       btn.addEventListener("click", () => {
-        dairyMode = btn.getAttribute("data-dairy");
+        if (btn.disabled) return;
+        const mode = btn.getAttribute("data-dairy");
+        const nNow = parseInt(peopleSlider.value, 10);
+        if (mode === "goat" && nNow >= 7) return;
+        if (mode === "cow" && nNow === 1) return;
+        dairyMode = mode;
         renderLivestock();
       });
     });
@@ -655,7 +706,19 @@
   const input = document.getElementById("wiki-search");
   const dd = document.getElementById("search-dropdown");
   const clearBtn = document.getElementById("search-clear");
-  const index = window.WIKI_SEARCH_INDEX || [];
+  const index = (window.WIKI_SEARCH_INDEX || []).map(item => {
+    const title = item && item.title != null ? String(item.title) : "";
+    const text = item && item.text != null ? String(item.text) : "";
+    return {
+      file: item && item.file != null ? String(item.file) : "",
+      anchor: item && item.anchor != null ? String(item.anchor) : "",
+      chapter: item && item.chapter != null ? String(item.chapter) : "",
+      title: title,
+      text: text,
+      titleLower: title.toLowerCase(),
+      textLower: text.toLowerCase()
+    };
+  });
   if (!input || !dd || !index.length) return;
 
   function escHtml(s) {
@@ -672,10 +735,8 @@
     const matches = [];
     for (let i = 0; i < index.length; i++) {
       const item = index[i];
-      const tLow = item.title.toLowerCase();
-      const bLow = item.text.toLowerCase();
-      const inTitle = tLow.indexOf(q);
-      const inBody = bLow.indexOf(q);
+      const inTitle = item.titleLower.indexOf(q);
+      const inBody = item.textLower.indexOf(q);
       if (inTitle !== -1 || inBody !== -1) {
         const score = (inTitle !== -1 ? 10 : 0) + (inBody !== -1 ? 1 : 0);
         let snip = "";
@@ -737,13 +798,16 @@
   const refFilter = document.getElementById("ref-filter");
   const refCount = document.getElementById("ref-filter-count");
   if (refFilter) {
-    const items = Array.from(document.querySelectorAll(".ref-list .ref-item"));
+    const items = Array.from(document.querySelectorAll(".ref-list .ref-item")).map(li => ({
+      el: li,
+      textLower: li.textContent.toLowerCase()
+    }));
     refFilter.addEventListener("input", () => {
       const q = refFilter.value.trim().toLowerCase();
       let shown = 0;
-      items.forEach(li => {
-        const ok = !q || li.textContent.toLowerCase().includes(q);
-        li.style.display = ok ? "" : "none";
+      items.forEach(entry => {
+        const ok = !q || entry.textLower.includes(q);
+        entry.el.style.display = ok ? "" : "none";
         if (ok) shown++;
       });
       if (refCount) refCount.textContent = shown + " / " + items.length + " källor";

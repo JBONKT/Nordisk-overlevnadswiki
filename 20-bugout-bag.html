@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
   <title>20. Nödryggsäck (Bug-Out Bag) — Överlevnadswiki (Offline)</title>
   <link rel="stylesheet" href="assets/wiki.css"/>
 </head>
@@ -163,7 +164,7 @@
         <button type="button" class="seg-btn" id="bob-custom-add">Lägg till</button>
       </div>
     </div>
-    <p style="margin-top:10px;"><button type="button" class="seg-btn" id="bob-reset">Återställ packning till förslag</button></p>
+    <p style="margin-top:10px;"><button type="button" class="seg-btn" id="bob-reset" title="Rensar avbockningar och egna saker och återställer listan till det aktuella förslaget">Återställ packning till förslag</button></p>
   </div>
 </div>
 
@@ -328,6 +329,10 @@
   ];
 
   const KEY = "wiki_bob_v1";
+  const SEASONS = ["sommar", "varhost", "vinter"];
+  const DURATIONS = ["72", "7"];
+  const TRANSPORTS = ["fot", "bil"];
+  const MAX_CUSTOM_GRAMS = 30000;
   const state = {
     season: "varhost",
     duration: "72",
@@ -340,13 +345,66 @@
     custom: []
   };
 
+  function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function isPlainObject(value) {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+  }
+  function isSafeKey(key) {
+    return typeof key === "string" && key !== "__proto__" && key !== "constructor" && key !== "prototype";
+  }
+  function clampWeight(value) {
+    const n = parseInt(value, 10);
+    if (!Number.isFinite(n)) return 75;
+    return Math.min(140, Math.max(35, n));
+  }
+  function sanitizePacked(value) {
+    const out = {};
+    if (!isPlainObject(value)) return out;
+    Object.keys(value).forEach(k => {
+      if (isSafeKey(k) && typeof value[k] === "boolean") out[k] = value[k];
+    });
+    return out;
+  }
+  function sanitizeCustom(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    list.forEach(it => {
+      if (!isPlainObject(it)) return;
+      const id = typeof it.id === "string" ? it.id.slice(0, 80) : "";
+      const name = typeof it.name === "string" ? it.name.trim().slice(0, 80) : "";
+      const grams = parseInt(it.g, 10);
+      const cat = typeof it.cat === "string" && CATS.indexOf(it.cat) !== -1 ? it.cat : "";
+      if (!isSafeKey(id) || !name || !Number.isFinite(grams) || grams < 1 || grams > MAX_CUSTOM_GRAMS || !cat) return;
+      out.push({ id: id, name: name, g: grams, cat: cat, custom: true });
+    });
+    return out;
+  }
+  function applySavedState(saved) {
+    if (!isPlainObject(saved)) return;
+    if (SEASONS.indexOf(saved.season) !== -1) state.season = saved.season;
+    if (DURATIONS.indexOf(String(saved.duration)) !== -1) state.duration = String(saved.duration);
+    if (TRANSPORTS.indexOf(saved.transport) !== -1) state.transport = saved.transport;
+    if (saved.weight != null) state.weight = clampWeight(saved.weight);
+    if (typeof saved.child === "boolean") state.child = saved.child;
+    if (typeof saved.pet === "boolean") state.pet = saved.pet;
+    if (typeof saved.glasses === "boolean") state.glasses = saved.glasses;
+    state.packed = sanitizePacked(saved.packed);
+    state.custom = sanitizeCustom(saved.custom);
+  }
+
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (saved && typeof saved === "object") Object.assign(state, saved);
+    applySavedState(JSON.parse(storageGet(KEY) || "null"));
   } catch (e) {}
 
   function save() {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    storageSet(KEY, JSON.stringify(state));
   }
 
   function recommended(item) {
@@ -419,23 +477,50 @@
       groups[it.cat].push(it);
     });
 
-    let html = "";
+    lists.replaceChildren();
     CATS.forEach(cat => {
       const items = groups[cat] || [];
       if (!items.length) return;
-      html += '<section class="bob-cat"><h3>' + cat + '</h3><ul class="bob-items">';
+      const section = document.createElement("section");
+      section.className = "bob-cat";
+      const heading = document.createElement("h3");
+      heading.textContent = cat;
+      const ul = document.createElement("ul");
+      ul.className = "bob-items";
       items.forEach(it => {
         const checked = isPacked(it.id, true);
-        html += '<li class="' + (checked ? "" : "bob-off") + '">' +
-          '<label><input type="checkbox" data-bob-id="' + it.id + '"' + (checked ? " checked" : "") + '/> ' +
-          '<span>' + it.name + '</span></label>' +
-          '<span class="bob-g">' + it.g + ' g</span>' +
-          (it.custom ? '<button type="button" class="bob-del" data-del="' + it.id + '" aria-label="Ta bort">✕</button>' : '') +
-          '</li>';
+        const li = document.createElement("li");
+        if (!checked) li.className = "bob-off";
+        const label = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.setAttribute("data-bob-id", it.id);
+        cb.checked = checked;
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = it.name;
+        label.appendChild(cb);
+        label.appendChild(document.createTextNode(" "));
+        label.appendChild(nameSpan);
+        const grams = document.createElement("span");
+        grams.className = "bob-g";
+        grams.textContent = it.g + " g";
+        li.appendChild(label);
+        li.appendChild(grams);
+        if (it.custom) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "bob-del";
+          del.setAttribute("data-del", it.id);
+          del.setAttribute("aria-label", "Ta bort");
+          del.textContent = "✕";
+          li.appendChild(del);
+        }
+        ul.appendChild(li);
       });
-      html += "</ul></section>";
+      section.appendChild(heading);
+      section.appendChild(ul);
+      lists.appendChild(section);
     });
-    lists.innerHTML = html;
 
     const rows = packedEntries();
     const total = rows.reduce((s, it) => s + it.g, 0);
@@ -485,7 +570,7 @@
     render();
   }));
   document.getElementById("bob-weight").addEventListener("input", (e) => {
-    state.weight = parseInt(e.target.value, 10);
+    state.weight = clampWeight(e.target.value);
     render();
   });
   ["child", "pet", "glasses"].forEach(k => {
@@ -510,12 +595,18 @@
   });
 
   const catSel = document.getElementById("bob-custom-cat");
-  catSel.innerHTML = CATS.map(c => '<option value="' + c + '">' + c + "</option>").join("");
+  CATS.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    catSel.appendChild(opt);
+  });
   document.getElementById("bob-custom-add").addEventListener("click", () => {
-    const name = document.getElementById("bob-custom-name").value.trim();
+    const name = document.getElementById("bob-custom-name").value.trim().slice(0, 80);
     const grams = parseInt(document.getElementById("bob-custom-grams").value, 10);
     const cat = catSel.value;
-    if (!name || !grams || grams < 1) return;
+    if (!name || !Number.isFinite(grams) || grams < 1 || grams > MAX_CUSTOM_GRAMS) return;
+    if (CATS.indexOf(cat) === -1) return;
     const id = "custom-" + Date.now();
     state.custom.push({ id: id, name: name, g: grams, cat: cat, custom: true });
     state.packed[id] = true;
@@ -524,7 +615,9 @@
     render();
   });
   document.getElementById("bob-reset").addEventListener("click", () => {
+    // Restore the suggested packing: clear packed overrides and user-added items.
     state.packed = {};
+    state.custom = [];
     render();
   });
   document.getElementById("bob-print").addEventListener("click", () => {

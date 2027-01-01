@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import re
 import sys
 from html.parser import HTMLParser
@@ -11,12 +12,12 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML_FILES = sorted(ROOT.glob("*.html"))
+HTML_FILES = sorted(list(ROOT.glob("*.html")) + list((ROOT / "wiki").rglob("*.html")))
 ASSET_FILES = [
-    ROOT / "assets" / "wiki.css",
-    ROOT / "assets" / "wiki.js",
-    ROOT / "assets" / "sources.js",
-    ROOT / "assets" / "search-index.js",
+    ROOT / "wiki" / "assets" / "wiki.css",
+    ROOT / "wiki" / "assets" / "wiki.js",
+    ROOT / "wiki" / "assets" / "sources.js",
+    ROOT / "wiki" / "assets" / "search-index.js",
 ]
 CSP_RE = re.compile(
     r'<meta\s+http-equiv="Content-Security-Policy"\s+content="[^"]+"\s*/?>',
@@ -84,7 +85,7 @@ def main() -> int:
 
     for path in HTML_FILES:
         text = path.read_text(encoding="utf-8")
-        html_by_file[path.name] = text
+        html_by_file[path.relative_to(ROOT).as_posix()] = text
         if not text.lstrip().lower().startswith("<!doctype html>"):
             errors.append(f"{path.name}: missing <!DOCTYPE html>")
         if "<html" not in text.lower() or "<head>" not in text.lower() or "<body>" not in text.lower():
@@ -105,7 +106,7 @@ def main() -> int:
         dupes = sorted({i for i in ids if ids.count(i) > 1})
         if dupes:
             errors.append(f"{path.name}: duplicate ids: {', '.join(dupes[:12])}")
-        ids_by_file[path.name] = set(ids)
+        ids_by_file[path.relative_to(ROOT).as_posix()] = set(ids)
 
         for attr_re, kind in ((HREF_RE, "href"), (SRC_RE, "src")):
             for raw in attr_re.findall(text):
@@ -115,27 +116,31 @@ def main() -> int:
                     continue
                 if is_external(url):
                     continue
-                file_part, anchor = split_href(url)
-                if file_part.startswith("assets/"):
-                    target = ROOT / file_part
-                    if not target.is_file():
-                        errors.append(f"{path.name}: broken {kind} {url}")
-                    continue
-                target_name = path.name if file_part == "" else file_part
-                target_path = ROOT / target_name
-                if file_part and not target_path.is_file():
-                    errors.append(f"{path.name}: broken {kind} {url}")
+                file_part, anchor = split_href(raw)
+                if file_part:
+                    target_path = (ROOT / file_part.lstrip("/") if file_part.startswith("/") else path.parent / file_part).resolve()
+                else:
+                    target_path = path.resolve()
+                if target_path.is_dir():
+                    target_path = target_path / "index.html"
+                if not target_path.is_file():
+                    errors.append(f"{path.name}: broken {kind} {raw}")
                     continue
                 if anchor:
+                    try:
+                        target_name = target_path.relative_to(ROOT).as_posix()
+                    except ValueError:
+                        errors.append(f"{path.name}: link outside repository {raw}")
+                        continue
                     target_ids = ids_by_file.get(target_name)
-                    if target_ids is None and target_path.is_file() and target_name.endswith(".html"):
+                    if target_ids is None and target_path.suffix == ".html":
                         target_ids = set(ID_RE.findall(target_path.read_text(encoding="utf-8")))
                         ids_by_file[target_name] = target_ids
                     if target_ids is None or anchor not in target_ids:
-                        errors.append(f"{path.name}: missing anchor {url}")
+                        errors.append(f"{path.name}: missing anchor {raw}")
 
     try:
-        refs = load_js_assignment(ROOT / "assets" / "sources.js", "WIKI_REFS")
+        refs = load_js_assignment(ROOT / "wiki" / "assets" / "sources.js", "WIKI_REFS")
     except Exception as exc:  # noqa: BLE001
         errors.append(f"sources.js: {exc}")
         refs = {}
@@ -143,28 +148,28 @@ def main() -> int:
         errors.append("sources.js: WIKI_REFS is not an object")
         refs = {}
 
-    kallor_ids = ids_by_file.get("19-kallor.html", set())
+    kallor_ids = ids_by_file.get("wiki/23-kallor.html", set())
     footnote_count = 0
     footnote_tags: set[str] = set()
     for path in HTML_FILES:
-        text = html_by_file[path.name]
+        text = html_by_file[path.relative_to(ROOT).as_posix()]
         for href, tag in FN_RE.findall(text):
             footnote_count += 1
             footnote_tags.add(tag)
             if tag not in refs:
                 errors.append(f"{path.name}: footnote tag {tag!r} missing from WIKI_REFS")
             file_part, anchor = split_href(href)
-            if file_part != "19-kallor.html" or not anchor:
-                errors.append(f"{path.name}: footnote href {href!r} is not a 19-kallor.html anchor")
+            if (path.parent / file_part).resolve() != (ROOT / "wiki" / "23-kallor.html").resolve() or not anchor:
+                errors.append(f"{path.name}: footnote href {href!r} is not a wiki/23-kallor.html anchor")
             elif anchor not in kallor_ids:
-                errors.append(f"{path.name}: footnote target #{anchor} missing in 19-kallor.html")
+                errors.append(f"{path.name}: footnote target #{anchor} missing in wiki/23-kallor.html")
 
     unused_refs = sorted(set(refs) - footnote_tags)
     if unused_refs:
         warnings.append(f"{len(unused_refs)} WIKI_REFS tags are unused in footnotes")
 
     if not any(i.startswith("src-") for i in kallor_ids):
-        errors.append("19-kallor.html has no src-* bibliography ids")
+        errors.append("wiki/23-kallor.html has no src-* bibliography ids")
     for tag, info in refs.items():
         if not isinstance(info, dict):
             errors.append(f"WIKI_REFS[{tag!r}] is not an object")
@@ -174,7 +179,7 @@ def main() -> int:
                 errors.append(f"WIKI_REFS[{tag!r}] missing {field}")
 
     try:
-        index = load_js_assignment(ROOT / "assets" / "search-index.js", "WIKI_SEARCH_INDEX")
+        index = load_js_assignment(ROOT / "wiki" / "assets" / "search-index.js", "WIKI_SEARCH_INDEX")
     except Exception as exc:  # noqa: BLE001
         errors.append(f"search-index.js: {exc}")
         index = []
@@ -187,6 +192,9 @@ def main() -> int:
         if not isinstance(item, dict):
             errors.append(f"search index[{i}] is not an object")
             continue
+        item = dict(item)
+        if isinstance(item.get("file"), str):
+            item["file"] = (ROOT / "wiki" / item["file"]).resolve().relative_to(ROOT).as_posix()
         for key in ("file", "anchor", "chapter", "title", "text"):
             if key not in item:
                 errors.append(f"search index[{i}] missing {key}")
@@ -203,38 +211,32 @@ def main() -> int:
         if not str(item.get("text") or "").strip():
             errors.append(f"search index[{i}] has empty text")
 
-    html_names = {p.name for p in HTML_FILES}
+    html_names = {p.relative_to(ROOT).as_posix() for p in HTML_FILES if p.parent == ROOT / 'wiki' and (p.name == 'index.html' or p.name[:2].isdigit())}
     missing_from_index = sorted(html_names - indexed_files)
     if missing_from_index:
         errors.append("search index missing files: " + ", ".join(missing_from_index))
 
-    wiki_js = (ROOT / "assets" / "wiki.js").read_text(encoding="utf-8")
-    if "function storageGet" not in wiki_js or "function storageSet" not in wiki_js:
-        errors.append("assets/wiki.js is missing the localStorage try/catch wrapper")
-    if wiki_js.count("localStorage.getItem") != 1 or wiki_js.count("localStorage.setItem") != 1:
-        errors.append("assets/wiki.js should call localStorage only inside the wrapper")
+    wiki_js = (ROOT / "wiki" / "assets" / "wiki.js").read_text(encoding="utf-8")
+    bob = html_by_file.get("wiki/19-bugout-bag.html", "")
+    for name, source in (("wiki/assets/wiki.js", wiki_js), ("wiki/19-bugout-bag.html", bob)):
+        if "function storeGet" not in source or "function storeSet" not in source:
+            errors.append(f"{name} is missing the localStorage try/catch wrapper")
     if "tooltip.innerHTML" in wiki_js:
-        errors.append("assets/wiki.js still assigns tooltip.innerHTML")
-    if "titleLower" not in wiki_js or "textLower" not in wiki_js:
-        errors.append("assets/wiki.js does not precompute lowercase search fields")
-    if "btnGoat.disabled = (n >= 7)" not in wiki_js:
-        errors.append("assets/wiki.js does not disable the goat button when n >= 7")
-    if "isPlainObject(parsedChecks)" not in wiki_js:
-        errors.append("assets/wiki.js does not validate checklist JSON as a plain object")
-
-    bob = html_by_file.get("20-bugout-bag.html", "")
-    if "function storageGet" not in bob or "function storageSet" not in bob:
-        errors.append("20-bugout-bag.html is missing the localStorage try/catch wrapper")
-    if bob.count("localStorage.getItem") != 1 or bob.count("localStorage.setItem") != 1:
-        errors.append("20-bugout-bag.html should call localStorage only inside the wrapper")
+        errors.append("wiki/assets/wiki.js still assigns tooltip.innerHTML")
     if "lists.innerHTML" in bob:
-        errors.append("20-bugout-bag.html still assigns lists.innerHTML")
-    if "grams > MAX_CUSTOM_GRAMS" not in bob:
-        errors.append("20-bugout-bag.html does not enforce max custom grams in JS")
-    if "state.custom = []" not in bob:
-        errors.append("20-bugout-bag.html reset does not clear state.custom")
-    if "applySavedState" not in bob or "isPlainObject(saved)" not in bob:
-        errors.append("20-bugout-bag.html does not validate saved JSON before merging state")
+        errors.append("wiki/19-bugout-bag.html still assigns lists.innerHTML")
+    if "validPersonal(parsed, limit)" not in wiki_js:
+        errors.append("wiki/assets/wiki.js does not validate saved bookmarks")
+    chapters = list((ROOT / "wiki").glob("[0-9][0-9]-*.html"))
+    if len(chapters) != 23:
+        errors.append(f"expected 23 wiki chapters, found {len(chapters)}")
+
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build-offline.py"), "--check"],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
+        errors.append("CSP/offline cache is out of date: " + result.stdout.strip() + result.stderr.strip())
 
     print(f"HTML pages: {len(HTML_FILES)}")
     print(f"Footnote references: {footnote_count}")

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8mfpYPTJdsiaylqN0MRQk8twFXIr0sW0zIA9Jr7v0x4=' 'sha256-j3eYeafn+WZx5n6QfGzkGpUNpajSBg0P7gLFpZASgEw=' 'sha256-supFoPgjDzhXoK52/jkuy7L1xGbjNFUc5bN6CJuS6t0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Du är offline — Nordisk Överlevnadswiki</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" data-offline-root="favicon.svg">
+  <meta name="theme-color" content="#1f5c48">
+  <style>
+    :root { color-scheme: light dark; --bg: #f6f7f5; --card: #fff; --ink: #17201c; --accent: #1f5c48; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121a17; --card: #1b2722; --ink: #edf3ef; --accent: #8dd5b7; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1.05rem/1.6 system-ui, sans-serif; }
+    main { max-width: 38rem; margin: 3rem auto; padding: 1.5rem; background: var(--card); border-radius: .75rem; }
+    h1 { line-height: 1.2; margin-top: 0; }
+    a { color: var(--accent); }
+    li { margin: .6rem 0; }
+    button { font: inherit; padding: .55rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Du är offline</h1>
+    <p>Den här sidan finns inte sparad på enheten. Portalen och de sparade kapitlen går fortfarande att läsa utan internetanslutning.</p>
+    <ul>
+      <li><a href="index.html" data-offline-root="index.html">Öppna överlevnadsportalen</a></li>
+      <li><a href="wiki/index.html" data-offline-root="wiki/index.html">Öppna överlevnadswikin</a></li>
+    </ul>
+    <button type="button" id="retry">Försök igen</button>
+  </main>
+  <script>
+    document.getElementById("retry").addEventListener("click", function () {
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>

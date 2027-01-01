@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8mfpYPTJdsiaylqN0MRQk8twFXIr0sW0zIA9Jr7v0x4=' 'sha256-j3eYeafn+WZx5n6QfGzkGpUNpajSBg0P7gLFpZASgEw=' 'sha256-supFoPgjDzhXoK52/jkuy7L1xGbjNFUc5bN6CJuS6t0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>22. Resurskartor, öppna databaser och lokal kartdata offline — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+<style id="pkg-backbar-style">
+  .pkg-backbar{position:relative;z-index:2147483000;display:flex;align-items:center;gap:10px;box-sizing:border-box;
+    min-height:34px;padding:5px 16px;margin:0;background:#1b2420;color:#e8efe9;border-bottom:1px solid #33413a;
+    font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+  .pkg-backbar a.pkg-backbar-link{display:inline-flex;align-items:center;gap:6px;color:#f2f7f3 !important;text-decoration:none !important;
+    padding:3px 10px;border:1px solid #4b5d53;border-radius:6px;background:#243029;font:inherit;letter-spacing:.01em;white-space:nowrap}
+  .pkg-backbar a.pkg-backbar-link:hover,.pkg-backbar a.pkg-backbar-link:focus-visible{background:#31413a;border-color:#8aa898;outline:2px solid #8aa898;outline-offset:1px}
+  .pkg-backbar .pkg-backbar-part{color:#b7c6bd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:480px){.pkg-backbar{padding:5px 10px}.pkg-backbar .pkg-backbar-part{display:none}}
+  @media print{.pkg-backbar{display:none !important}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <meta name="description" content="22. Resurskartor, öppna databaser och lokal kartdata offline. Klistra in någon av frågorna nedan på overpass-turbo.eu , byt ut &quot;Uppsala kommun&quot; mot din egen…"/>
+  <meta name="theme-color" content="#1f5c48"/>
+  <link rel="manifest" href="../manifest.webmanifest"/>
+</head>
+<body>
+<a class="skip-link" href="#wiki-main">Hoppa till innehåll</a>
+<div class="pkg-backbar" role="navigation" aria-label="Paketnavigering"><a class="pkg-backbar-link" href="../index.html">← Tillbaka till start</a><span class="pkg-backbar-part">Överlevnadswiki (Offline)</span></div>
+
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 23 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search" aria-label="Sök i hela wikin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" aria-label="Sök i wikin" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-listbox" placeholder="Sök i alla 23 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan" aria-label="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan" aria-label="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown"><div id="search-listbox" role="listbox" aria-label="Sökförslag"></div></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#22-1-de-viktigaste-oppna-datakallorna-i-sverige">22.1 De viktigaste öppna datakällorna i Sverige</a></li><li class="toc-item"><a class="toc-link" href="#22-2-kommunala-nodvattenplaner-och-friluftskartor">22.2 Kommunala nödvattenplaner och friluftskartor</a></li><li class="toc-item"><a class="toc-link" href="#22-3-fardiga-overpass-fragor-openstreetmap-for-din-kommun">22.3 Färdiga Overpass-frågor (OpenStreetMap) för din kommun</a></li><li class="toc-item"><a class="toc-link" href="#a-butiker-apotek-och-drivmedel-forberedelse-och-lagliga-in">A. Butiker, apotek och drivmedel (förberedelse och lagliga inköp)</a></li><li class="toc-item"><a class="toc-link" href="#b-dricksvatten-naturliga-kallor-vindskydd-och-fasta-eldsta">B. Dricksvatten, naturliga källor, vindskydd och fasta eldstäder</a></li><li class="toc-item"><a class="toc-link" href="#c-vard-raddningstjanst-och-hjartstartare">C. Vård, räddningstjänst och hjärtstartare</a></li><li class="toc-item"><a class="toc-link" href="#22-4-rekommenderat-offline-arbetsflode-en-gang-per-halvar">22.4 Rekommenderat offline-arbetsflöde (en gång per halvår)</a></li><li class="toc-item"><a class="toc-link" href="#kallor-kapitel-22">Källor</a></li></ul>
+      <div class="toc-personal no-print" id="toc-personal" role="group" aria-label="Bokmärken och senast läst"></div>
+      <div class="toc-section-label">Alla 23 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="19-bugout-bag.html" class="">19. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="20-bugout-sverige.html" class="">20. Bugout och utrymning i svenska förhållanden</a></li><li><a href="21-svenska-handbocker-offlinebibliotek.html" class="">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</a></li><li><a href="22-resurskartor-oppna-data.html" class="current-article">22. Resurskartor, öppna databaser och lokal kartdata offline</a></li><li><a href="23-kallor.html" class="">23. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main" id="wiki-main">
+      <nav class="wiki-breadcrumbs" aria-label="Brödsmulor"><a href="../index.html">Portal</a><span class="bc-sep" aria-hidden="true">›</span><a href="index.html">Överlevnadswiki</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">22. Resurskartor, öppna databaser och lokal kartdata of…</span></nav>
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 22 / 23</span>
+          <span>~708 ord</span>
+          <span>·</span>
+          <span>ca 3 min läsning</span>
+        </div>
+        <h1 class="article-title">22. Resurskartor, öppna databaser och lokal kartdata offline</h1>
+        <p class="article-subtitle">Resurskartor, öppna databaser och lokal kartdata offline</p>
+        <div class="article-tools-bar no-print" role="toolbar" aria-label="Sidverktyg"><button type="button" class="art-tool-btn" id="btn-bookmark" aria-pressed="false">☆ Bokmärk</button><button type="button" class="art-tool-btn" id="btn-print-chapter">🖨 Skriv ut kapitel</button></div>
+        <article class="wiki-article" id="wiki-article">
+          <div class="callout info" role="note"><strong>Relaterat offlineverktyg (v4):</strong> <a href="forradsplanerare.html">Förrådsplanerare</a> · <a href="forsta-hjalpen.html">Första hjälpen &amp; HLR</a> · <a href="offlinekarta.html">Offlinekarta</a> · <a href="hemberedskap-vma.html">Hemberedskap &amp; VMA</a> · <a href="radiokort.html">Radiokort</a></div>
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 22 av 23</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table><caption class="visually-hidden">Kapitelfakta</caption>
+            <tr><th>Omfattning</th><td>~708 ord (ca 3 min)</td></tr>
+            <tr><th>Avsnitt</th><td>5 underrubriker</td></tr>
+            <tr><th>Källregister</th><td><a href="23-kallor.html">141 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        <blockquote><strong>Sammanfattning:</strong> Sverige har ovanligt bra öppna databaser från både myndigheter och öppna kartprojekt. Genom att i fredstid ladda ned ett litet, lokalt paket för din egen kommun (kartor, apotek, livsmedels- och byggbutiker, drivmedel, naturliga källor, skyddsrum och vindskydd) har du komplett lokalkännedom även när internet är borta. All användning gäller laglig planering och lagligt inköp.</blockquote>
+<h2 id="22-1-de-viktigaste-oppna-datakallorna-i-sverige"><span id="23-1-de-viktigaste-oppna-datakallorna-i-sverige" class="legacy-anchor" aria-hidden="true"></span>22.1 De viktigaste öppna datakällorna i Sverige</h2>
+<div class="table-wrap"><table class="wiki-table"><caption class="visually-hidden">22.1 De viktigaste öppna datakällorna i Sverige</caption><thead><tr><th>Källa</th><th>Vad den innehåller</th><th>Format</th><th>Licens</th><th>Praktisk nytta offline</th></tr></thead><tbody><tr><td><strong>OpenStreetMap (Geofabrik / Overpass)</strong></td><td>Livsmedelsbutiker, järnhandel, byggvaruhus, friluftsbutiker, apotek, drivmedel, dricksvatten, vindskydd, grillplatser, vård, hjärtstartare.</td><td><code>.osm.pbf</code> (hela Sverige ca 1,12 GB, daglig uppdatering) eller JSON/GeoJSON per kommun via Overpass.</td><td><strong>ODbL 1.0</strong> (ange alltid <code>© OpenStreetMap contributors</code>).</td><td>Grundlager för både offlinekarta och sökbar lokal platslista.</td></tr><tr><td><strong>Lantmäteriet öppna data</strong></td><td>Topografisk webbkarta, höjddata, vägnät, vattendrag, ortnamn.</td><td>GeoTIFF, GeoPackage, vektor/STAC.</td><td><strong>CC0</strong> (helt fritt).</td><td>Sveriges bästa topografiska bakgrundskarta för både skärm och pappersutskrift.</td></tr><tr><td><strong>SGU Källor &amp; Brunnar</strong></td><td>Cirka <strong>14 500 naturliga källor</strong> (grundvattenutflöden, utökat dec 2025) samt Sveriges brunnsarkiv.</td><td>GeoPackage (zip) och OGC API.</td><td><strong>CC0</strong> (sedan juni 2024).</td><td>Hitta naturliga vattenkällor och grundvattenförhållanden i närområdet.</td></tr><tr><td><strong>MCF Skyddsrum (nedladdningstjänst)</strong></td><td>Skyddsrummens position, antal platser, adress och viss teknisk data.</td><td>Shapefile (<code>Skyddsrum.zip</code> via INSPIRE).</td><td>Kontrollera villkor i Geodataportalen före återpublicering.</td><td>Närmaste skyddsrum per adress utan internet.</td></tr><tr><td><strong>Läkemedelsverket öppna data</strong></td><td>Godkända läkemedel (NPL), aktiva substanser (NSL), försäljningsuppehåll och apoteksregister.</td><td>XML och strukturerade listor.</td><td><strong>CC0 1.0</strong> eller <strong>CC BY 4.0</strong>.</td><td>Offline-register över godkända läkemedel och öppenvårdsapotek.</td></tr><tr><td><strong>SCB allmänna företagsregister &amp; Bolagsverket</strong></td><td>Samtliga svenska företag och arbetsställen med <strong>SNI-branschkoder</strong> (avgiftsfritt API sedan juni 2025).</td><td>JSON (REST-API) / XML.</td><td>Avgiftsfritt API / värdefulla datamängder.</td><td>Bygg en lokal leverantörs- och butikslista per kommun och bransch (bygg, järnhandel, livsmedel, foder/lantbruk) för lagliga inköp.</td></tr><tr><td><strong>Trafikverket öppna API</strong></td><td>Vägar, rastplatser, färjeleder, väderstationer, trafikstörningar.</td><td>XML/JSON (kostnadsfri registrering).</td><td>Trafikverkets API-licens.</td><td>Spara statiska rastplatser och vägdata offline; realtidsdata kräver nät.</td></tr><tr><td><strong>Krisinformation.se API v3</strong></td><td>Geotaggade VMA och myndighetsnyheter per län/kommun.</td><td>JSON (<code>api.krisinformation.se/v3</code>, OpenAPI).</td><td>Öppen data med krav på ursprungsmärkning.</td><td><em>Obs:</em> v2 stängdes sept 2026. Cachad info måste alltid visa tydlig hämtningstid.</td></tr></tbody></table></div>
+<h2 id="22-2-kommunala-nodvattenplaner-och-friluftskartor"><span id="23-2-kommunala-nodvattenplaner-och-friluftskartor" class="legacy-anchor" aria-hidden="true"></span>22.2 Kommunala nödvattenplaner och friluftskartor</h2>
+<ul><li><strong>Kommunala nödvattenplaner:</strong> Det finns ingen enskild nationell öppen databas med alla kommunala nödvattentappställen, eftersom ansvaret ligger på varje kommun och vissa detaljer kan omfattas av sekretess. Sök på din kommuns webbplats efter <em>"nödvattenplan"</em> eller <em>"nödvatten"</em> i fredstid, spara kommunens PDF lokalt och skriv in dina närmaste tappställen på ditt tryckta nödkort.</li><li><strong>Vindskydd och raststugor:</strong> Tjänster som Naturkartan, Vindskyddskartan och STF är utmärkta för planering online, men deras data är normalt inte fritt nedladdningsbar under CC0. (STF:s <em>Offlinekartan</em> är en PDF som visar platser med låg mobiltäckning, inte en GIS-databas.) För helt öppen och laglig offline-data, hämta vindskydd och raststugor från <strong>OpenStreetMap</strong> (<code>tourism=wilderness_hut</code>, <code>amenity=shelter</code>, <code>leisure=firepit</code>).</li></ul>
+<h2 id="22-3-fardiga-overpass-fragor-openstreetmap-for-din-kommun"><span id="23-3-fardiga-overpass-fragor-openstreetmap-for-din-kommun" class="legacy-anchor" aria-hidden="true"></span>22.3 Färdiga Overpass-frågor (OpenStreetMap) för din kommun</h2>
+<p>Klistra in någon av frågorna nedan på <a href="https://overpass-turbo.eu/" target="_blank" rel="noopener">overpass-turbo.eu</a>, byt ut <code>"Uppsala kommun"</code> mot din egen kommun och klicka på <strong>Exportera → GeoJSON</strong> (eller CSV/GPX) för att spara filen i ditt offline-arkiv.</p>
+<h3 id="a-butiker-apotek-och-drivmedel-forberedelse-och-lagliga-in">A. Butiker, apotek och drivmedel (förberedelse och lagliga inköp)</h3>
+<pre><code>[out:json][timeout:60];
+area["name"="Uppsala kommun"]["boundary"="administrative"]-&gt;.a;
+(
+  nwr["shop"~"^(supermarket|hardware|doityourself|outdoor|agrarian|farm)$"](area.a);
+  nwr["amenity"~"^(pharmacy|fuel)$"](area.a);
+);
+out center tags;</code></pre>
+<h3 id="b-dricksvatten-naturliga-kallor-vindskydd-och-fasta-eldsta">B. Dricksvatten, naturliga källor, vindskydd och fasta eldstäder</h3>
+<pre><code>[out:json][timeout:60];
+area["name"="Uppsala kommun"]["boundary"="administrative"]-&gt;.a;
+(
+  nwr["amenity"="drinking_water"](area.a);
+  nwr["natural"="spring"](area.a);
+  nwr["tourism"~"^(wilderness_hut|alpine_hut|camp_site)$"](area.a);
+  nwr["amenity"="shelter"](area.a);
+  nwr["leisure"="firepit"](area.a);
+);
+out center tags;</code></pre>
+<h3 id="c-vard-raddningstjanst-och-hjartstartare">C. Vård, räddningstjänst och hjärtstartare</h3>
+<pre><code>[out:json][timeout:60];
+area["name"="Uppsala kommun"]["boundary"="administrative"]-&gt;.a;
+(
+  nwr["amenity"~"^(hospital|clinic|doctors|fire_station|police)$"](area.a);
+  nwr["emergency"~"^(defibrillator|water_tank|assembly_point)$"](area.a);
+);
+out center tags;</code></pre>
+<h2 id="22-4-rekommenderat-offline-arbetsflode-en-gang-per-halvar"><span id="23-4-rekommenderat-offline-arbetsflode-en-gang-per-halvar" class="legacy-anchor" aria-hidden="true"></span>22.4 Rekommenderat offline-arbetsflöde (en gång per halvår)</h2>
+<ol><li>Ladda ned kommunens OSM-utdrag via Overpass som GeoJSON/CSV (några hundra kilobyte) och spara med datum i filnamnet.</li><li>Ladda ned topografisk karta över ditt närområde från Lantmäteriet (CC0) och skriv ut en papperskarta (1:50 000) över närområdet + evakueringsrutt.</li><li>Hämta SGU:s GeoPackage för <strong>Källor</strong> (CC0) och filtrera fram naturliga källor inom 10–30 km från din bostad.</li><li>Hämta skyddsrumspositioner i ditt område via MCF:s nedladdningstjänst och anteckna de tre närmaste på ditt nödkort.</li></ol>
+<h2 id="kallor-kapitel-22"><span id="kallor-kapitel-23" class="legacy-anchor" aria-hidden="true"></span>Källor</h2>
+<ul>
+<li>OpenStreetMap / Geofabrik — Sweden extract <sup class="fn-ref"><a href="23-kallor.html#src-osm-geofabrik" data-ref-tag="OSM-geofabrik" title="[124] OSM-geofabrik">[124]</a></sup></li>
+<li>Lantmäteriet — Öppna data (CC0) <sup class="fn-ref"><a href="23-kallor.html#src-lm-oppna-data" data-ref-tag="LM-oppna-data" title="[125] LM-oppna-data">[125]</a></sup></li>
+<li>SGU — Nu blir SGU:s geologiska data öppna och kostnadsfria (CC0) <sup class="fn-ref"><a href="23-kallor.html#src-sgu-cc0" data-ref-tag="SGU-cc0" title="[126] SGU-cc0">[126]</a></sup></li>
+<li>SGU — Grundvattnet flödar – SGU uppdaterar databas med 12 000 källor <sup class="fn-ref"><a href="23-kallor.html#src-sgu-kallor" data-ref-tag="SGU-kallor" title="[127] SGU-kallor">[127]</a></sup></li>
+<li>SGU — Brunnar (GeoPackage) <sup class="fn-ref"><a href="23-kallor.html#src-sgu-brunnar" data-ref-tag="SGU-brunnar" title="[128] SGU-brunnar">[128]</a></sup></li>
+<li>Myndigheten för civilt försvar (MCF) — Skyddsrum – nedladdningstjänst <sup class="fn-ref"><a href="23-kallor.html#src-mcf-skyddsrum" data-ref-tag="MCF-skyddsrum" title="[129] MCF-skyddsrum">[129]</a></sup></li>
+<li>Läkemedelsverket — Öppna data <sup class="fn-ref"><a href="23-kallor.html#src-lv-oppna-data" data-ref-tag="LV-oppna-data" title="[130] LV-oppna-data">[130]</a></sup></li>
+<li>SCB — API:et för SCB:s allmänna företagsregister <sup class="fn-ref"><a href="23-kallor.html#src-scb-foretagsregister" data-ref-tag="SCB-foretagsregister" title="[131] SCB-foretagsregister">[131]</a></sup></li>
+<li>Bolagsverket — API:er och öppna data <sup class="fn-ref"><a href="23-kallor.html#src-bolagsverket-oppna-data" data-ref-tag="Bolagsverket-oppna-data" title="[132] Bolagsverket-oppna-data">[132]</a></sup></li>
+<li>Trafikverket — Öppna API för trafikinformation <sup class="fn-ref"><a href="23-kallor.html#src-tv-oppna-api" data-ref-tag="TV-oppna-api" title="[133] TV-oppna-api">[133]</a></sup></li>
+<li>Krisinformation.se — Öppen data (API v3) <sup class="fn-ref"><a href="23-kallor.html#src-krisinfo-api-v3" data-ref-tag="Krisinfo-api-v3" title="[134] Krisinfo-api-v3">[134]</a></sup></li>
+<li>Livsmedelsverket — Guide för planering av nödvattenförsörjning <sup class="fn-ref"><a href="23-kallor.html#src-slv-nodvatten" data-ref-tag="SLV-nodvatten" title="[135] SLV-nodvatten">[135]</a></sup></li>
+</ul>
+
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan kapitel">
+          <a class="pager-link" href="21-svenska-handbocker-offlinebibliotek.html"><span class="pager-dir">← Föregående kapitel</span><span class="pager-title">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</span></a>
+          <a class="pager-link pager-next" href="23-kallor.html"><span class="pager-dir">Nästa kapitel →</span><span class="pager-title">23. Källor (verifierad källförteckning)</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script defer src="assets/sources.js"></script>
+  <script defer src="assets/wiki.js"></script>
+<script defer src="../register-sw.js"></script>
+</body>
+</html>

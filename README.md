@@ -1,50 +1,46 @@
 # Nordisk Överlevnadswiki
 
-Svensk offline-uppslagsbok om överlevnad, självförsörjning och samhällsbyggnad i nordiskt klimat. Wikin består av en **startsida** och **20 fristående kapitelartiklar**, bland annat en interaktiv **Bug-Out Bag-konfigurator** och en **självförsörjningskalkylator** för djur, hö, vatten och mark. Innehållet vilar på **103 verifierade källor**.
+Svensk offline-portal (v7) och uppslagsbok om överlevnad, självförsörjning och samhällsbyggnad i nordiskt klimat. Portalen ligger i `index.html`. Wikin ligger i `wiki/` och består av en startsida, **23 kapitel** och separata verktyg. Innehållet vilar på **141 källor**.
 
-Allt fungerar **100 % offline** via `file://` eller GitHub Pages. Ingen server, databas eller internetanslutning behövs för att läsa, söka eller använda verktygen.
+## Öppna portalen
 
-## Öppna wikin
+Öppna `index.html` i webbläsaren för att läsa portalen och wikin direkt från disk.
 
-**Lokalt:** öppna `index.html` i webbläsaren (dubbelklicka på filen eller dra den till ett fönster).
+För automatisk offlinelagring krävs HTTPS eller localhost. Starta en lokal server:
 
-**GitHub Pages:** aktivera Pages från repositoryts rot (`/` på `main`). Startsida och kapitel ligger direkt i roten, så publiceringen fungerar utan extra byggsteg.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Öppna sedan <http://127.0.0.1:8000/>.
 
 ## Innehåll
 
-| Fil | Artikel |
+| Katalog eller fil | Innehåll |
 | --- | --- |
-| `index.html` | Startsida |
-| `01-forsta-72-timmarna.html` | Första 72 timmarna |
-| `02-skydd-boende-vinter.html` | Skydd, boende och vinter |
-| `03-vatten-brunnar-sanitet.html` | Vatten, brunnar och sanitet |
-| `04-nordisk-kost-lagring.html` | Nordisk kost och lagring |
-| `05-odling-jordbruk-utsade.html` | Odling, jordbruk och utsäde |
-| `06-boskap-fiske-jakt-konservering.html` | Boskap, fiske, jakt och konservering (självförsörjningskalkylator) |
-| `07-akutmedicin-sarvard-psykisk-halsa.html` | Akutmedicin, sårvård och psykisk uthållighet |
-| `08-tandvard-forlossning-lakemedel-hygien.html` | Tandvård, förlossning, läkemedel och hygien |
-| `09-energi-ved-solceller-batterier.html` | Energi: ved, solceller och batterier |
-| `10-bransle-gengas-etanol-biodiesel.html` | Bränsle, gengas, etanol och biodiesel |
-| `11-brandskydd-seveso-karnkraft.html` | Brandskydd, Seveso och kärnkraft |
-| `12-hantverk-smide-urban-mining.html` | Hantverk, smide och urban mining |
-| `13-kommunikation-navigation.html` | Kommunikation och navigation |
-| `14-transporter-logistik.html` | Transporter och logistik |
-| `15-sakerhet-vakt-begravning.html` | Säkerhet, vakt och begravning |
-| `16-samhallsbyggnad-styre-ekonomi.html` | Samhällsbyggnad, styre och ekonomi |
-| `17-arshjul-fasplan-checklistor.html` | Årshjul, fasplan och checklistor |
-| `18-lagerlistor-bibliotek-dodsfalor-nodkort.html` | Lagerlistor, bibliotek, dödsfällor och nödkort |
-| `19-kallor.html` | Källor (103 verifierade källor) |
-| `20-bugout-bag.html` | Nödryggsäck / Bug-Out Bag (interaktiv konfigurator) |
+| `index.html` | Överlevnadsportalen v7 |
+| `wiki/index.html` | Överlevnadswikins startsida |
+| `wiki/01-*.html` – `wiki/23-kallor.html` | 23 kapitel, inklusive källförteckningen |
+| `wiki/assets/` | Stil, sökindex, källregister och verktygsskript |
+| `offline.html` | Reservsida när en osparad sida öppnas utan nätverk |
 
-Stil, sökning, källregister och interaktiva verktyg ligger i `assets/` (`wiki.css`, `wiki.js`, `sources.js`, `search-index.js`).
+## Säkerhet och offlineanvändning
 
-## Funktioner
+- `.htaccess` skickar en Content-Security-Policy-header på Apache. Samma policy, utom `frame-ancestors`, finns som metatagg på varje sida. Skript tillåts endast från den egna webbplatsen, och befintliga inline-skript tillåts genom SHA-256-hashar.
+- `sw.js` sparar portalen, wikin och verktygen vid första besöket. Sidor hämtas från nätverket när det finns anslutning och från cachen när enheten är offline. Om sidan inte finns sparad visas `offline.html`.
+- Service workern är begränsad till katalogen där den ligger. När webbplatsen publiceras under `/overlevnad/` gäller den bara `/overlevnad/` och dess underkataloger, inte `/verktyg/` eller `/docs/`.
+- Cachen tillhör endast överlevnadsportalen. Egna checklistor och andra inställningar sparas fortfarande lokalt i webbläsaren.
 
-- Fulltextsökning över alla 20 artiklar
-- Ljust och mörkt tema, justerbar textstorlek och utskrift
-- Interaktiv Bug-Out Bag-konfigurator med säsong, varaktighet, färdsätt och viktmätare
-- Självförsörjningskalkylator för djurhållning, foder, vatten och mark
-- Årshjul, checklistor, grafer, SVG-ritningar och utskriftsvänligt nödkort
-- Fotnoter som pekar till den samlade källförteckningen
+## Publicering
+
+Publicera webbfilerna i repositoryts rot under `/overlevnad/`, inklusive den dolda filen `.htaccess`. Publicera inte `README.md`, `.gitignore` eller `scripts/`. Ladda upp `sw.js` sist.
+
+## Kontroll och uppdatering
+
+```sh
+python3 scripts/build-offline.py        # uppdatera CSP-hashar och offlinecache efter ändringar
+python3 scripts/build-offline.py --check
+python3 scripts/verify.py
+```
 
 Handboken innehåller inga instruktioner för tillverkning av vapen, ammunition eller sprängämnen.

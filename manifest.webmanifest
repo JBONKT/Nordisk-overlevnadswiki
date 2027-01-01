@@ -1,0 +1,35 @@
+{
+  "name": "Överlevnad & Offline-AI (v7)",
+  "short_name": "Överlevnad v7",
+  "description": "100 % fristående offline-portal och Överlevnadswiki (23 kapitel, 5 verktyg, 5 kalkylatorer).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1f5c48",
+  "lang": "sv",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

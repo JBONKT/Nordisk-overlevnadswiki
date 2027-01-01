@@ -1,6 +1,6 @@
 {
-  "name": "Överlevnad & Offline-AI (v5)",
-  "short_name": "Överlevnad v5",
+  "name": "Överlevnad & Offline-AI (v7)",
+  "short_name": "Överlevnad v7",
   "description": "100 % fristående offline-portal och Överlevnadswiki (23 kapitel, 5 verktyg, 5 kalkylatorer).",
   "start_url": "./index.html",
   "display": "standalone",

@@ -20,3 +20,12 @@ RewriteRule ^wiki/23-resurskartor-oppna-data\.html$ /overlevnad/wiki/22-resurska
 <IfModule mod_brotli.c>
   AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
 </IfModule>
+
+# BEGIN säkerhet och offlinecache
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self' 'sha256-8mfpYPTJdsiaylqN0MRQk8twFXIr0sW0zIA9Jr7v0x4=' 'sha256-j3eYeafn+WZx5n6QfGzkGpUNpajSBg0P7gLFpZASgEw=' 'sha256-supFoPgjDzhXoK52/jkuy7L1xGbjNFUc5bN6CJuS6t0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+  <FilesMatch "^(sw\.js|register-sw\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+# END säkerhet och offlinecache

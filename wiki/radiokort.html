@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Radiokort för P4, PMR446 och Meshtastic — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+<style id="pkg-backbar-style">
+  .pkg-backbar{position:relative;z-index:2147483000;display:flex;align-items:center;gap:10px;box-sizing:border-box;
+    min-height:34px;padding:5px 16px;margin:0;background:#1b2420;color:#e8efe9;border-bottom:1px solid #33413a;
+    font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+  .pkg-backbar a.pkg-backbar-link{display:inline-flex;align-items:center;gap:6px;color:#f2f7f3 !important;text-decoration:none !important;
+    padding:3px 10px;border:1px solid #4b5d53;border-radius:6px;background:#243029;font:inherit;letter-spacing:.01em;white-space:nowrap}
+  .pkg-backbar a.pkg-backbar-link:hover,.pkg-backbar a.pkg-backbar-link:focus-visible{background:#31413a;border-color:#8aa898;outline:2px solid #8aa898;outline-offset:1px}
+  .pkg-backbar .pkg-backbar-part{color:#b7c6bd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:480px){.pkg-backbar{padding:5px 10px}.pkg-backbar .pkg-backbar-part{display:none}}
+  @media print{.pkg-backbar{display:none !important}}
+</style>
+  <link rel="stylesheet" href="assets/verktyg-v4.css"/>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <meta name="description" content="Radiokort för P4, PMR446 och Meshtastic. Kontrollera alltid senaste lydelse av PTS föreskrifter före sändning. Meshtastic kräver separat LoRa-hårdvara…"/>
+  <meta name="theme-color" content="#1f5c48"/>
+  <link rel="manifest" href="../manifest.webmanifest"/>
+</head>
+<body>
+<a class="skip-link" href="#wiki-main">Hoppa till innehåll</a>
+<div class="pkg-backbar" role="navigation" aria-label="Paketnavigering"><a class="pkg-backbar-link" href="../index.html">← Tillbaka till start</a><span class="pkg-backbar-part">Överlevnadswiki (Offline)</span></div>
+
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 23 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search" aria-label="Sök i hela wikin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" aria-label="Sök i wikin" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-listbox" placeholder="Sök i alla 23 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan" aria-label="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan" aria-label="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown"><div id="search-listbox" role="listbox" aria-label="Sökförslag"></div></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#kort">Utskrivbart radiokort</a></li><li class="toc-item"><a class="toc-link" href="#valjare">Radioväljare & tillstånd</a></li><li class="toc-item"><a class="toc-link" href="#tabell">Svenska frekvens- och effektgränser</a></li><li class="toc-item"><a class="toc-link" href="#kallor">Källor</a></li></ul>
+      <div class="toc-personal no-print" id="toc-personal" role="group" aria-label="Bokmärken och senast läst"></div>
+      <div class="toc-section-label">Alla 23 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="19-bugout-bag.html" class="">19. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="20-bugout-sverige.html" class="">20. Bugout och utrymning i svenska förhållanden</a></li><li><a href="21-svenska-handbocker-offlinebibliotek.html" class="">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</a></li><li><a href="22-resurskartor-oppna-data.html" class="">22. Resurskartor, öppna databaser och lokal kartdata offline</a></li><li><a href="23-kallor.html" class="">23. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main" id="wiki-main">
+      <nav class="wiki-breadcrumbs" aria-label="Brödsmulor"><a href="../index.html">Portal</a><span class="bc-sep" aria-hidden="true">›</span><a href="index.html">Överlevnadswiki</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Radiokort för P4, PMR446 och Meshtastic</span></nav>
+
+    <div class="article-kicker">
+      <span class="kicker-pill">Verktyg v4</span>
+      <span>P4 · PMR446 · Meshtastic</span>
+      <span>·</span>
+      <span>Utskrivbart A4 · 100 % offline</span>
+    </div>
+    <h1 class="article-title">Radiokort för P4, PMR446 och Meshtastic</h1>
+    <p class="article-subtitle">Fyll i och skriv ut hushållets eget radiokort på A4 (svartvitt) samt kontrollera frekvensband, effektgränser och tillståndskrav i Sverige.</p>
+        <div class="article-tools-bar no-print" role="toolbar" aria-label="Sidverktyg"><button type="button" class="art-tool-btn" id="btn-bookmark" aria-pressed="false">☆ Bokmärk</button><button type="button" class="art-tool-btn" id="btn-print-chapter">🖨 Skriv ut sida</button></div>
+    <article class="wiki-article v4-tool">
+      <div class="v4-banner v4-warn">
+        <strong>Viktigt:</strong> En webbsida kan inte sända eller ta emot FM-radio eller LoRa på egen hand. Sänd inte på kanaler som kräver tillstånd. Delad position i ett mesh-nät (Meshtastic) kan avslöja var människor befinner sig.
+      </div>
+
+      <h2 id="kort">1. Hushållets utskrivbara radiokort</h2>
+      <div class="v4-card no-print">
+        <div class="v4-form-row">
+          <div class="v4-field"><label for="rk-household">Hushåll / plats</label><input type="text" id="rk-household" placeholder="t.ex. Familjens radiokort"/></div>
+          <div class="v4-field"><label for="rk-p4-main">Lokal P4-frekvens (FM, MHz)</label><input type="text" id="rk-p4-main" placeholder="t.ex. 103,3 MHz"/></div>
+          <div class="v4-field"><label for="rk-p4-backup">Reservfrekvens P4</label><input type="text" id="rk-p4-backup" placeholder="t.ex. grannlänets P4"/></div>
+        </div>
+        <div class="v4-form-row">
+          <div class="v4-field"><label for="rk-pmr-main">Överenskommen PMR446-kanal</label><input type="text" id="rk-pmr-main"/></div>
+          <div class="v4-field"><label for="rk-pmr-backup">PMR446 reservkanal</label><input type="text" id="rk-pmr-backup" placeholder="t.ex. Kanal 4"/></div>
+          <div class="v4-field"><label for="rk-listen">Lyssningstider</label><input type="text" id="rk-listen"/></div>
+        </div>
+        <div class="v4-form-row">
+          <div class="v4-field">
+            <label for="rk-mesh-region">Meshtastic-region (Sverige)</label>
+            <select id="rk-mesh-region">
+              <option value="EU_868">EU_868 (869,40–869,65 MHz · 10 % sändningscykel)</option>
+              <option value="EU_433">EU_433</option>
+            </select>
+          </div>
+          <div class="v4-field"><label for="rk-mesh-channel">Meshtastic kanalnamn / roll</label><input type="text" id="rk-mesh-channel" placeholder="t.ex. LongFast / egen krypterad kanal"/></div>
+        </div>
+        <div class="v4-form-row">
+          <div class="v4-field"><label for="rk-notes">Övriga nödanteckningar (t.ex. mötesplats)</label><input type="text" id="rk-notes" placeholder="Valfritt"/></div>
+        </div>
+        <div class="v4-actions">
+          <button type="button" class="v4-btn v4-btn-primary" id="rk-print">Skriv ut radiokort (A4 svartvitt)</button>
+          <button type="button" class="v4-btn" id="rk-export">Exportera JSON</button>
+          <label class="v4-file-label">Importera JSON<input type="file" id="rk-import" accept=".json,application/json"/></label>
+        </div>
+        <p class="v4-status" id="rk-io-status" aria-live="polite"></p>
+      </div>
+
+      <div class="v4-print-card" id="rk-card-view" aria-live="polite"></div>
+
+      <h2 id="valjare">2. Radioväljare: vilken radiotyp passar och krävs tillstånd?</h2>
+      <div class="v4-card">
+        <div class="v4-form-row no-print">
+          <div class="v4-field">
+            <label for="rk-selector">Välj radiotyp</label>
+            <select id="rk-selector">
+              <option value="p4">FM-radio / Sveriges Radio P4 (mottagning av VMA &amp; nyheter)</option>
+              <option value="pmr446">PMR446 (kort räckvidd i familj/by, undantagen från tillstånd)</option>
+              <option value="meshtastic">Meshtastic / LoRa EU_868 (krypterad text &amp; mesh utan mobilnät)</option>
+              <option value="cb">CB-radio 27 MHz (fordon/basstation, kanal 9 nödkanal)</option>
+              <option value="jakt">Svensk jaktradio 155 / 31 MHz (skog &amp; terräng)</option>
+              <option value="amator">Amatörradio / HF NVIS (regionalt 0–500 km, kräver certifikat)</option>
+            </select>
+          </div>
+        </div>
+        <div id="rk-selector-result" aria-live="polite"></div>
+      </div>
+
+      <h2 id="tabell">3. Referenstabell för Sverige (daterad 2026-12-31)</h2>
+      <div class="v4-table-wrap">
+        <table class="v4-table"><caption class="visually-hidden">3. Referenstabell för Sverige (daterad 2026-12-31)</caption>
+          <thead><tr><th>System</th><th>Frekvensband</th><th>Effekt / villkor</th><th>Tillstånd</th><th>Källa</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sveriges Radio P4 (FM)</strong></td><td>87,5–108 MHz</td><td>Enbart mottagning (lägesbild, väder, vattenhämtning, evakuering)</td><td>Inget tillstånd</td><td>Krisinformation.se &amp; kap 13.1</td></tr>
+            <tr><td><strong>PMR446</strong></td><td>446,0–446,2 MHz</td><td>Högst 500 mW e.r.p., handhållen utrustning med integrerad antenn</td><td>Undantagen från tillståndsplikt</td><td>PTSFS 2025:1</td></tr>
+            <tr><td><strong>Meshtastic / LoRa (EU_868)</strong></td><td>869,40–869,65 MHz (även EU_433 för Sverige)</td><td>Ospecificerad användning upp till 500 mW e.r.p.; 10 % sändningscykel (EU_868)</td><td>Undantagen inom PTSFS 2025:1-gränser</td><td>PTSFS 2025:1 &amp; Meshtastic</td></tr>
+            <tr><td><strong>CB-radio</strong></td><td>27 MHz</td><td>4 W AM/FM, 12 W SSB; kanal 9 internationell nödkanal</td><td>Licensfri</td><td>Kapitel 13.1 [54]</td></tr>
+            <tr><td><strong>Svensk jaktradio</strong></td><td>155 MHz (VHF) / 31 MHz</td><td>5 W, 3–8+ km i skog</td><td>Kontrollera PTS föreskrifter</td><td>Kapitel 13.1 [59]</td></tr>
+            <tr><td><strong>HF NVIS (amatörradio)</strong></td><td>80 m (~3,5 MHz) / 40 m (~7 MHz)</td><td>0–500 km utan dödzon</td><td>Kräver amatörradiotillstånd</td><td>Kapitel 13.1 [53]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="v4-status">Kontrollera alltid senaste lydelse av PTS föreskrifter före sändning. Meshtastic kräver separat LoRa-hårdvara (firmware GPL-3.0).</p>
+
+      <h2 id="kallor">Källor</h2>
+      <div class="v4-sources">
+        <ul>
+          <li><strong>Krisinformation.se (Hemberedskap):</strong> Lokal P4 för information om läget, väder, vattenhämtning och evakuering.</li>
+          <li><strong>PTSFS 2025:1:</strong> Undantag från tillståndsplikt — PMR446 på 446,0–446,2 MHz (max 500 mW e.r.p., handhållen med integrerad antenn) och 869,40–869,65 MHz (ospecificerad användning upp till 500 mW e.r.p.).</li>
+          <li><strong>Meshtastic-dokumentation:</strong> EU_868 och EU_433 för Sverige; EU_868 på 869,4–869,65 MHz med 10 % sändningscykel.</li>
+          <li><strong>Överlevnadswikin:</strong> <a href="13-kommunikation-navigation.html#13-1-radio-jamforelse-av-licensfria-och-amatorsystem">Kapitel 13.1</a> (radiojämförelse).</li>
+        </ul>
+      </div>
+    </article>
+    <nav class="article-pager" aria-label="Fler verktyg">
+      <a class="pager-link" href="hemberedskap-vma.html"><span class="pager-dir">← Föregående</span><span class="pager-title">Hemberedskap &amp; VMA</span></a>
+      <a class="pager-link pager-next" href="index.html"><span class="pager-dir">Till →</span><span class="pager-title">Wikins startsida</span></a>
+    </nav>
+    
+  </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script defer src="assets/sources.js"></script>
+  <script defer src="assets/wiki.js"></script>
+  <script defer src="assets/radiokort.js"></script>
+
+</body>
+</html>

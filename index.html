@@ -1,125 +1,1568 @@
 <!DOCTYPE html>
 <html lang="sv" data-theme="light">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
-  <title>Startsida — Överlevnadswiki (Offline)</title>
-  <link rel="stylesheet" href="assets/wiki.css"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Överlevnad &amp; Offline-AI — Fristående Offgrid-portal (v5)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5c48">
+<meta name="description" content="100 % fristående offline-portal som förenar Offline-AI-katalog (38 poster), Överlevnadswiki v2 (8 fältmoduler &amp; 23 kapitel) och Masterplan (beredskapslägen, prognos &amp; triggers).">
+<style>
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-2: #eef1ec;
+  --border: #d5dcd3;
+  --ink: #17201c;
+  --ink-muted: #4b5a52;
+  --accent: #1d5c46;
+  --accent-soft: #e3f1eb;
+  --accent-ink: #ffffff;
+  --ok: #1b6b45;
+  --ok-bg: #e4f4ec;
+  --warn: #9a5b08;
+  --warn-bg: #fef3dc;
+  --danger: #a82424;
+  --danger-bg: #fdeaea;
+  --code-bg: #161d1a;
+  --code-ink: #e8f0ec;
+  --shadow: 0 2px 10px rgba(20, 35, 28, 0.06);
+  --radius: 12px;
+  --maxw: 1180px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0f1412;
+  --surface: #171f1c;
+  --surface-2: #1f2925;
+  --border: #2c3a34;
+  --ink: #e7efe9;
+  --ink-muted: #9eb0a6;
+  --accent: #44b587;
+  --accent-soft: #163328;
+  --accent-ink: #08150f;
+  --ok: #4bc98a;
+  --ok-bg: #122e22;
+  --warn: #f0b14b;
+  --warn-bg: #322510;
+  --danger: #f06e6e;
+  --danger-bg: #381818;
+  --code-bg: #0b100e;
+  --code-ink: #dce9e2;
+  --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="red"] {
+  --bg: #0a0000;
+  --surface: #160303;
+  --surface-2: #220606;
+  --border: #4a1212;
+  --ink: #ff6b6b;
+  --ink-muted: #c94747;
+  --accent: #ff3b3b;
+  --accent-soft: #2e0808;
+  --accent-ink: #120000;
+  --ok: #ff7a7a;
+  --ok-bg: #260707;
+  --warn: #ff5757;
+  --warn-bg: #300a0a;
+  --danger: #ff3030;
+  --danger-bg: #3d0909;
+  --code-bg: #120202;
+  --code-ink: #ff7373;
+  --shadow: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sticky topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.topbar-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: transparent;
+}
+.nav-links a:hover { background: var(--surface-2); text-decoration: none; }
+.nav-links a.wiki-pill {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.nav-links a.wiki-pill:hover { opacity: 0.92; }
+
+.theme-switcher {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--surface-2);
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+.theme-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+/* Main container */
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  line-height: 1.2;
+}
+.hero p.lead {
+  margin: 0 0 16px;
+  color: var(--ink-muted);
+  max-width: 82ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { text-decoration: none; filter: brightness(0.97); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+.kpi-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.kpi-val { font-size: 1.25rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.kpi-lbl { font-size: 0.78rem; color: var(--ink-muted); margin-top: 3px; }
+
+/* Sections */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 76px;
+}
+.section-head { margin-bottom: 14px; }
+.section-head h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.18rem, 2.4vw, 1.48rem);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Callouts */
+.callout {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  margin: 12px 0;
+  font-size: 0.9rem;
+}
+.callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+.callout.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+.callout.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+.callout-title { font-weight: 800; margin-bottom: 4px; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  .section { padding: 16px; }
+  .hero { padding: 16px; }
+}
+
+/* Cards */
+.card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.card h3 { margin: 0 0 6px; font-size: 1rem; }
+
+/* Pills & Tabs */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pill[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.pill.tone-ok[aria-pressed="true"] { background: var(--ok); color: #fff; border-color: var(--ok); }
+.pill.tone-warn[aria-pressed="true"] { background: var(--warn); color: #fff; border-color: var(--warn); }
+.pill.tone-danger[aria-pressed="true"] { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.badge.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+/* Form controls */
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.field label { font-size: 0.82rem; font-weight: 700; color: var(--ink-muted); }
+input[type="text"], input[type="search"], input[type="number"], select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.check-row input { margin-top: 3px; flex-shrink: 0; }
+
+/* Key-Value list */
+.kv-list { display: flex; flex-direction: column; gap: 6px; }
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  flex-wrap: wrap;
+}
+.kv-k { color: var(--ink-muted); font-weight: 600; }
+.kv-v { font-weight: 800; color: var(--ink); text-align: right; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+th, td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  word-break: break-word;
+}
+th {
+  background: var(--surface-2);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+
+/* Code block */
+pre.code {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 13px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Energy bars */
+.bar-row { margin-bottom: 9px; }
+.bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px; }
+.bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+/* Architecture zone flow */
+.zone-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (max-width: 720px) { .zone-flow { grid-template-columns: 1fr; } }
+.zone-box {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--surface-2);
+}
+.zone-box h3 { margin: 0 0 4px; font-size: 0.95rem; }
+.zone-box p { margin: 0; font-size: 0.83rem; color: var(--ink-muted); }
+
+/* Small screen adjustments (320px safe) */
+@media (max-width: 420px) {
+  .topbar-inner { padding: 8px 10px; gap: 6px; }
+  .wrap { padding: 12px 10px 48px; }
+  .theme-btn { padding: 4px 6px; font-size: 0.72rem; }
+  .nav-links a { font-size: 0.76rem; padding: 4px 6px; }
+  .btn { padding: 7px 10px; font-size: 0.8rem; }
+  .kv-v { text-align: left; }
+}
+
+.footer {
+  margin-top: 28px;
+  padding: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Print mode */
+@media print {
+  :root, html[data-theme="dark"], html[data-theme="red"] {
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-2: #f5f5f5 !important;
+    --border: #cccccc !important;
+    --ink: #000000 !important;
+    --ink-muted: #333333 !important;
+    --accent: #000000 !important;
+    --accent-soft: #f2f2f2 !important;
+    --code-bg: #f5f5f5 !important;
+    --code-ink: #000000 !important;
+  }
+  .topbar, .hero-actions, .theme-switcher, .no-print { display: none !important; }
+  .section, .hero { box-shadow: none !important; break-inside: avoid; border: 1px solid #bbb; }
+  body { background: #fff !important; color: #000 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+}
+
+/* === v5 Polering, WCAG AA och Snabbåtkomst === */
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 9999;
+  background: var(--accent, #1f5c48); color: #fff; padding: 10px 16px;
+  border-radius: 8px; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { left: 12px; outline: 3px solid #fde047; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent, #1f5c48); outline-offset: 2px; }
+.btn:active, .qa-tile:active, .pill:active, .theme-btn:active { transform: translateY(1px); }
+
+/* WCAG AA: understryk länkar i löptext och callouts så de inte bara skiljs med färg */
+.callout a, p a:not(.btn):not(.wiki-pill), li a:not(.btn):not(.wiki-pill) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* WCAG AA: mörkt tema kontrast på aktiva piller & märken */
+[data-theme="dark"] .pill.tone-ok[aria-pressed="true"],
+[data-theme="dark"] .pill.tone-warn[aria-pressed="true"],
+[data-theme="dark"] .pill.tone-bad[aria-pressed="true"],
+[data-theme="dark"] .badge.tone-ok,
+[data-theme="dark"] .tone-ok {
+  color: #071710;
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .wiki-pill {
+  color: #071710;
+}
+[data-theme="dark"] .skip-link {
+  background: #14533a; color: #ffffff;
+}
+
+/* Snabbåtkomst högst upp på portalen */
+.qa-section {
+  margin: 22px 0 28px;
+  padding: 20px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #dfe3e8);
+  border-radius: 14px;
+  box-shadow: var(--shadow, 0 2px 10px rgba(0,0,0,.05));
+}
+.qa-head { margin-bottom: 16px; }
+.qa-head h2 { margin: 0 0 4px; font-size: 1.35rem; }
+.qa-head p { margin: 0; color: var(--ink-muted); font-size: 0.94rem; }
+.qa-group { margin-top: 16px; }
+.qa-group:first-of-type { margin-top: 0; }
+.qa-group-title {
+  font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-muted); margin: 0 0 8px;
+}
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.qa-tile {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 54px; padding: 11px 14px;
+  background: var(--bg, #f6f7f9);
+  border: 1px solid var(--border, #dfe3e8);
+  border-radius: 10px;
+  color: var(--ink, #17201c);
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease, transform .1s ease;
+}
+.qa-tile:hover {
+  border-color: var(--accent, #1f5c48);
+  background: var(--accent-soft, #e9f5f0);
+}
+.qa-ico {
+  flex: 0 0 36px; width: 36px; height: 36px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-soft, #e9f5f0); color: var(--accent, #1f5c48);
+}
+.qa-ico svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qa-text { display: flex; flex-direction: column; min-width: 0; }
+.qa-title { font-weight: 700; font-size: 0.94rem; line-height: 1.25; }
+.qa-sub { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.25; margin-top: 2px; }
+@media (max-width: 480px) {
+  .qa-section { padding: 14px; }
+  .qa-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .qa-section { break-inside: avoid; box-shadow: none; border: 1px solid #999; padding: 12px; }
+  .qa-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .qa-tile { min-height: auto; padding: 6px 8px; background: #fff; border: 1px solid #bbb; }
+  .qa-ico { width: 24px; height: 24px; flex-basis: 24px; background: #eee; color: #000; }
+  .qa-ico svg { width: 14px; height: 14px; }
+}
+
+/* v5-dark-fix */
+[data-theme="dark"] .qa-section{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .qa-tile{background:var(--surface-2);border-color:var(--border);color:var(--ink)}
+[data-theme="dark"] .qa-ico{background:rgba(125,211,176,.14);color:#8ce0be}
+
+/* v7: visuellt dold men läsbar för skärmläsare (etiketter, tabellrubriker) */
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+</style>
 </head>
 <body>
-  
-  <div id="progress-bar" aria-hidden="true"></div>
-  <header class="wiki-header">
-    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
-    <a class="header-brand" href="index.html">
-      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
-        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
-        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
-      </svg>
-      <div class="header-brand-text">
-        <span class="header-brand-title">Överlevnadswiki</span>
-        <span class="header-brand-sub">Nordisk uppslagsbok · 20 artiklar</span>
-      </div>
-    </a>
+<a class="skip-link" href="#main-content">Hoppa till innehåll</a>
 
-    <div class="header-search" role="search">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input type="search" id="wiki-search" placeholder="Sök i alla 20 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
-      <span class="search-meta" id="search-meta"></span>
-      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan">▲</button>
-      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan">▼</button>
-      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
-      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Sökresultat"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>Överlevnad &amp; Offline-AI</span>
+      <span class="brand-badge">v5 · 100 % Offline</span>
     </div>
-
-    <div class="header-tools">
-      <div class="font-group" role="group" aria-label="Textstorlek">
-        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
-        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
-        <button type="button" data-fsize="lg" title="Större text">A+</button>
-      </div>
-      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
-      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
-    </div>
-  </header>
-
-  <div class="wiki-shell" id="top">
-    
-    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
-      <div class="toc-header">
-        <span>I denna artikel</span>
-        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
-      </div>
-      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#hur-du-laser-och-anvander-den-har-handboken">Hur du läser och använder den här handboken</a></li><li class="toc-item"><a class="toc-link" href="#grundlaggande-prioriteringsordning-och-nordisk-tidsklocka">Grundläggande prioriteringsordning och nordisk tidsklocka</a></li><li class="toc-item"><a class="toc-link" href="#alla-artiklar">Alla 20 artiklar</a></li></ul>
-      <div class="toc-section-label">Alla 20 artiklar</div>
-      <ul class="wiki-nav-articles"><li><a href="index.html" class="current-article">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="20-bugout-bag.html" class="">20. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="19-kallor.html" class="">19. Källor (verifierad källförteckning)</a></li></ul>
+    <nav class="nav-links" aria-label="Huvudnavigation">
+      <a href="#arkitektur">Arkitektur</a>
+      <a href="#prognos">Prognos</a>
+      <a href="#katalog">Katalog (38)</a>
+      <a href="#lagring">Lagring</a>
+      <a href="#energi">Energi</a>
+      <a href="#faltlager">Fältlager</a>
+      <a href="#genomforande">Skript (7)</a>
+      <a href="wiki/index.html" class="wiki-pill">Överlevnadswiki (23 kap) →</a>
+      <a href="wiki/vagvisare.html">Vägvisare</a>
+      <a href="wiki/fraga-wikin.html">Fråga wikin</a>
+      <a href="#snabbatkomst">Snabbåtkomst</a>
     </nav>
-
-    <main class="wiki-main">
-      
-    <div class="article-kicker">
-      <span class="kicker-pill">✓ 100 % Offline-Wikipedia</span>
-      <span>20 artiklar</span>
-      <span>·</span>
-      <span>~30 641 ord</span>
-      <span>·</span>
-      <span>103 verifierade källor</span>
+    <div class="theme-switcher" role="group" aria-label="Välj färgtema">
+      <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="true">☀️ Ljust</button>
+      <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">🌙 Mörkt</button>
+      <button type="button" class="theme-btn" data-theme-set="red" aria-pressed="false">🔴 Rött</button>
     </div>
-    <h1 class="article-title">Överlevnad, självförsörjning och samhällsbyggnad efter en total kollaps</h1>
-    <p class="article-subtitle">Välkommen till den nordiska offline-uppslagsboken. Sök direkt över alla 20 artiklar i sökfältet ovan eller välj ett kapitel nedan.</p>
-    <article class="wiki-article" id="wiki-article">
-      
-    <aside class="infobox" aria-label="Faktaruta">
-      <div class="infobox-title">Överlevnadswiki</div>
-      <div class="infobox-sub">Nordisk uppslagsbok · 100 % Offline</div>
-      <table>
-        <tr><th>Struktur</th><td>Startsida + 20 fristående artiklar</td></tr>
-        <tr><th>Total textmängd</th><td>~30 641 ord (ca 146 min)</td></tr>
-        <tr><th>Verifierade källor</th><td><a href="19-kallor.html">103 unika primär- &amp; fackkällor</a></td></tr>
-        <tr><th>Klimatfokus</th><td>Sverige (SMHI zon 1–8, vinter −10 till −35 °C)</td></tr>
-        <tr><th>Vatten &amp; energi</th><td>3–5 L/dygn akut · 2 100–3 500 kcal/dygn</td></tr>
-        <tr><th>Interaktiva verktyg</th><td>Djurkalkylator, Årshjul, 3 grafer, 4 SVG-ritningar, Nödkort</td></tr>
-        <tr><th>Offline-stöd</th><td>Fungerar direkt via <code>file://</code> utan internet</td></tr>
-        <tr><th>Sammanställd</th><td>25 december 2026</td></tr>
-      </table>
-      <div class="infobox-jumps">
-        <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Djurkalkylator</a>
-        <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
-        <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
-        <a href="03-vatten-brunnar-sanitet.html#fig-terrang">🗺 Gårdsprofil</a>
-        <a href="19-kallor.html">📚 Källor (103)</a>
-      </div>
-    </aside>
-    
-      <p><em>Överlevnadswiki — Svenskt offline-uppslagsverk för beredskap, överlevnad och självförsörjning. 25 december 2026. Innehåller verifierade svenska uppgifter, året-runt-djurhållning med svenska lantraser, interaktiva kalkylatorer, grafer och tekniska ritningar.</em></p>
-<hr/>
-<h2 id="hur-du-laser-och-anvander-den-har-handboken">Hur du läser och använder den här handboken</h2>
-<p>Denna handbok är skriven för verklig överlevnad, självförsörjning och långsiktig återuppbyggnad i svenskt och nordiskt klimat om elnät, vatten- och avloppssystem, bränsleleveranser, sjukvård, telekommunikation och livsmedelskedjor slås ut permanent eller under många år. Den behandlar inte fiktiva hot utan de faktiska fysikaliska, biologiska, agrara, tekniska och sociala flaskhalsar som avgör om en familj eller en by klarar första vintern, första femårsperioden och övergången till nästa generation.</p>
-<p>Handboken skiljer konsekvent på tre nivåer av praktisk genomförbarhet:</p>
-<ol><li><strong>Det som fungerar direkt (timme 0–månad 3):</strong> Åtgärder med befintlig utrustning, hemberedskap och enkla verktyg.</li><li><strong>Det som kräver bärgade resurser och samordning (månad 3–år 3):</strong> "Urban mining", omställning av jordbruk, boskap, off-grid-energi och verkstäder.</li><li><strong>Det som fungerar över generationer (år 3–50+):</strong> Kretsloppsjordbruk utan konstgödsel, handverktyg, smide, träkol, kalkbruk, utsädesbevarande, rättsordning och analog kunskapsöverföring.</li></ol>
-<p><strong>Käll- och osäkerhetsmarkeringar:</strong></p>
-<ul><li>Inline-taggar i hakparentes som <code><sup class="fn-ref"><a href="19-kallor.html#src-cdc-vatten" data-ref-tag="CDC-vatten" title="[7] CDC-vatten">[7]</a></sup></code> och <code><sup class="fn-ref"><a href="19-kallor.html#src-jbv-slutlig-2025" data-ref-tag="JBV-slutlig-2025" title="[28] JBV-slutlig-2025">[28]</a></sup></code> hänvisar till verifierade primärkällor i Kapitel 19.</li><li><span class="ep-badge ep-gen">allmän kunskap</span> anger etablerad hantverks-, fysik- eller vardagskunskap som inte bundits till en enskild rapport.</li><li><span class="ep-badge ep-est">uppskattning</span> anger en sammanvägd dimensionering eller praktisk tumregel där exakta fältmätningar varierar stort mellan plats och hushåll.</li><li><span class="ep-badge ep-gen">osäkert</span> markerar områden där empirin är svag eller starkt platsberoende.</li><li><strong>Säkerhetsgräns:</strong> Handboken innehåller inga instruktioner för tillverkning av vapen, ammunition eller sprängämnen.</li></ul>
-<hr/>
-<h2 id="grundlaggande-prioriteringsordning-och-nordisk-tidsklocka">Grundläggande prioriteringsordning och nordisk tidsklocka</h2>
-<p>I akuta lägen används ofta den klassiska <em>treregeln</em> <span class="ep-badge ep-gen">allmän kunskap</span>: cirka 3 minuter utan syre, 3 timmar utan skydd i hård kyla/blåst, 3 dygn utan vatten och 3 veckor utan mat. I svenskt klimat mellan oktober och april är dock <strong>kyla, väta och kolmonoxid</strong> ofta mer omedelbart dödliga än både törst och hunger.</p>
-<div class="table-wrap"><table class="wiki-table"><thead><tr><th>Tidshorisont</th><th>Primär dödsorsak om man misslyckas</th><th>Högsta prioritet</th></tr></thead><tbody><tr><td><strong>Minuter–timmar</strong></td><td>Stora blödningar, luftvägsstopp, kyla/blåst, bränder, kemikalie-/strålningsmoln</td><td>Stoppa blödning, ta skydd inomhus, bedöm vindriktning och lokala faror</td></tr><tr><td><strong>Timmar–dygn 3</strong></td><td>Hypotermi, uttorkning, kolmonoxid från nöduppvärmning, förorenat vatten</td><td>Tappa upp vatten innan trycket faller, isolera ett varmt rum, säkra ventilation och släckutrustning</td></tr><tr><td><strong>Dygn 3–30</strong></td><td>Diarrésjukdomar (bristande sanitet), sårinfektioner, bränsle-/matbrist, konflikter</td><td>Gräv latrin korrekt, koka/desinficera allt dricksvatten, organisera grannskap och vakthållning</td></tr><tr><td><strong>Månad 1–12</strong></td><td>Vinterkyla, skördemisslyckande, bristsjukdomar (C/D-vitamin, jod), tandinfektioner</td><td>Vedförsörjning för nästa vinter, utsäde, jordkällare, bärgning av nyckelresurser, läkemedelsinventering</td></tr><tr><td><strong>År 1–5</strong></td><td>Slut på bränsle/reservdelar/batterier, djurfoderbrist, jordutarmning, gruppsplittring</td><td>Kretsloppsodling, vinterfoderareal, smide/hantverk, lokal vattenförsörjning utan el, skrivna regler</td></tr><tr><td><strong>År 5–50+</strong></td><td>Kunskapsförlust, barnsängs-/infektionsdödlighet, utslitna verktyg, inre maktkamper</td><td>Lärlingskap, dubbla analoga bibliotek, förlossnings- och hygienrutiner, institutioner (Ostrom)</td></tr></tbody></table></div>
-<hr/>
-      <h2 id="alla-artiklar">Uppslagsverkets 20 artiklar</h2>
-      <div class="portal-grid">
-        <a class="chapter-card" href="01-forsta-72-timmarna.html"><div class="cc-top"><span class="cc-num">Kapitel 01</span><span class="cc-words">~1 159 ord</span></div><div class="cc-title">1. Första 72 timmarna</div><div class="cc-desc">Omedelbar överlevnad, beslutsmatris stanna/evakuera, vinter- vs sommarprioritering.</div><div class="cc-tags"><span class="cc-tag">Checklista</span><span class="cc-tag">Beslutsmatris</span></div></a><a class="chapter-card" href="02-skydd-boende-vinter.html"><div class="cc-top"><span class="cc-num">Kapitel 02</span><span class="cc-words">~1 420 ord</span></div><div class="cc-title">2. Skydd, boende &amp; vinter</div><div class="cc-desc">Hypotermi, klädsel, varmzon-teknik, SMHI:s klimatzoner och långsiktig boplats.</div><div class="cc-tags"><span class="cc-tag">SMHI-zoner</span></div></a><a class="chapter-card" href="03-vatten-brunnar-sanitet.html"><div class="cc-top"><span class="cc-num">Kapitel 03</span><span class="cc-words">~2 079 ord</span></div><div class="cc-title">3. Vatten, brunnar &amp; sanitet</div><div class="cc-desc">Brunnar, sughöjd (7–8 m), tjäle, svensk Klorin (3–5 %), biosandfilter och latriner.</div><div class="cc-tags"><span class="cc-tag">SVG: Gårdsprofil</span><span class="cc-tag">SVG: Biosandfilter</span></div></a><a class="chapter-card" href="04-nordisk-kost-lagring.html"><div class="cc-top"><span class="cc-num">Kapitel 04</span><span class="cc-words">~1 184 ord</span></div><div class="cc-title">4. Nordisk kost &amp; lagring</div><div class="cc-desc">Kaloribudget, svensk salt-/jodförsörjning, D-/C-vitamin vintertid, torrvaror och jordkällare.</div><div class="cc-tags"><span class="cc-tag">SVG: Jordkällare</span></div></a><a class="chapter-card" href="05-odling-jordbruk-utsade.html"><div class="cc-top"><span class="cc-num">Kapitel 05</span><span class="cc-words">~1 328 ord</span></div><div class="cc-title">5. Odling, jordbruk &amp; utsäde</div><div class="cc-desc">Slutliga 2025-skördar (konv./eko), 6- och 4-årig växtföljd, bladmögel och fröodling.</div><div class="cc-tags"><span class="cc-tag">Växtföljd</span><span class="cc-tag">Frötabell</span></div></a><a class="chapter-card" href="06-boskap-fiske-jakt-konservering.html"><div class="cc-top"><span class="cc-num">Kapitel 06</span><span class="cc-words">~5 119 ord</span></div><div class="cc-title">6. Boskap, fiske, jakt &amp; konservering</div><div class="cc-desc">Svenska lantraser, exakt djurantal (1/4/10–15 pers), vinterhö, trikiner +68 °C och botulism.</div><div class="cc-tags"><span class="cc-tag">Interaktiv kalkylator</span></div></a><a class="chapter-card" href="07-akutmedicin-sarvard-psykisk-halsa.html"><div class="cc-top"><span class="cc-num">Kapitel 07</span><span class="cc-words">~1 499 ord</span></div><div class="cc-title">7. Akutmedicin &amp; psykisk uthållighet</div><div class="cc-desc">C-ABCDE, sårvård, sepsis, stelkramp, WHO ORS (245 mOsm/L), PFA Se–Lyssna–Länka.</div><div class="cc-tags"><span class="cc-tag">WHO ORS-formel</span></div></a><a class="chapter-card" href="08-tandvard-forlossning-lakemedel-hygien.html"><div class="cc-top"><span class="cc-num">Kapitel 08</span><span class="cc-words">~1 416 ord</span></div><div class="cc-title">8. Tandvård, förlossning &amp; läkemedel</div><div class="cc-desc">Tandabscesser, förlossning (Hesperian), Cochrane insulin, FDA SLEP, glasögon och tvål.</div><div class="cc-tags"><span class="cc-tag">Cochrane insulin</span></div></a><a class="chapter-card" href="09-energi-ved-solceller-batterier.html"><div class="cc-top"><span class="cc-num">Kapitel 09</span><span class="cc-words">~1 742 ord</span></div><div class="cc-title">9. Energi: ved, sol &amp; batterier</div><div class="cc-desc">Vedslag (kWh/m³t), kakelugn/massugn, NREL solceller, LiFePO4 &lt;0 °C-förbud och vattenkraft.</div><div class="cc-tags"><span class="cc-tag">Interaktiv vedgraf</span><span class="cc-tag">Graf: Solel &amp; batteri</span></div></a><a class="chapter-card" href="10-bransle-gengas-etanol-biodiesel.html"><div class="cc-top"><span class="cc-num">Kapitel 10</span><span class="cc-words">~1 265 ord</span></div><div class="cc-title">10. Bränsle, gengas &amp; kolning</div><div class="cc-desc">Diesel B7 vs B0/HVO100, E10/alkylat/gasol, gengas i praktiken, etanol, biodiesel och träkol.</div><div class="cc-tags"><span class="cc-tag">Graf: Bränslelagring</span><span class="cc-tag">SVG: Gengas</span></div></a><a class="chapter-card" href="11-brandskydd-seveso-karnkraft.html"><div class="cc-top"><span class="cc-num">Kapitel 11</span><span class="cc-words">~792 ord</span></div><div class="cc-title">11. Brandskydd, Seveso &amp; kärnkraft</div><div class="cc-desc">Brandsläckning utan vattenledningsnät, soteld, Seveso-anläggningar och SSM strålskydd.</div><div class="cc-tags"><span class="cc-tag">SSM-råd</span></div></a><a class="chapter-card" href="12-hantverk-smide-urban-mining.html"><div class="cc-top"><span class="cc-num">Kapitel 12</span><span class="cc-words">~1 397 ord</span></div><div class="cc-title">12. Hantverk, smide &amp; urban mining</div><div class="cc-desc">Vad som måste bärgas år 0–3, smide/härdning, timring, garvning, ull, lin och kalkbruk.</div><div class="cc-tags"><span class="cc-tag">Urban mining</span></div></a><a class="chapter-card" href="13-kommunikation-navigation.html"><div class="cc-top"><span class="cc-num">Kapitel 13</span><span class="cc-words">~997 ord</span></div><div class="cc-title">13. Kommunikation &amp; navigation</div><div class="cc-desc">PMR446, jaktradio, CB, Meshtastic 868 MHz, HF NVIS-kortvåg, kartor och missvisning.</div><div class="cc-tags"><span class="cc-tag">Radiojämförelse</span></div></a><a class="chapter-card" href="14-transporter-logistik.html"><div class="cc-top"><span class="cc-num">Kapitel 14</span><span class="cc-words">~458 ord</span></div><div class="cc-title">14. Nordiska transporter &amp; logistik</div><div class="cc-desc">Cyklar utan reservdelsbutik, vintertransporter, kälkar, dragkärror, båtar och arbetshästar.</div><div class="cc-tags"><span class="cc-tag">Vinterlogistik</span></div></a><a class="chapter-card" href="15-sakerhet-vakt-begravning.html"><div class="cc-top"><span class="cc-num">Kapitel 15</span><span class="cc-words">~585 ord</span></div><div class="cc-title">15. Säkerhet, vakt &amp; begravning</div><div class="cc-desc">Skiktat skydd, vaktschema utan utbrändhet, besökarprotokoll och smittsäker begravning.</div><div class="cc-tags"><span class="cc-tag">Vaktschema</span></div></a><a class="chapter-card" href="16-samhallsbyggnad-styre-ekonomi.html"><div class="cc-top"><span class="cc-num">Kapitel 16</span><span class="cc-words">~1 170 ord</span></div><div class="cc-title">16. Samhällsbyggnad, styre &amp; ekonomi</div><div class="cc-desc">Ostroms 8 principer, rättskipning, bokförd byteshandel, samhällsmodell 15–50 pers och arkiv.</div><div class="cc-tags"><span class="cc-tag">Ostroms 8 principer</span></div></a><a class="chapter-card" href="17-arshjul-fasplan-checklistor.html"><div class="cc-top"><span class="cc-num">Kapitel 17</span><span class="cc-words">~1 344 ord</span></div><div class="cc-title">17. Svenskt årshjul, fasplan &amp; checklistor</div><div class="cc-desc">12-månaders nordiskt årshjul med arbetstoppar, fasplan timme 0 till gen 3 och checklistor.</div><div class="cc-tags"><span class="cc-tag">Interaktivt årshjul</span><span class="cc-tag">Checklistor</span></div></a><a class="chapter-card" href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html"><div class="cc-top"><span class="cc-num">Kapitel 18</span><span class="cc-words">~1 550 ord</span></div><div class="cc-title">18. Lagerlistor, dödsfällor &amp; nödkort</div><div class="cc-desc">Skalade baslager (1/10/50 pers), tryckt bibliotek, topp 15 dödsfällor och utskriftsvänligt nödkort.</div><div class="cc-tags"><span class="cc-tag">Utskriftsvänligt nödkort</span></div></a><a class="chapter-card" href="20-bugout-bag.html"><div class="cc-top"><span class="cc-num">Artikel 20</span><span class="cc-words">~763 ord</span></div><div class="cc-title">20. Nödryggsäck (Bug-Out Bag)</div><div class="cc-desc">Interaktiv packningskonfigurator för säsong, tid och färdsätt, viktmätare, vad som inte ska packas och packningsprinciper.</div><div class="cc-tags"><span class="cc-tag">Packningsverktyg</span><span class="cc-tag">Viktmätare</span></div></a><a class="chapter-card" href="19-kallor.html"><div class="cc-top"><span class="cc-num">Kapitel 19</span><span class="cc-words">~1 141 ord</span></div><div class="cc-title">19. Källor (verifierad källförteckning)</div><div class="cc-desc">Samtliga dedublicerade primär- och fackkällor från båda handböckerna med snabbfilter.</div><div class="cc-tags"><span class="cc-tag">103 källor</span></div></a>
-      </div>
-    </article>
-    
-    </main>
   </div>
-  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
-  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
-  <script src="assets/sources.js"></script>
-  <script src="assets/search-index.js"></script>
-  <script src="assets/wiki.js"></script>
+</header>
+
+<main class="wrap" id="main-content">
+  <section class="hero" id="top">
+    <h1>Överlevnad &amp; Offline-AI — Sammanslagen offgrid-portal</h1>
+    <p class="lead">
+      En 100 % fristående, källgranskad och integritetssanerad offline-portal som förenar <strong>Offline-AI-katalogen (38 poster)</strong>,
+      <strong>Överlevnadswiki v2 (8 fältmoduler &amp; 23 kapitel)</strong> och <strong>Masterplan (beredskapslägen, prognos &amp; triggers)</strong>
+      i en gemensam arkitektur med 3 zoner och 7 lager. Körs direkt via <code>file://</code> med 0 externa beroenden.
+    </p>
+    <div class="hero-actions">
+      <a href="wiki/index.html" class="btn btn-primary">📖 Öppna Överlevnadswiki (23 kapitel) →</a>
+      <a href="wiki/vagvisare.html" class="btn">🧭 Vägvisare till wikikapitlen</a>
+      <a href="wiki/fraga-wikin.html" class="btn">❓ Fråga wikin</a>
+      <a href="#verktyg-v4" class="btn">🧰 5 nya verktyg (v4)</a>
+      <a href="#katalog" class="btn">📦 38-postskatalog (#katalog)</a>
+      <a href="#faltlager" class="btn">🧭 Fältlager &amp; verktyg (#faltlager)</a>
+      <a href="#prognos" class="btn">🚦 Beredskap &amp; prognos (#prognos)</a>
+      <button type="button" class="btn no-print" id="btn-print">🖨️ Skriv ut</button>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-val">3 zoner / 7 lager</div><div class="kpi-lbl">Förenad arkitektur</div></div>
+      <div class="kpi-card"><div class="kpi-val">38 poster</div><div class="kpi-lbl">Filtrerbar AI- &amp; arkivkatalog</div></div>
+      <div class="kpi-card"><div class="kpi-val">5 kalkylatorer</div><div class="kpi-lbl">Lagring, sol, Klorin, kompass, morse</div></div>
+      <div class="kpi-card"><div class="kpi-val">8 fältmoduler</div><div class="kpi-lbl">Med tydlig konceptdemo-märkning</div></div>
+      <div class="kpi-card"><div class="kpi-val">7 skriptmallar</div><div class="kpi-lbl">Kopieringsbara offline-kommandon</div></div>
+      <div class="kpi-card"><div class="kpi-val">23 kapitel</div><div class="kpi-lbl">Bevarad Överlevnadswiki</div></div>
+    </div>
+  </section>
+
+
+  <!-- SNABBÅTKOMST V5 -->
+  <section class="qa-section" id="snabbatkomst" aria-labelledby="qa-heading">
+    <div class="qa-head">
+      <h2 id="qa-heading">Snabbåtkomst — verktyg, kalkylatorer &amp; akuta guider</h2>
+      <p>Allt du behöver snabbt till hands, 100 % offline. De fyra separata ingångarna (Överlevnadswiki, Vägvisare, Fråga wikin och Portalen) finns kvar ovan och i menyn.</p>
+    </div>
+
+    <div class="qa-group">
+      <h3 class="qa-group-title">Offlineverktyg (5 st)</h3>
+      <div class="qa-grid">
+        <a class="qa-tile" href="wiki/forradsplanerare.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg></span><span class="qa-text"><span class="qa-title">Förrådsplanerare</span><span class="qa-sub">Mat, vatten, dygn & kyltimer</span></span></a>
+        <a class="qa-tile" href="wiki/forsta-hjalpen.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-5.5A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9z"/><path d="M12 9v6M9 12h6"/></svg></span><span class="qa-text"><span class="qa-title">Första hjälpen &amp; HLR</span><span class="qa-sub">Beslutsträd & HLR-metronom</span></span></a>
+        <a class="qa-tile" href="wiki/offlinekarta.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span><span class="qa-text"><span class="qa-title">Offlinekarta</span><span class="qa-sub">PMTiles, egna punkter & GPX</span></span></a>
+        <a class="qa-tile" href="wiki/hemberedskap-vma.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span class="qa-text"><span class="qa-title">Hemberedskap &amp; VMA</span><span class="qa-sub">Checklista & larmguide</span></span></a>
+        <a class="qa-tile" href="wiki/radiokort.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-5"/><circle cx="8" cy="14" r="2"/><path d="M14 12h4M14 16h4"/></svg></span><span class="qa-text"><span class="qa-title">Radiokort</span><span class="qa-sub">P4, PMR446 & Meshtastic</span></span></a>
+      </div>
+    </div>
+
+    <div class="qa-group">
+      <h3 class="qa-group-title">Kalkylatorer (5 st)</h3>
+      <div class="qa-grid">
+        <a class="qa-tile" href="#faltlager"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><span class="qa-text"><span class="qa-title">Vattenrening &amp; Klorin</span><span class="qa-sub">Exakt dos i droppar/liter</span></span></a>
+        <a class="qa-tile" href="wiki/06-boskap-fiske-jakt-konservering.html#widget-livestock"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg></span><span class="qa-text"><span class="qa-title">Djur &amp; självförsörjning</span><span class="qa-sub">Hö, vatten & areal (kap 6)</span></span></a>
+        <a class="qa-tile" href="#lagring"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg></span><span class="qa-text"><span class="qa-title">Lagringskalkylator</span><span class="qa-sub">Offline-arkiv & 3-2-1</span></span></a>
+        <a class="qa-tile" href="#energi"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span><span class="qa-text"><span class="qa-title">Sol &amp; batteri</span><span class="qa-sub">Offgrid-dimensionering</span></span></a>
+        <a class="qa-tile" href="#faltlager"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="qa-text"><span class="qa-title">Kompass &amp; Morse</span><span class="qa-sub">Missvisning & signaler</span></span></a>
+      </div>
+    </div>
+
+    <div class="qa-group">
+      <h3 class="qa-group-title">Steg-för-steg-guider &amp; Bugout</h3>
+      <div class="qa-grid">
+        <a class="qa-tile" href="wiki/01-forsta-72-timmarna.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span><span class="qa-text"><span class="qa-title">Första 72 timmarna</span><span class="qa-sub">Steg-för-steg timme 0–72 (kap 1)</span></span></a>
+        <a class="qa-tile" href="wiki/vagvisare.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="qa-text"><span class="qa-title">Vägvisaren</span><span class="qa-sub">Välj tidshorisont eller läge</span></span></a>
+        <a class="qa-tile" href="wiki/18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg></span><span class="qa-text"><span class="qa-title">Nödkort (skriv ut)</span><span class="qa-sub">Kritiska gränser & doser (kap 18)</span></span></a>
+        <a class="qa-tile" href="wiki/19-bugout-bag.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="qa-text"><span class="qa-title">Nödryggsäck (Bug-Out Bag)</span><span class="qa-sub">Packkonfigurator & vikt (kap 19)</span></span></a>
+        <a class="qa-tile" href="wiki/20-bugout-sverige.html"><span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/></svg></span><span class="qa-text"><span class="qa-title">Bugout Sverige</span><span class="qa-sub">Utrymning, plan & allemansrätt (kap 20)</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NYA VERKTYG V4 -->
+  <section class="section" id="verktyg-v4">
+    <div class="section-head">
+      <h2>Nya offlineverktyg i v4 (5 fristående verktyg)</h2>
+      <p>Alla fem verktyg fungerar 100 % offline via <code>file://</code>, använder skyddad lagring med fil-export/import och anger källor på sidan.</p>
+    </div>
+    <div class="zone-flow">
+      <div class="zone-box">
+        <h3>1. Förrådsplanerare (mat &amp; vatten)</h3>
+        <p>Räkna ut hur många dygn mat och vatten räcker, inköpslista, ät-först-ordning och kylskåpstimer vid strömavbrott. JSON-/CSV-export.</p>
+        <p><a class="btn btn-primary" href="wiki/forradsplanerare.html">Öppna förrådsplaneraren →</a></p>
+      </div>
+      <div class="zone-box">
+        <h3>2. Första hjälpen &amp; HLR-metronom</h3>
+        <p>Deterministiskt beslutsträd för 7 akuta lägen, klickbar 112-knapp och Web Audio + visuell HLR-metronom (100–120/min, 30:2).</p>
+        <p><a class="btn btn-primary" href="wiki/forsta-hjalpen.html">Öppna första hjälpen →</a></p>
+      </div>
+      <div class="zone-box">
+        <h3>3. Offlinekarta (PMTiles &amp; GPX)</h3>
+        <p>Öppna lokal raster-PMTiles-kartfil och GeoJSON/GPX-lager (skyddsrum, vård, apotek, vatten). Spara egna punkter och exportera GPX till Organic Maps.</p>
+        <p><a class="btn btn-primary" href="wiki/offlinekarta.html">Öppna offlinekartan →</a></p>
+      </div>
+      <div class="zone-box">
+        <h3>4. Hemberedskap &amp; VMA-guide</h3>
+        <p>Anpassad checklista (lägenhet/hus, barn, husdjur, 1 månads läkemedel) + VMA, inrymning, utrymning och kärnkraft/jodtabletter. A4-utskrift.</p>
+        <p><a class="btn btn-primary" href="wiki/hemberedskap-vma.html">Öppna hemberedskap &amp; VMA →</a></p>
+      </div>
+      <div class="zone-box">
+        <h3>5. Radiokort (P4, PMR446 &amp; Meshtastic)</h3>
+        <p>Utskrivbart A4-radiokort för lokal P4, PMR446 och Meshtastic (EU_868/EU_433) samt radioväljare med PTSFS 2025:1-gränser och tillståndskrav.</p>
+        <p><a class="btn btn-primary" href="wiki/radiokort.html">Öppna radiokortet →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ARKITEKTUR -->
+  <section class="section" id="arkitektur">
+    <div class="section-head">
+      <h2>1. Totalarkitektur: 3 zoner &amp; 7 lager</h2>
+      <p>Förenar basstationens AI- och lagringslager med kärnkunskapen (Överlevnadswikin + Kiwix) och mobilens fältlager.</p>
+    </div>
+    <div class="zone-flow">
+      <div class="zone-box">
+        <h3>Zon 1 · Basstation (L1–L3, L5–L6)</h3>
+        <p>Motorer, GGUF-modeller, röst/OCR/RAG, härdat reserv-OS samt 3-2-1 kallagring på arbets-SSD + 2× CMR-HDD.</p>
+      </div>
+      <div class="zone-box">
+        <h3>Zon 2 · Kärnkunskap (L4)</h3>
+        <p>Överlevnadswikin (23 kapitel, 0 beroenden), Kiwix ZIM (WikiMed, Wikipedia SV/EN, iFixit) och papperspärm.</p>
+      </div>
+      <div class="zone-box">
+        <h3>Zon 3 · Fältlager (L7)</h3>
+        <p>Mobilanpassade fickverktyg (Klorin, kompass, morse), offline-kartor, mesh-chatt, Beacon-delning &amp; medicinkort. Kartor, mesh och Beacon är <strong>konceptdemo</strong>, inte skarpa funktioner.</p>
+      </div>
+    </div>
+    <div class="pill-row" id="layer-pills" role="group" aria-label="Välj arkitekturlager"></div>
+    <div class="card" id="layer-detail"></div>
+  </section>
+
+  <!-- 2. PROGNOS & BEREDSKAP -->
+  <section class="section" id="prognos">
+    <div class="section-head">
+      <h2>2. Beredskapslägen (Grönt / Gult / Rött), prognos &amp; triggers</h2>
+      <p>Välj aktuellt beredskapsläge för att se omedelbara åtgärder samt prognoshorisonter (2027–2030) och 7 omvärldstriggers.</p>
+    </div>
+    <div class="pill-row" id="readiness-pills" role="group" aria-label="Beredskapsväljare"></div>
+    <div id="readiness-panel"></div>
+
+    <h3 style="margin:18px 0 6px;font-size:1.02rem;">Regulatorisk &amp; teknisk prognos</h3>
+    <div class="pill-row" id="horizon-pills" role="group" aria-label="Välj prognoshorisont"></div>
+    <div class="table-wrap"><table id="horizon-table"><caption class="visually-hidden">Prognos per tidshorisont</caption></table></div>
+
+    <h3 style="margin:18px 0 6px;font-size:1.02rem;">7 övervakningstriggers</h3>
+    <div class="table-wrap"><table id="triggers-table"><caption class="visually-hidden">Övervakningstriggers</caption></table></div>
+  </section>
+
+  <!-- 3. HOTMODELL -->
+  <section class="section" id="hotmodell">
+    <div class="section-head">
+      <h2>3. Hotmodell för lokal AI (7 kategorier) &amp; Malspark-varning</h2>
+      <p>Kombinerar regulatoriska risker, supply-chain-angrepp (giftiga GGUF/pickle) och lagrings-/OS-risker (JEDEC JESD218).</p>
+    </div>
+    <div class="callout danger">
+      <div class="callout-title">Malspark-varning (NYU Shanghai RITS, 30 nov 2026)</div>
+      3 273 389 Hugging Face-repon skannades → 5 giftiga GGUF-modeller (2 428 nedladdningar) avslöjades. Kör alltid statisk <code>chat_template</code>-inspektion (Mall 4) och tillåt aldrig okända <code>.pkl</code>/pickle-filer.
+    </div>
+    <div class="pill-row" id="threat-pills" role="group" aria-label="Filtrera hotmodell"></div>
+    <div class="grid-2" id="threat-grid"></div>
+  </section>
+
+  <!-- 4. HÅRDVARUPROFILER -->
+  <section class="section" id="hardvara">
+    <div class="section-head">
+      <h2>4. Generiska hårdvaruprofiler &amp; modellportfölj</h2>
+      <p>Hårdvaruklasser sanerade från personliga maskinnamn — välj klass för rekommenderade modeller, effektuttag och flaggor.</p>
+    </div>
+    <div class="pill-row" id="hw-pills" role="group" aria-label="Välj hårdvaruprofil"></div>
+    <div id="hw-panel"></div>
+  </section>
+
+  <!-- 5. 38-POSTSKATALOG -->
+  <section class="section" id="katalog">
+    <div class="section-head">
+      <h2>5. Komplett Offline-AI-katalog (38 poster)</h2>
+      <p>Sökbar och filtrerbar katalog för motorer, språkmodeller, röst/RAG/OCR, kunskapsarkiv och 3-2-1-bevarande.</p>
+    </div>
+    <div class="callout warn">
+      <div class="callout-title">Fastställda policyval i katalogen</div>
+      <strong>LM Studio</strong> är märkt <strong>Avråds i offgrid-profil</strong> (proprietär kod/telemetri).
+      <strong>Qwen4-35B-A3B</strong> redovisas som <strong>Osäker</strong> filstorlek med spann (<code>~12–21 GB</code> / <code>~27–32 GB</code>) — verifiera faktisk GGUF-fil före nedladdning.
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="cat-search">Sök i katalogen (namn, licens, funktion)</label>
+        <input type="search" id="cat-search" placeholder="t.ex. llama.cpp, Gemma, Kiwix, LM Studio, Qwen4...">
+      </div>
+      <div class="field">
+        <label for="cat-step">Filtrera på nedladdningssteg</label>
+        <select id="cat-step">
+          <option value="all">Alla steg (Timme 1 + Dag 1 + Om mer tid)</option>
+          <option value="Timme 1">Steg 1 · Timme 1 (~48 GB)</option>
+          <option value="Dag 1">Steg 2 · Dag 1 (~163 GB kumulativt)</option>
+          <option value="Om mer tid">Steg 3 · Om mer tid (~350 GB kumulativt)</option>
+        </select>
+      </div>
+    </div>
+    <div class="pill-row" id="cat-pills" role="group" aria-label="Filtrera kategori"></div>
+    <p id="cat-count" style="font-size:0.86rem;font-weight:700;color:var(--ink-muted);margin:6px 0;"></p>
+    <div class="table-wrap"><table id="cat-table"><caption class="visually-hidden">Offline-AI-katalogen</caption></table></div>
+  </section>
+
+  <!-- 6. LAGRINGSKALKYLATOR -->
+  <section class="section" id="lagring">
+    <div class="section-head">
+      <h2>6. Nedladdningsplan, lagringskalkylator &amp; 3-2-1-bevarande</h2>
+      <p>Varje steg ger ett komplett, körbart och SHA-256-verifierat arkiv även om du avbryter efter timme 1.</p>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label class="check-row"><input type="checkbox" id="st-s1" checked><span><strong>Steg 1 · Timme 1 (+48 GB):</strong> Kärnmotorer, 8/16 GB-modeller, WikiMed &amp; Svenska Wikipedia</span></label>
+        <label class="check-row"><input type="checkbox" id="st-s2" checked><span><strong>Steg 2 · Dag 1 (+115 GB):</strong> Röst/OCR/RAG, 14–30B-modeller, EN Wikipedia &amp; iFixit</span></label>
+        <label class="check-row"><input type="checkbox" id="st-s3"><span><strong>Steg 3 · Om mer tid (+187 GB):</strong> Stora reservmodeller, kompletta DevDocs &amp; extra ZIM</span></label>
+        <label class="check-row"><input type="checkbox" id="st-iso" checked><span><strong>Reserv-OS (+8 GB):</strong> Debian Stable + Fedora Silverblue/Secureblue ISO</span></label>
+        <label class="check-row"><input type="checkbox" id="st-bf16"><span><strong>BF16 safetensors-kronjuvel (+19 GB):</strong> Okvantiserad 9B-referens för framtida omkvantisering</span></label>
+      </div>
+      <div class="kv-list" id="storage-output"></div>
+    </div>
+    <h3 style="margin:16px 0 6px;font-size:1rem;">Rekommenderad mappstruktur på arkivdisken</h3>
+    <pre class="code" id="folder-tree"></pre>
+  </section>
+
+  <!-- 7. ENERGIKALKYLATOR -->
+  <section class="section" id="energi">
+    <div class="section-head">
+      <h2>7. Energi-, batteri- &amp; solcellskalkylator (LiFePO4)</h2>
+      <p>Räknar med 85 % verkningsgrad samt svensk solschablon (3,5 topptimmar sommar, 0,4 timmar vinter, 70 % panelutbyte).</p>
+    </div>
+    <div class="grid-4">
+      <div class="field">
+        <label for="en-wh">LiFePO4-kraftstation</label>
+        <select id="en-wh">
+          <option value="500">500 Wh (kompakt UPS)</option>
+          <option value="1000" selected>1 000 Wh (1 kWh)</option>
+          <option value="1500">1 500 Wh (1,5 kWh)</option>
+          <option value="2000">2 000 Wh (2 kWh)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="en-w">AI-nodens effektuttag</label>
+        <select id="en-w">
+          <option value="18">18 W · Bärbar 8 GB-dator</option>
+          <option value="28" selected>28 W · Kompakt 16 GB-nod</option>
+          <option value="65">65 W · Stationär arbetsstation</option>
+          <option value="120">120 W · Arbetsstation + GPU</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="en-sol">Hopfällbar solpanel</label>
+        <select id="en-sol">
+          <option value="0">Ingen solpanel (0 W)</option>
+          <option value="200" selected>200 W solpanel</option>
+          <option value="400">400 W solpanel</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="en-h">Aktiv AI-körning (timmar/dygn)</label>
+        <input type="number" id="en-h" min="1" max="24" value="6">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="kv-list" id="energy-output"></div>
+      <div class="card">
+        <h3>Drifttid per batteristorlek (vald effekt)</h3>
+        <div id="energy-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FÄLTLAGER & VERKTYG -->
+  <section class="section" id="faltlager">
+    <div class="section-head">
+      <h2>8. Fältlager &amp; verktyg (8 fältmoduler från Överlevnadswiki v2)</h2>
+      <p>8 mobilanpassade fältmoduler samt 3 skarpa fickkalkylatorer (Klorin, kompass, morse) och nödparlör.</p>
+    </div>
+    <div class="callout warn">
+      <div class="callout-title">Tydlig gräns mellan skarpt verktyg och konceptdemo</div>
+      Följande v2-moduler är <strong>konceptdemo</strong> utan nätverks-, radio- eller sensoranrop: <strong>Björkviken</strong> (offline-kartor), <strong>mesh</strong> (simulerad E2E/grannskapschatt), <strong>Beacon</strong> (192.168.4.1-konceptskiss) och <strong>demoparlör</strong> (översättningar bör språkgranskas). Klorin-, kompass- och morseverktygen nedan räknar skarpt på din inmatning — kontrollera alltid doser mot flaskans etikett och <a href="wiki/03-vatten-brunnar-sanitet.html">Kapitel 3 i Överlevnadswikin</a>.
+    </div>
+    <div class="table-wrap"><table id="modules-table"><caption class="visually-hidden">Fältmoduler</caption></table></div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <!-- Klorin -->
+      <div class="card">
+        <h3>💧 Klorin-kalkylator (Svensk Klorin Original 3–5 % NaOCl)</h3>
+        <div class="field">
+          <label for="kl-liters">Mängd vatten (liter)</label>
+          <input type="number" id="kl-liters" min="0.5" step="0.5" value="10">
+        </div>
+        <div class="pill-row" id="kl-strength-pills" role="group" aria-label="Klorinstyrka">
+          <button type="button" class="pill" data-kl-str="3-4" aria-pressed="true">3–4 % NaOCl</button>
+          <button type="button" class="pill" data-kl-str="5-9" aria-pressed="false">5–9 % NaOCl</button>
+        </div>
+        <label class="check-row"><input type="checkbox" id="kl-cold"><span>Kallt eller grumligt vatten (dubbel dos)</span></label>
+        <div class="kv-list" id="kl-output"></div>
+      </div>
+
+      <!-- Kompass + Morse -->
+      <div class="card">
+        <h3>🧭 Kompass (svensk missvisning) &amp; 📡 ITU Morsekod</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cmp-mag">Magnetisk bäring (°)</label>
+            <input type="number" id="cmp-mag" value="45">
+          </div>
+          <div class="field">
+            <label for="cmp-dec">Missvisning (östlig +°)</label>
+            <input type="number" id="cmp-dec" value="6">
+          </div>
+        </div>
+        <div class="kv-list" id="cmp-output"></div>
+        <div class="field" style="margin-top:12px;">
+          <label for="morse-in">Text till internationell morsekod (punkt=1, streck=3)</label>
+          <input type="text" id="morse-in" value="SOS" placeholder="t.ex. SOS eller HJALP">
+        </div>
+        <pre class="code" id="morse-out"></pre>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="card">
+        <h3>✅ Delas via Beacon (konceptdemo · 192.168.4.1)</h3>
+        <ul id="beacon-yes" style="margin:6px 0 0;padding-left:18px;font-size:0.88rem;"></ul>
+      </div>
+      <div class="card">
+        <h3>🔒 Delas ALDRIG (stannar 100 % lokalt)</h3>
+        <ul id="beacon-no" style="margin:6px 0 0;padding-left:18px;font-size:0.88rem;"></ul>
+      </div>
+    </div>
+
+    <h3 style="margin:18px 0 6px;font-size:1.02rem;">Nödparlör (konceptdemo — demoparlör, bör språkgranskas)</h3>
+    <div class="field" style="max-width:360px;">
+      <label for="phrase-lang">Välj översättningsspråk</label>
+      <select id="phrase-lang"></select>
+    </div>
+    <div class="table-wrap"><table id="phrase-table"><caption class="visually-hidden">Nödparlör</caption></table></div>
+  </section>
+
+  <!-- 9. CHECKLISTA & 7 SKRIPTMALLAR -->
+  <section class="section" id="genomforande">
+    <div class="section-head">
+      <h2>9. Genomförande: Checklista (Fas A &amp; B) &amp; 7 skriptmallar</h2>
+      <p>Bocka av dina steg lokalt (sparas i webbläsaren) och kopiera de 7 färdiga offline-skriptmallarna.</p>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 style="margin:0 0 8px;font-size:0.98rem;">Fas A — Grundläggande beredskap (Grönt läge, 8 steg)</h3>
+        <div id="checklist-a"></div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:0.98rem;">Fas B — Utökad beredskap (Grönt → Gult läge, 4 steg)</h3>
+        <div id="checklist-b"></div>
+      </div>
+    </div>
+
+    <h3 style="margin:18px 0 6px;font-size:1.02rem;">7 färdiga skriptmallar (klicka för att visa eller expandera alla)</h3>
+    <div class="pill-row" id="script-pills" role="group" aria-label="Välj skriptmall"></div>
+    <div id="script-panel"></div>
+  </section>
+
+  <!-- 10. KÄLLOR & WIKI -->
+  <section class="section" id="kallor">
+    <div class="section-head">
+      <h2>10. X-spaning, källor, Överlevnadswiki &amp; förbehåll</h2>
+      <p>Verifieringsöversikt för portalens källor samt direkt ingång till den fullständiga Överlevnadswikin (23 kapitel).</p>
+    </div>
+    <div class="callout ok">
+      <div class="callout-title">Bevarad Överlevnadswiki (23 kapitel · 100 % offline)</div>
+      Alla 23 källgranskade kapitel från Överlevnadswikin finns bevarade lokalt i <code>wiki/</code> med inbyggd heltextsökning och återgångslänk hit:
+      <a href="wiki/index.html" style="font-weight:800;">Öppna Överlevnadswiki (wiki/index.html) →</a>
+    </div>
+
+    <h3 style="margin:14px 0 6px;font-size:1rem;">Källöversikt &amp; verifieringsstatus</h3>
+    <div class="table-wrap"><table id="sources-table"><caption class="visually-hidden">Källöversikt och verifieringsstatus</caption></table></div>
+
+    <h3 style="margin:16px 0 6px;font-size:1rem;">Omvärlds- och X-spaning (filtrerbar)</h3>
+    <div class="pill-row" id="x-pills" role="group" aria-label="Filtrera X-spaning"></div>
+    <div class="grid-2" id="x-grid"></div>
+  </section>
+
+  <footer class="footer">
+    <div>Överlevnad &amp; Offline-AI (v3) · 100 % fristående offline-portal · 0 externa nätverksanrop</div>
+    <div>
+      <a href="#top">↑ Till toppen</a> ·
+      <a href="wiki/index.html">Överlevnadswiki (23 kap)</a>
+    </div>
+  </footer>
+</main>
+
+<script id="portal-data" type="application/json">{"MERGE_AUDIT":[{"area":"Strategi, prognos (2026–2030+) & triggers","sources":"masterplan","status":"Behålls i helhet","tone":"success","note":"EU AI Act (2026/1744), SOU 2025:101, US TRACE Act (H.R. 11301), BIS RIN 0694-AK50, 7 triggers och Grönt/Gult/Rött läge."},{"area":"Hotmodell (7 kategorier) & Malspark-varning","sources":"masterplan + offline-ai","status":"Sammanslagen","tone":"success","note":"Kombinerar masterplans 7 hotkategorier (inkl. förgiftade GGUF/pickle-förbud) med offline-ai:s JEDEC- och OS-risker."},{"area":"Lagerarkitektur (5 vs 6 lager + 3 zoner)","sources":"offline-ai + masterplan + wiki-v2","status":"Förenad (7 lager / 3 zoner)","tone":"success","note":"Basstation (lager 1–6: Motorer, Modeller, Röst/OCR/RAG, Kunskap, OS/Nät, 3-2-1) → Kärnkunskap → Fältlager (lager 7)."},{"area":"Katalog (38 poster) & nedladdningsplan","sources":"offline-ai + masterplan","status":"Sammanslagen + rensad","tone":"warning","note":"Motsägelse om LM Studio löst: avråds i offgrid-profil (proprietär). Qwen4-35B-A3B storlek (12–21 GB vs 27–32 GB) märkt som Osäker."},{"area":"Lagringsbudget & kallagring (3-2-1)","sources":"offline-ai + masterplan + wiki-v2","status":"Harmoniserad","tone":"success","note":"3-stegsmodell (48 / 163 / 350 GB) + valfri reserv-OS/BF16 (upp till ~500 GB). JEDEC JESD218 (~1 år SSD utan ström) → arbets-SSD + 2× CMR-HDD (exFAT)."},{"area":"Fältlager, kartor, mesh, Beacon & fickverktyg","sources":"wiki-v2","status":"Behålls + tydlig demo-märkning","tone":"success","note":"Alla 8 fältmoduler + live Klorin-, kompass-, morse- och parlörverktyg. Simulerade funktioner tydligt avgränsade."},{"area":"Integritetssanering (personlig data)","sources":"masterplan + offline-ai","status":"Kräver beslut före deploy","tone":"danger","note":"Personnamn, personlig maskinpark, bolagsnamn, privata GitHub-repon, interna botnamn och lokala arbetskataloger-sökvägar har rensats i detta förslag."}],"UNIFIED_LAYERS":[{"id":"L1","zone":"Basstation","title":"Lager 1 · Nätverksoberoende motorer & källkod","why":"Separera alltid motorn från modellfilen (rå GGUF) och spara minst två oberoende motorer som git bundle + binärer.","includes":["llama.cpp (--offline, -DLLAMA_CURL=OFF, inbyggt WebUI & API)","KoboldCpp (nödmotor i en enda körbar fil)","MLX + mlx-lm (Apple Silicon, Python 3.13 offline-wheels)","llamafile, Ollama (endast komplement), AnythingLLM & Open WebUI"],"caveats":"Ollamas cache använder anonyma SHA-blobs och räcker inte ensam. Proprietära klienter (LM Studio) avråds i offgrid-profil."},{"id":"L2","zone":"Basstation","title":"Lager 2 · Öppna modellvikter efter hårdvara","why":"Apache-2.0/MIT-licensierade GGUF-vikter (samt ev. BF16 safetensors för kronjuveler) dimensionerade för 8 GB, 16 GB och 24–64+ GB.","includes":["8 GB-klass: Qwen3-4B-Instruct-2507, Gemma 4 E4B IT","16 GB-klass: Gemma 4 12B Unified, Qwen3.5-9B, Qwen3-14B, Phi-4 14.7B, gpt-oss-20b","24–64+ GB framtidsklass: Qwen3-Coder-30B-A3B, Gemma 4 26B/31B, Mistral Small 3.2 24B, Qwen4-35B-A3B"],"caveats":"Pickle-filer (.pt, .pth, .bin) är förbjudna. Inspektera alltid tokenizer.chat_template före körning med verktygsagenter."},{"id":"L3","zone":"Basstation","title":"Lager 3 · Röst, OCR, lokal RAG & bild","why":"Gör systemet användbart utan tangentbord, med fotade etiketter/manualer och sökning över egna dokument.","includes":["whisper.cpp + ggml-large-v3-turbo (tal-till-text, svenska & engelska)","Piper TTS (sv_SE-nst-medium) + Kokoro-82M (text-till-tal)","Tesseract OCR (swe + eng) för etiketter & tryckta manualer","BAAI bge-m3, nomic-embed-text, Qwen3-Embedding-0.6B + SQLite/FTS5"],"caveats":"Valfri bildgenerering (stable-diffusion.cpp + FLUX.1-schnell) hör till steg 3 och prioriteras efter text/kunskap."},{"id":"L4","zone":"Kärnkunskap","title":"Lager 4 · Verifierbara kunskapsarkiv & Överlevnadswiki","why":"En 12B–14B LLM kan blanda ihop doser, kemiska proportioner eller kretsscheman. Kontrollera alltid fakta mot statiskt originalarkiv.","includes":["Överlevnadswiki (kärnkunskap: 23 kapitel, 33 628 ord, 141 verifierade källor)","Kiwix Desktop + kiwix-serve (127.0.0.1:8088)","WikiMed EN (1,86 GB), Svenska Wikipedia nopic (7,6 GB), iFixit (3,57 GB)","Engelska Wikipedia nopic (53 GB), Stack Exchange/odling (~3,7 GB), Gutenberg SV, DevDocs"],"caveats":"ZIM-filstorlekar ändras några procent per månad. Kopiera alltid källartikeln ur Kiwix och låt AI förklara den, inte gissa."},{"id":"L5","zone":"Basstation","title":"Lager 5 · OS, nätverksisolering & fail-closed drift","why":"Förhindra tyst moln-fallback, telemetri och framtida OS-/signeringsinlåsning (Gatekeeper/SmartScreen).","includes":["Bind alltid tjänster till 127.0.0.1 (aldrig 0.0.0.0 oavsiktligt)","Miljövariabler: HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, DO_NOT_TRACK=1","Lokal brandvägg (LuLu / Little Snitch / offline-VLAN i Rött läge)","Reserv-OS på USB/SSD: Debian Stable / Fedora Silverblue/Secureblue ISO"],"caveats":"Testkör alla binärer helt utan nätverk innan arkivet räknas som färdigt. Uppgradera aldrig OS i blindo efter nätbortfall."},{"id":"L6","zone":"Basstation","title":"Lager 6 · 3-2-1-kallagring, kryptografi, papperspärm & ström","why":"JEDEC JESD218 anger att en sliten konsument-SSD bara garanteras behålla data ~1 år utan ström vid 30 °C.","includes":["3 kopior, 2 mediatyper, 1 annan plats: 1× arbets-SSD + 2× 4 TB CMR-HDD (exFAT)","Valfri BD-R (HTL) / M-DISC (25–100 GB) för kärnarkivet","MANIFEST.sha256 verifieras direkt och sedan var 6–12:e månad","Utskriven Bootstrapping-pärm (15–25 sidor A4) + LiFePO4 (1–2 kWh) & 200–400 W solpanel"],"caveats":"Använd exFAT (eller VeraCrypt+exFAT), aldrig FAT32 som har 4 GB filgräns. Förvara krypteringsnycklar i KeePassXC + papper/metall."},{"id":"L7","zone":"Fältlager","title":"Lager 7 · Mobilt fältlager & grannskapsdelning (v2)","why":"Gör kunskapen och verktygen användbara ute i terrängen på mobil och delbara till grannar utan internet eller appar.","includes":["Offline-vektorkartor (OSM) + valfritt satellitlager (Sentinel-2)","Mesh-chatt (E2E med QR-nyckelbyte, store-and-forward upp till 3 dygn)","Beacon lokal Wi-Fi-delning (192.168.4.1) för wikin, Kiwix & anslagstavla","Fickverktyg (morse/SOS, kompass, barometer, Klorin), lokalt medicinkort & nödparlör (7 språk)"],"caveats":"Nuvarande fältlager är en interaktiv konceptspecifikation (simulering i webbläsare). Privata data delas aldrig via Beacon."}],"READINESS_LEVELS":{"green":{"label":"Grönt läge (Dec 2026)","tone":"success","headline":"GRÖNT LÄGE — Bygg grunden lugnt och verifierat","when":"Öppna vikter (GGUF/safetensors) är fritt nedladdningsbara, lagförslag som US TRACE Act är inte antagna, och Hugging Face/GitHub är öppna.","actions":["Lås fast källkod (llama.cpp, mlx-lm, verktygs-CLI) som git bundle + Python 3.13 offline-wheels.","Ladda ned och SHA-256-verifiera en basportfölj av Apache-2.0/MIT-modeller för 8 GB och 16 GB.","Skapa 3-2-1-backup med arbets-SSD + två krypterade mekaniska CMR-HDD:er (exFAT).","Inspektera alltid nya GGUF-filers tokenizer.chat_template innan körning."]},"yellow":{"label":"Gult läge (Varning)","tone":"warning","headline":"GULT LÄGE — Komplettera arkivet före inlåsning","when":"Lagförslag om ID-/KYC-krav eller nedladdningsrestriktioner går vidare till omröstning, större plattformstakedowns sker, eller licenser stramas åt.","actions":["Spegla prioriterade modeller (inkl. 24–35B för framtida hårdvara) och BF16-kronjuveler.","Uppdatera Kiwix/Wikipedia-ZIM (SV + EN), WikiMed, iFixit, DevDocs och härdad Linux-ISO.","Frys beroenden, uppdatera MANIFEST.sha256 och provkör full offline-start utan Wi-Fi/nätkabel.","Synka samtliga tre 3-2-1-kopior och verifiera SHA-256 på alla diskar."]},"red":{"label":"Rött läge (Skarpt)","tone":"danger","headline":"RÖTT LÄGE — Koppla bort och kör helt lokalt","when":"Akut blockering, plattformsstängning, påtvingad OS-/drivrutinslåsning eller långvarigt nätavbrott.","actions":["Aktivera brandvägg/airgap eller dedikerat offline-VLAN utan default gateway; stoppa automatiska OS-uppdateringar.","Verifiera arkivdisken med shasum -a 256 -c MANIFEST.sha256 före start.","Starta lokalt byggd llama.cpp / mlx-lm strikt på 127.0.0.1 med HF_HUB_OFFLINE=1.","Kör lokal kiwix-serve på 127.0.0.1:8088 och förlita dig enbart på hash-verifierade artefakter."]}},"HORIZONS":{"2027":[["Lagstiftning (EU/Sverige)","Svensk kompletteringslag till EU AI Act antas (SOU 2025:101) med permanenta mandat för PTS/IMY och sanktionsavgifter. Privat, icke-kommersiell lokal AI lämnas i praktiken utanför.","Hög","Låg privat, Medel för kommersiell företagsdrift."],["Lagstiftning (USA)","Ny kongress 2027 driver vidare TRACE Act (H.R. 11301) eller omarbetad variant. KYC-/inloggningskrav kan införas på amerikanska värdplattformar.","Medel–Hög","Hög — försvårar anonym/enkel nedladdning av Qwen/DeepSeek-GGUF via Hugging Face."],["Plattformar & licenser","Ökade spänningar mellan stängda AI-labb och OSS. Fler gated models och snabbare takedowns.","Hög","Medel–Hög — favoritkvantiseringar kan försvinna med kort varsel."],["Hårdvara & GPU","Fortsatta exportkontroller på datacenter-GPU:er och platsverifiering (NDAA/NVIDIA). Konsumenthårdvara får ej generella killswitches 2027, men RAM/VRAM-priser pressas.","Hög","Medel — högre hårdvarupriser, fortsatt fri lokal körning."],["Supply chain & malware","Kraftig ökning av förgiftade GGUF-modeller (chat-template-injektioner) samt skadliga npm/PyPI/MCP-paket.","Hög","Hög — direkt säkerhetsrisk för lokala kod- och verktygsagenter."]],"2028":[["Lagstiftning (EU/globalt)","EU AI Acts högriskregler (uppskjutna av Omnibus 2026/1744) träder fullt i kraft. Krav på vattenmärkning/spårbarhet och eventuellt sänkta systemrisktrösklar diskuteras.","Hög","Medel — ökad friktion vid publicering, svårt att kontrollera privat lokalt innehav."],["Öppna vikter & distribution","Vid amerikanska KYC-krav flyttar distribution delvis till europeiska/asiatiska speglar, BitTorrent, IPFS och magnetlänkar. Ablaterade modeller tas bort oftare.","Medel–Hög","Hög — P2P och eget kallt arkiv blir avgörande."],["Hårdvara, OS & DRM","Skärpt OS-signering i macOS (Gatekeeper/notarisering) och Windows (SmartScreen/Pluton/HVCI). Viss risk att GPU-attestering sipprar ned till prosumer-kort.","Medel","Medel–Hög — motiverar härdad Linux + lokal kompilering som reservspår."],["Censur & moln vs lokalt","Moln-AI får hårdare realtidsfilter, loggning och tvingande kontoidentifiering. Samtidigt täcker lokala 8–30B-modeller ~90 % av vardags-, kod- och analysbehoven offline.","Hög","Positivt om du äger egna verifierade vikter."]],"2030":[["Tvådelat AI-ekosystem","Hårt reglerad, identitetskopplad moln-AI för företag/myndigheter — och ett decentraliserat ekosystem av öppna vikter på egen hårdvara (ARM/Apple Silicon, RISC-V, begagnade GPU:er, Linux).","Hög","Hög — de som sparat modeller, verktyg och kunskapsbaser är oberoende."],["Specifika modellklasser","Inte generellt förbud mot all lokal AI, men möjlig reglering av specifika dual-use-vikter (bio/cyber-frontier) kombinerat med ISP-/plattformskrav.","Medel","Medel–Hög — skilj mellan generella nyttomodeller och reglerade riskklasser."],["Hårdvaruinlåsning (värsta fall)","Om konsument-OS låser ned osignerade binärer helt blir äldre, öppna maskiner (Linux på x86/ARM) och frusna offline-miljöer extra värdefulla.","Låg–Medel","Hög om det inträffar — hanteras via Linux-reservplan och lokal kompilering."]]},"TRIGGERS":[["TRACE Act (H.R. 11301) röstas vidare ur utskott","Congress.gov, EFF, OIF, X","KYC/nedladdningskrav på HF/GitHub rycker närmare",{"text":"Grönt → Gult","tone":"warning"}],["US Commerce / BIS sätter parameter-/FLOP-tröskel","Federal Register, BIS.gov","Direkt gräns för vilka öppna vikter som blir covered",{"text":"Grönt → Gult","tone":"warning"}],["Hugging Face / GitHub inför ID-krav eller tar bort Qwen/DeepSeek","HF status/blogg, X","Plattformsinlåsning har inletts",{"text":"Gult → Rött","tone":"danger"}],["EU AI Office / PTS ändrar open-source-undantag","EU AI Office, PTS.se, IMY.se","Påverkar laglig användning/distribution i Sverige",{"text":"Grönt → Gult","tone":"warning"}],["Stora öppna labb (Qwen, DeepSeek, Google, Mistral) skärper licens","Modellkort, GitHub releases","Fönstret för Apache-2.0/MIT krymper",{"text":"Grönt → Gult","tone":"warning"}],["Apple / Microsoft / NVIDIA inför online-attestering eller blockerar kompilering","Release notes, oss-security","Hårdvaru-/OS-frihet hotas direkt",{"text":"Gult → Rött","tone":"danger"}],["Ny våg av förgiftade GGUF eller RCE i llama.cpp / mlx","GHSA, NVD, Malspark","Omedelbar säkerhetsrisk vid lokal körning",{"text":"Stoppa nedladdning","tone":"danger"}]],"THREATS":[{"id":1,"title":"1. Juridisk & regulatorisk friktion","prob":"Medel–Hög","impact":"Hög","tags":["reg"],"summary":"US TRACE Act (H.R. 11301) kan kräva KYC/ID för nedladdning och uppladdning av kinesiska vikter inkl. kvantiseringar. EU AI Act (2026/1744) lämnar i regel privat bruk utanför men träffar kommersiell drift.","defense":"Ladda ned lagliga Apache-2.0/MIT-vikter nu; spara alltid LICENSE + modellkort; skilj privat bruk från kommersiell drift.","tone":"warning"},{"id":2,"title":"2. Plattforms- & takedown-hot","prob":"Hög","impact":"Hög","tags":["high"],"summary":"Hugging Face och GitHub är single points of failure under amerikansk jurisdiktion. Domstolsorder, DMCA eller sanktioner kan radera kvantiseringar och ablaterade modeller på timmar.","defense":"Behandla HF/GitHub som temporära hämtningskällor, aldrig lagring. Spara git bundle + kallt arkiv + P2P/spegel-beredskap.","tone":"warning"},{"id":3,"title":"3. Hårdvaru-, OS- & DRM-hot","prob":"Medel","impact":"Medel–Hög","tags":["infra"],"summary":"macOS Gatekeeper/notarisering och Windows SmartScreen/HVCI kan blockera osignerade binärer. NDAA/NVIDIA inför platsverifiering för datacenter-chip.","defense":"Bygg llama.cpp lokalt från källkod (-DLLAMA_CURL=OFF), stoppa auto-uppdatering i Rött läge, håll Debian Stable / Fedora Silverblue ISO på USB/SSD.","tone":"warning"},{"id":4,"title":"4. Supply-chain & malware (HÖGSTA AKUTA RISK)","prob":"Hög (pågår nu)","impact":"Kritisk","tags":["crit","high"],"summary":"NYU Shanghai Malspark (nov 2026) skannade 3 273 389 HF-repon och fann 5 giftiga GGUF (2 428 nedladdningar) med dolda chat_template-injektioner. Skadliga npm/PyPI/MCP-paket ökar kraftigt.","defense":"Bara GGUF/safetensors (aldrig .pt/.pth/.bin pickle). Kör statisk GGUF-inspektion (Mall 4), hämta bara från kända källor, verifiera SHA-256 och lås pip/npm.","tone":"danger"},{"id":5,"title":"5. Moln-killswitch & tyst fallback","prob":"Hög","impact":"Medel–Hög","tags":["high"],"summary":"Stängda GUI-appar kan ringa hem, kräva inloggning/licensserver eller i tysthet falla tillbaka till moln-API vid avbrott.","defense":"Fail Closed: 100 % öppen källkod på 127.0.0.1, inga slutna GUI-appar med telemetri, sätt HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, DO_NOT_TRACK=1.","tone":"warning"},{"id":6,"title":"6. Nätverks- & ISP-hot","prob":"Låg–Medel","impact":"Medel","tags":["infra"],"summary":"DNS-blockering, begränsad åtkomst till modellvärdar eller långvarigt bredbandsavbrott.","defense":"Lokal LAN-drift utan internetkrav, utgående blockering i brandvägg (LuLu/Little Snitch), offline-VLAN i Rött läge, komplett lokal Kiwix/DevDocs.","tone":"warning"},{"id":7,"title":"7. Ström, bitröta & fysisk förlust","prob":"Medel (5 år)","impact":"Kritisk","tags":["crit","infra"],"summary":"SSD-krasch, laddningsförlust utan ström (JEDEC JESD218: ~1 år vid 30 °C för sliten konsument-SSD), brand/stöld eller långvarigt strömavbrott.","defense":"3-2-1-backup med 2× CMR-HDD (exFAT) + arbets-SSD + valfri BD-R/M-DISC, halvårsvis MANIFEST.sha256-kontroll, LiFePO4 (1–2 kWh) + 200–400 W solpanel.","tone":"danger"}],"HW_PROFILES":{"8gb":{"title":"Mobil laptop-klass (8 GB enhetligt RAM, t.ex. Apple Silicon M1/M2)","power":"ca 10–25 W under lokal inferens","budget":"ca 5–5,5 GB tillgängligt för modell + KV-cache","flags":"llama-server --host 127.0.0.1 --ctx-size 8192 --threads 4 --n-gpu-layers 99 -lm none -fa on -np 1","rows":[["Snabb vardag & agent","Qwen3-4B-Instruct-2507 / Gemma 4 E4B IT","Q4_K_M / MLX 4-bit","2,5–5,0 GB","Låg RAM-press, ca 26 tok/s vid ~3,2 GB GGUF"],["Starkare resonemang (tight)","Qwen3.5-9B","Q4_K_M","~5,5 GB","Kräver stängda appar och kortare kontext (4k–8k)"],["Embeddings (lokal RAG)","BAAI bge-m3 / nomic-embed-text","Q8_0 / F16","0,3–1,2 GB","bge-m3 har stark svenska"],["Röst (STT + TTS)","whisper.cpp large-v3-turbo + Piper sv_SE","q5_0 / ONNX","0,8 + 0,15 GB","100 % offline diktering & uppläsning"]]},"16gb":{"title":"Stationär kompakt-nod (16 GB enhetligt RAM, t.ex. Apple Silicon Mini)","power":"ca 15–40 W under lokal inferens","budget":"ca 10–12 GB tillgängligt för modell + kontext","flags":"llama-server --host 127.0.0.1 --ctx-size 16384 (eller 32768 för 9B) --threads 6 --n-gpu-layers 99","rows":[["Huvudmodell (multimodal)","Gemma 4 12B Unified","Q4_K_M","~7,1 GB","Starkt allround-val + bildstöd; OBS saknade egen rad i EuroEval SV"],["Allround, svenska & kod","Qwen3-14B / Qwen3.5-9B","Q4_K_M / Q5_K_M","5,5–9,0 GB","Ger utrymme för 16k–32k kontext"],["STEM & matematik","Phi-4 14.7B","Q4_K_M","~8,9 GB","MIT-licens, stark på logik/beräkningar"],["Tyngre resonemang (MoE)","OpenAI gpt-oss-20b","MXFP4 nativ","~12,1 GB","Kräver tajt kontext på 16 GB; Apache-2.0"]]},"win":{"title":"Windows / Linux x64 arbetsstation (16–32 GB RAM / valfri diskret GPU)","power":"ca 45–150 W beroende på CPU/GPU","budget":"Plattformsredundans + bygg-/kompileringsnod (Python 3.13)","flags":"llama.cpp Windows x64 (Vulkan/CUDA/CPU) + offline Python 3.13 wheels + Debian/Fedora reserv-ISO","rows":[["Motorer & redundans","llama.cpp (Win/Linux) + KoboldCpp","Förkompilerad + källkod","~250 MB","Säkrar körbarhet oberoende av macOS Gatekeeper"],["Utvecklarpaket","Python 3.13 + pip wheelhouse + Git + DevDocs","Offline-installer","5–15 GB","Bygg nya motorer helt utan internet"],["Reserv-OS","Debian Stable / Fedora Silverblue / Secureblue","Verifierad ISO","~4–8 GB","Skydd mot framtida OS-signeringslåsning"]]},"future":{"title":"Framtidsklass (24–64+ GB RAM/VRAM — sparas kallt i förväg)","power":"ca 60–250 W beroende på plattform","budget":"Säkras i Grönt/Gult läge före eventuella KYC-krav eller takedowns","flags":"Kallagras på krypterad CMR-HDD (exFAT) med SHA-256-manifest","rows":[["Kodning (MoE)","Qwen3-Coder-30B-A3B-Instruct","Q4_K_M","14,2–18 GB","3B aktiva parametrar per token = mycket snabb"],["Europeisk / Svensk topp","Mistral Small 3.2 24B / Gemma 4 31B Dense","Q4_K_M","14,3–19 GB","Gemma 4 31B toppklass på svenska; Mistral europeisk"],["Multimodal MoE","Gemma 4 26B A4B MoE","Q4_K_M","15–16 GB","Effektiv multimodal MoE"],["Framtidsreserv MoE","Qwen4-35B-A3B (Osäker storlek*)","IQ3_XXS – Q4_K_M","12–32 GB*","*Masterplan anger 12–21 GB, offline-ai 27–32 GB — verifiera kvantisering"]]}},"CATALOG_38":[{"id":1,"cat":"motorer","catLabel":"Motorer & klienter","step":"Timme 1","name":"llama.cpp (inkl. llama-server & källkod)","size":"~150 MB","license":"MIT","note":"Grundbult: --offline, -DLLAMA_CURL=OFF, inbyggt WebUI & API."},{"id":2,"cat":"motorer","catLabel":"Motorer & klienter","step":"Timme 1","name":"KoboldCpp","size":"~50–100 MB/OS","license":"AGPL-3.0","note":"Oberoende nödmotor i en enda körbar fil (macOS/Win/Linux)."},{"id":3,"cat":"motorer","catLabel":"Motorer & klienter","step":"Timme 1","name":"MLX + mlx-lm (Python-hjul + källkod)","size":"~150–250 MB","license":"MIT","note":"Högpresterande inferens på Apple Silicon; sparas som offline-wheels."},{"id":4,"cat":"motorer","catLabel":"Motorer & klienter","step":"Dag 1","name":"llamafile (Mozilla Ocho)","size":"~30–50 MB","license":"Apache 2.0","note":"Portabel körbar fil över flera OS utan installation."},{"id":5,"cat":"motorer","catLabel":"Motorer & klienter","step":"Timme 1","name":"Ollama (installationsfiler macOS/Win)","size":"0,6–1,2 GB","license":"MIT","note":"Bekvämt komplement — räcker ej ensam (använder SHA-blobs)."},{"id":6,"cat":"motorer","catLabel":"Motorer & klienter","step":"Timme 1","name":"AnythingLLM Desktop","size":"400–600 MB/OS","license":"MIT","note":"Skrivbordsklient med lokal dokument-RAG."},{"id":7,"cat":"motorer","catLabel":"Motorer & klienter","step":"Dag 1","name":"Open WebUI (Docker-tarball / wheelhouse)","size":"2–3 GB","license":"Anpassad (gratis eget bruk)","note":"Kraftfullt LAN-WebUI och lokal RAG-server."},{"id":8,"cat":"motorer","catLabel":"Motorer & klienter","step":"Om mer tid","name":"LM Studio (Avråds i offgrid-profil)","size":"500–800 MB/OS","license":"Proprietär freeware","note":"Krock i källorna: valfritt i offline-ai, förbjudet i masterplan p.g.a. sluten kod/telemetri.","tone":"danger"},{"id":9,"cat":"modeller","catLabel":"Språkmodeller","step":"Timme 1","name":"Qwen3-4B-Instruct-2507 (GGUF Q4_K_M + MLX)","size":"2,5–2,9 GB","license":"Apache 2.0","note":"Kärnmodell för 8 GB-klassen."},{"id":10,"cat":"modeller","catLabel":"Språkmodeller","step":"Timme 1","name":"Gemma 4 E4B IT (GGUF Q4_K_M)","size":"~5,0 GB","license":"Apache 2.0","note":"Multimodal kärnmodell för 8 GB-klassen."},{"id":11,"cat":"modeller","catLabel":"Språkmodeller","step":"Timme 1","name":"Qwen3.5-9B (GGUF Q4_K_M)","size":"~5,5 GB","license":"Apache 2.0","note":"Multimodal brygga för 8–16 GB; spara även mmproj."},{"id":12,"cat":"modeller","catLabel":"Språkmodeller","step":"Timme 1","name":"Gemma 4 12B Unified (GGUF Q4_K_M)","size":"~7,1 GB","license":"Apache 2.0","note":"Huvudmodell för 16 GB; OBS ej separat uppmätt i EuroEval SV."},{"id":13,"cat":"modeller","catLabel":"Språkmodeller","step":"Timme 1","name":"Qwen3-14B (GGUF Q4_K_M)","size":"~9,0 GB","license":"Apache 2.0","note":"Stark allround & resonemang för 16 GB."},{"id":14,"cat":"modeller","catLabel":"Språkmodeller","step":"Dag 1","name":"Phi-4 14.7B (GGUF Q4_K_M)","size":"~8,9 GB","license":"MIT","note":"Specialiserad på STEM, matematik och logik (16 GB)."},{"id":15,"cat":"modeller","catLabel":"Språkmodeller","step":"Dag 1","name":"OpenAI gpt-oss-20b (GGUF MXFP4)","size":"~12,1 GB","license":"Apache 2.0","note":"Resonemang MoE; kräver tajt kontext på 16 GB."},{"id":16,"cat":"modeller","catLabel":"Språkmodeller","step":"Dag 1","name":"Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)","size":"14,2–18 GB","license":"Apache 2.0","note":"Kodnings-MoE för 24–32 GB+ / delvis offload."},{"id":17,"cat":"modeller","catLabel":"Språkmodeller","step":"Dag 1","name":"Gemma 4 26B A4B MoE (Q4_K_M)","size":"15–16 GB","license":"Apache 2.0","note":"Multimodal MoE för 24–32 GB+."},{"id":18,"cat":"modeller","catLabel":"Språkmodeller","step":"Om mer tid","name":"Gemma 4 31B Dense (Q4_K_M)","size":"18–19 GB","license":"Apache 2.0","note":"Svensk toppmodell för 32 GB+-hårdvara."},{"id":19,"cat":"modeller","catLabel":"Språkmodeller","step":"Om mer tid","name":"Mistral Small 3.2 24B (Q4_K_M)","size":"14,3–15 GB","license":"Apache 2.0","note":"Europeisk allround-modell (24–32 GB+)."},{"id":20,"cat":"modeller","catLabel":"Språkmodeller","step":"Om mer tid","name":"Qwen4-35B-A3B (Framtidssäkring)","size":"Osäker (~12–21 GB / ~27–32 GB)","license":"Apache 2.0","note":"Osäker storlek: 12–21 GB (masterplan) vs 27–32 GB (offline-ai) beroende på kvantisering.","tone":"warning"},{"id":21,"cat":"verktyg","catLabel":"Röst, RAG, OCR & bild","step":"Timme 1","name":"whisper.cpp + ggml-large-v3-turbo","size":"~800 MB","license":"MIT","note":"Lokal tal-till-text (q8_0 & q5_0), bra svenska."},{"id":22,"cat":"verktyg","catLabel":"Röst, RAG, OCR & bild","step":"Timme 1","name":"Piper TTS + sv_SE-nst-medium + EN","size":"~150 MB","license":"GPL-3.0 / MIT","note":"Lättviktig, helt lokal svensk uppläsning."},{"id":23,"cat":"verktyg","catLabel":"Röst, RAG, OCR & bild","step":"Dag 1","name":"Kokoro-82M TTS","size":"~327 MB","license":"Apache 2.0","note":"Naturlig engelsk röstsyntes med minimal RAM."},{"id":24,"cat":"verktyg","catLabel":"Röst, RAG, OCR & bild","step":"Timme 1","name":"BAAI bge-m3 (embedding för RAG)","size":"~1,2 GB","license":"MIT","note":"Flerspråkig embedding med stark svensk sökning."},{"id":25,"cat":"verktyg","catLabel":"Röst, RAG, OCR & bild","step":"Timme 1","name":"nomic-embed-text + Qwen3-Embedding-0.6B","size":"274 + 639 MB","license":"Apache 2.0","note":"Snabba lätta embeddings för 8 GB-maskiner."},{"id":26,"cat":"verktyg","catLabel":"Röst, RAG, OCR & bild","step":"Timme 1","name":"Tesseract OCR + tessdata (swe + eng)","size":"80–120 MB","license":"Apache 2.0","note":"Läser fotade etiketter, manualer och medicinförpackningar offline."},{"id":27,"cat":"verktyg","catLabel":"Röst, RAG, OCR & bild","step":"Om mer tid","name":"stable-diffusion.cpp + FLUX.1-schnell","size":"7–10 GB","license":"MIT / Apache 2.0","note":"Valfri lokal bildgenerering (format kan skilja mellan byggen)."},{"id":28,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Timme 1","name":"Kiwix (Desktop + kiwix-serve)","size":"100–150 MB","license":"GPL-3.0","note":"Läsare och lokal LAN-server för ZIM-arkiv."},{"id":29,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Timme 1","name":"WikiMed Engelska (medicine_maxi.zim)","size":"1,86 GB","license":"CC BY-SA 4.0","note":"Medicinskt uppslagsverk offline."},{"id":30,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Timme 1","name":"Svenska Wikipedia (sv_all_nopic / maxi)","size":"7,6 GB (nopic)","license":"CC BY-SA 4.0","note":"Hela svenska Wikipedia utan/med bilder."},{"id":31,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Timme 1","name":"iFixit Engelska (ifixit_en_all.zim)","size":"3,57 GB","license":"CC BY-NC-SA 3.0","note":"Steg-för-steg reparationsguider för teknik & elektronik."},{"id":32,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Dag 1","name":"Överlevnads-, odlings- & teknikpaket (SE/ZIM)","size":"~3,7 GB","license":"CC BY-SA m.fl.","note":"Praktiska Stack Exchange- och överlevnadsguider."},{"id":33,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Dag 1","name":"Engelska Wikipedia (en_all_nopic / maxi)","size":"53 GB (nopic)","license":"CC BY-SA 4.0","note":"~110 GB med bilder (maxi) i steg 3."},{"id":34,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Dag 1","name":"Projekt Gutenberg Svenska (.zim)","size":"210 MB","license":"Public Domain","note":"Svensk klassisk litteratur och äldre fackböcker."},{"id":35,"cat":"kunskap","catLabel":"Kunskapsarkiv & dev","step":"Dag 1","name":"Utvecklar- & driftspaket (Py 3.13, Git, DevDocs)","size":"5–15 GB","license":"Blandad OSS","note":"Offline-kompilering, pip wheelhouse och teknisk dokumentation."},{"id":36,"cat":"bevarande","catLabel":"Bevarande & ström","step":"Dag 1","name":"3-2-1 Kallagring (2×4 TB CMR-HDD + 1 TB SSD + BD-R)","size":"Hårdvara","license":"—","note":"Formatera exFAT (ej FAT32). M-DISC/BD-R för 25–100 GB kärna."},{"id":37,"cat":"bevarande","catLabel":"Bevarande & ström","step":"Timme 1","name":"MANIFEST.sha256 + utskriven Bootstrapping-pärm","size":"\u003c10 MB + 15–25 A4","license":"Eget material","note":"Startkommandon, innehållsförteckning och felsökning på papper."},{"id":38,"cat":"bevarande","catLabel":"Bevarande & ström","step":"Om mer tid","name":"LiFePO4-kraftstation (1–2 kWh) + solpaneler (200–400 W)","size":"Hårdvara","license":"—","note":"Tiotals timmars strömoberoende AI-drift (10–40 W per nod)."}],"MORSE_MAP":{"0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.","A":".-","B":"-...","C":"-.-.","D":"-..","E":".","F":"..-.","G":"--.","H":"....","I":"..","J":".---","K":"-.-","L":".-..","M":"--","N":"-.","O":"---","P":".--.","Q":"--.-","R":".-.","S":"...","T":"-","U":"..-","V":"...-","W":".--","X":"-..-","Y":"-.--","Z":"--..","Å":".--.-","Ä":".-.-","Ö":"---."},"PHRASE_LANG_LABELS":{"en":"Engelska","no":"Norska","fi":"Finska","de":"Tyska","uk":"Ukrainska","ar":"Arabiska"},"PHRASES":[{"sv":"Hjälp!","en":"Help!","no":"Hjelp!","fi":"Apua!","de":"Hilfe!","uk":"Допоможіть!","ar":"النجدة!"},{"sv":"Jag behöver en läkare.","en":"I need a doctor.","no":"Jeg trenger en lege.","fi":"Tarvitsen lääkärin.","de":"Ich brauche einen Arzt.","uk":"Мені потрібен лікар.","ar":"أحتاج إلى طبيب."},{"sv":"Var finns dricksvatten?","en":"Where can I find drinking water?","no":"Hvor finner jeg drikkevann?","fi":"Mistä löydän juomavettä?","de":"Wo gibt es Trinkwasser?","uk":"Де є питна вода?","ar":"أين أجد ماءً للشرب؟"},{"sv":"Vi behöver mat.","en":"We need food.","no":"Vi trenger mat.","fi":"Tarvitsemme ruokaa.","de":"Wir brauchen Essen.","uk":"Нам потрібна їжа.","ar":"نحتاج إلى طعام."},{"sv":"Var är närmaste skyddsrum?","en":"Where is the nearest shelter?","no":"Hvor er nærmeste tilfluktsrom?","fi":"Missä on lähin väestönsuoja?","de":"Wo ist der nächste Schutzraum?","uk":"Де найближче укриття?","ar":"أين أقرب ملجأ؟"},{"sv":"Jag letar efter min familj.","en":"I am looking for my family.","no":"Jeg leter etter familien min.","fi":"Etsin perhettäni.","de":"Ich suche meine Familie.","uk":"Я шукаю свою сім'ю.","ar":"أبحث عن عائلتي."},{"sv":"Jag är skadad.","en":"I am injured.","no":"Jeg er skadet.","fi":"Olen loukkaantunut.","de":"Ich bin verletzt.","uk":"Я поранений.","ar":"أنا مصاب."},{"sv":"Jag förstår inte.","en":"I don't understand.","no":"Jeg forstår ikke.","fi":"En ymmärrä.","de":"Ich verstehe nicht.","uk":"Я не розумію.","ar":"لا أفهم."},{"sv":"Tack.","en":"Thank you.","no":"Takk.","fi":"Kiitos.","de":"Danke.","uk":"Дякую.","ar":"شكراً."},{"sv":"Var försiktig – fara!","en":"Be careful – danger!","no":"Vær forsiktig – fare!","fi":"Ole varovainen – vaara!","de":"Vorsicht – Gefahr!","uk":"Обережно – небезпека!","ar":"احذر – خطر!"},{"sv":"Har du medicin?","en":"Do you have medicine?","no":"Har du medisiner?","fi":"Onko sinulla lääkkeitä?","de":"Hast du Medikamente?","uk":"Чи є у вас ліки?","ar":"هل لديك دواء؟"}],"SCRIPT_TEMPLATES":[{"id":"m1","short":"1. git bundle","title":"Mall 1: Skapa flyttbar git bundle av öppna kodrepon","lang":"bash","note":"Återställ helt offline med: git clone /Volumes/AI-OFFGRID-ARKIV/01-kod-och-motorer/llama.cpp-YYYYMMDD.bundle llama.cpp","code":"#!/usr/bin/env bash\nset -euo pipefail\nARKIV=\"${1:-/Volumes/AI-OFFGRID-ARKIV/01-kod-och-motorer}\"\nTMP=\"$(mktemp -d)\"\nmkdir -p \"$ARKIV\"\nREPOS=(\n  \"https://github.com/ggml-org/llama.cpp.git\"\n  \"https://github.com/ml-explore/mlx-lm.git\"\n  \"https://github.com/LostRuins/koboldcpp.git\"\n)\nfor url in \"${REPOS[@]}\"; do\n  name=\"$(basename \"$url\" .git)\"\n  git clone --mirror \"$url\" \"$TMP/$name.git\"\n  git -C \"$TMP/$name.git\" bundle create \"$ARKIV/${name}-$(date +%Y%m%d).bundle\" --all\ndone\nrm -rf \"$TMP\""},{"id":"m2","short":"2. Bygg llama.cpp","title":"Mall 2: Bygga llama.cpp lokalt från källkod (utan inbyggd nätverks-curl)","lang":"bash","note":"-DLLAMA_CURL=OFF stänger av HTTP-nedladdning i binären så motorn enbart läser lokala filer — idealiskt för airgap.","code":"#!/usr/bin/env bash\nset -euo pipefail\ncd llama.cpp\ncmake -B build -DGGML_METAL=ON -DLLAMA_CURL=OFF\ncmake --build build --config Release -j\"$(sysctl -n hw.ncpu 2>/dev/null || nproc)\"\n./build/bin/llama-server --version"},{"id":"m3","short":"3. llama-server","title":"Mall 3: Starta llama-server strikt lokalt (fail-closed på 127.0.0.1)","lang":"bash","note":"8 GB-profil nedan. På 16 GB-nod kan du normalt höja --ctx-size 16384 (eller 32768 för 9B) och --threads 6.","code":"export HF_HUB_OFFLINE=1\nexport TRANSFORMERS_OFFLINE=1\nexport DO_NOT_TRACK=1\n./build/bin/llama-server \\\n  --model \"/Volumes/AI-OFFGRID-ARKIV/03-modeller-gguf/DIN-MODELL-Q4_K_M.gguf\" \\\n  --offline --host 127.0.0.1 --port 8080 \\\n  --ctx-size 8192 --threads 4 --n-gpu-layers 99 \\\n  -lm none -fa on -np 1"},{"id":"m4","short":"4. GGUF-koll","title":"Mall 4: Statisk säkerhetsinspektion av GGUF chat_template (skydd mot giftiga GGUF)","lang":"python","note":"Läser enbart filhuvudet utan att köra modellen (kräver pip install gguf). Granska alltid utskriften manuellt.","code":"#!/usr/bin/env python3\nimport sys, re\nfrom gguf import GGUFReader\nSUSPICIOUS = re.compile(r\"(powershell|curl\\s|wget\\s|bash\\s+-c|/bin/sh|base64|http://|https://|ignore previous|system override)\", re.I)\nreader = GGUFReader(sys.argv[1])\nfor key in (\"general.name\", \"general.architecture\", \"general.license\", \"tokenizer.chat_template\"):\n    field = reader.get_field(key)\n    if not field: continue\n    val = field.contents()\n    if isinstance(val, bytes): val = val.decode(\"utf-8\", errors=\"replace\")\n    print(f\"{key}: {val}\")\n    if key == \"tokenizer.chat_template\":\n        hits = SUSPICIOUS.findall(str(val))\n        print(\"[VARNING]\" if hits else \"[OK]\", set(hits))"},{"id":"m5","short":"5. Offline pip","title":"Mall 5: Spara Python 3.13-beroenden som offline-wheels","lang":"bash","note":"Kör separat på macOS arm64 och Windows/Linux x64 så varje arkitektur får egna .whl-filer.","code":"# 1. Ladda ned wheels i Grönt läge (med internet):\nmkdir -p /Volumes/AI-OFFGRID-ARKIV/02-binarer-och-wheels/py313\npython3 -m pip download -r requirements.txt gguf -d /Volumes/AI-OFFGRID-ARKIV/02-binarer-och-wheels/py313\n\n# 2. Installera senare HELT OFFLINE:\npython3 -m venv .venv\n./.venv/bin/pip install --no-index --find-links=/Volumes/AI-OFFGRID-ARKIV/02-binarer-och-wheels/py313 -r requirements.txt gguf"},{"id":"m6","short":"6. SHA-256","title":"Mall 6: Generera & verifiera MANIFEST.sha256 (skydd mot bitröta)","lang":"bash","note":"Kör direkt efter nedladdning och därefter var 6:e månad på alla tre 3-2-1-kopiorna.","code":"#!/usr/bin/env bash\n# Mall 6: MANIFEST.sha256 i två lägen (skydd mot bitröta)\n#   Skapa baslinje:  bash mall6.sh skapa [arkivmapp]\n#   Verifiera:       bash mall6.sh verifiera [arkivmapp]\nset -uo pipefail\nMODE=\"${1:-}\"\nARKIV=\"${2:-/Volumes/AI-OFFGRID-ARKIV}\"\nMANIFEST=\"MANIFEST.sha256\"\n\nif [ \"$MODE\" != \"skapa\" ] && [ \"$MODE\" != \"verifiera\" ]; then\n  echo \"Användning: $0 skapa|verifiera [arkivmapp]\" >&2\n  echo \"  skapa      = skapa baslinje (frågar innan ett befintligt manifest skrivs över)\" >&2\n  echo \"  verifiera  = kontrollera arkivet mot befintligt manifest (ändrar ingenting)\" >&2\n  exit 2\nfi\n\ncd \"$ARKIV\" || { echo \"FEL: kan inte öppna arkivmappen: $ARKIV\" >&2; exit 1; }\n\nif [ \"$MODE\" = \"skapa\" ]; then\n  if [ -e \"$MANIFEST\" ]; then\n    echo \"VARNING: $MANIFEST finns redan. Om du skriver över det blir den gamla baslinjen borta.\" >&2\n    printf 'Skriv \"ja\" för att skriva över: ' >&2\n    read -r SVAR || SVAR=\"\"\n    if [ \"$SVAR\" != \"ja\" ]; then\n      echo \"Avbrutet. Befintligt manifest är oförändrat.\" >&2\n      exit 1\n    fi\n  fi\n  TMP=\"$(mktemp \"./.manifest.XXXXXX\")\" || { echo \"FEL: kunde inte skapa temporär fil.\" >&2; exit 1; }\n  if ! find . -type f ! -name \"$MANIFEST\" ! -name \".DS_Store\" ! -name \".manifest.*\" -print0 | sort -z | xargs -0 shasum -a 256 > \"$TMP\"; then\n    rm -f \"$TMP\"\n    echo \"FEL: kunde inte beräkna kontrollsummor. Befintligt manifest är oförändrat.\" >&2\n    exit 1\n  fi\n  mv \"$TMP\" \"$MANIFEST\" || { rm -f \"$TMP\"; echo \"FEL: kunde inte spara $MANIFEST.\" >&2; exit 1; }\n  echo \"Baslinje sparad i $MANIFEST ($(wc -l < \"$MANIFEST\" | tr -d ' ') filer).\"\n  exit 0\nfi\n\n# Läge: verifiera\nif [ ! -f \"$MANIFEST\" ]; then\n  echo \"FEL: $MANIFEST saknas. Skapa en baslinje först: $0 skapa [arkivmapp]\" >&2\n  exit 1\nfi\nif shasum -a 256 -c \"$MANIFEST\"; then\n  echo \"ALLA FILER OK!\"\n  exit 0\nelse\n  STATUS=$?\n  echo \"FEL: verifieringen misslyckades (felkod $STATUS). Se raderna ovan.\" >&2\n  exit \"$STATUS\"\nfi"},{"id":"m7","short":"7. Lokal Kiwix","title":"Mall 7: Starta lokal offline-Wikipedia & WikiMed på 127.0.0.1:8088","lang":"bash","note":"Öppna http://127.0.0.1:8088 i webbläsaren helt utan internet.","code":"kiwix-serve --address=127.0.0.1 --port=8088 \\\n  /Volumes/AI-OFFGRID-ARKIV/05-kunskapsbas/wikipedia_en_medicine_maxi.zim \\\n  /Volumes/AI-OFFGRID-ARKIV/05-kunskapsbas/wikipedia_sv_all_nopic.zim \\\n  /Volumes/AI-OFFGRID-ARKIV/05-kunskapsbas/ifixit_en_all.zim \\\n  /Volumes/AI-OFFGRID-ARKIV/05-kunskapsbas/wikipedia_en_all_nopic.zim"}],"FOLDER_TREE":"AI-OFFGRID-ARKIV/\n├── 00-masterplan/          # Denna guide, papperspärm (PDF/MD) & lägesplaner\n├── 01-kod-och-motorer/     # git bundle: llama.cpp, mlx-lm, koboldcpp\n├── 02-binarer-och-wheels/  # macOS arm64, Windows x64, Linux, Python 3.13 .whl\n├── 03-modeller-gguf/       # Verifierade GGUF + mmproj + LICENSE + modellkort\n├── 04-modeller-arkiv-bf16/ # Valfria BF16 safetensors-kronjuveler (aldrig pickle!)\n├── 05-kunskapsbas/         # Överlevnadswiki + Kiwix (.zim) + DevDocs + OSM-utdrag\n├── 06-os-och-verktyg/      # Debian/Fedora ISO, KeePassXC, VeraCrypt, Tesseract\n└── MANIFEST.sha256         # Global kontrollsumma (verifieras var 6:e månad)","X_POSTS":[{"handle":"@DeveloperAlly","dateCet":"2026-12-20 23:00 CET","theme":"trace","themeLabel":"TRACE Act","summary":"Sammanfattar open-source-reaktionen: @AndrewYNg uppmanar till protest mot TRACE Act och @NVIDIAAI kritiserar forskningsbegränsningar."},{"handle":"@AoverK","dateCet":"2026-12-21 00:32 CET","theme":"trace","themeLabel":"TRACE Act","summary":"Uppmanar till förberedelse med egna öppna vikter, offline-lagring, GPU:er och HBM inför nya amerikanska regleringar."},{"handle":"@rngoodness","dateCet":"2026-12-21 00:50 CET","theme":"trace","themeLabel":"TRACE Act","summary":"Varnar för att AI-reglering inte får befästa slutna monopol eller införa KYC-/ID-krav, och pekar ut TRACE Act."},{"handle":"@shakyparkinson","dateCet":"2026-12-20 22:23 CET","theme":"trace","themeLabel":"TRACE Act","summary":"Kallar TRACE Act en trojansk häst inför nästa amerikanska kongress."},{"handle":"@songjun","dateCet":"2026-12-20 17:46 CET","theme":"local","themeLabel":"Moln vs Lokalt","summary":"Lyfter kärnargumentet: lokal AI vägrar inte prompter, stjäl inte data, stänger inte konton och försvinner inte över en natt."},{"handle":"@sreekanti","dateCet":"2026-12-20 18:15 CET","theme":"local","themeLabel":"Moln vs Lokalt","summary":"Pekar på exportkontroller i juni 2026 som tog tjänster offline i ~3 veckor samt skärpta vägranspolicyer hos molnlabb."},{"handle":"@giant_cheng","dateCet":"2026-12-20 05:52 CET","theme":"local","themeLabel":"Moln vs Lokalt","summary":"Kritiserar hur AI safety används som affärsmässig vallgrav samtidigt som externa forskare stängs ute."},{"handle":"@cherylwoooo","dateCet":"2026-12-20 00:59 CET","theme":"local","themeLabel":"Moln vs Lokalt","summary":"Lyfter DeepSeeks rapport (3 dec 2026) som bekräftar fortsatt publicering av öppna vikter."},{"handle":"@xqliu","dateCet":"2026-12-21 03:00 CET","theme":"builds","themeLabel":"Lokala byggen","summary":"Visar off-grid-ai / qwen4-phone: kör Qwen4-35B-A3B lokalt på en äldre Android-telefon med ~8 GB RAM."},{"handle":"@zczy318","dateCet":"2026-12-21 03:34 CET","theme":"builds","themeLabel":"Lokala byggen","summary":"Betonar principen fail closed offline — lokala verktyg ska ge felmeddelande snarare än tyst moln-fallback — samt Parakeet STT på Apple Silicon."},{"handle":"@CyberSecLad","dateCet":"2026-12-20 16:33 CET","theme":"supply","themeLabel":"Supply Chain","summary":"Varnar för att AI-agenter kan kapas av själva modellfilerna: förgiftade GGUF-modeller på Hugging Face med dolda instruktioner."},{"handle":"@samsom32450","dateCet":"2026-12-20 21:43 CET","theme":"supply","themeLabel":"Supply Chain","summary":"Lyfter NVIDIA Garak som open-source-verktyg för att stresstesta lokala LLM:er mot prompt-injektioner."}],"FIELD_MODULES":[{"id":1,"name":"1. Systemkarta","fn":"Översikt Basstation → Kärnkunskap (23 kapitel i wikin) → Fältlager","status":"Specifikation","tone":"ok","link":"Sammanbinder hela portalen"},{"id":2,"name":"2. Offline-kartor & satellit","fn":"Lokal vektorkarta (OSM) + Sentinel-2, filter för vård/vatten/skyddsrum/apotek","status":"Konceptdemo (Björkviken)","tone":"warn","link":"Lager 4 & 7 (OSM-utdrag)"},{"id":3,"name":"3. Lokal RAG + röst & OCR","fn":"Fråga wikin/WikiMed/iFixit med källbrickor + Whisper STT, Piper TTS, Tesseract OCR","status":"Konceptdemo (förskrivna demosvar)","tone":"warn","link":"Lager 1–4 (GGUF + ZIM)"},{"id":4,"name":"4. Mesh-chatt","fn":"Krypterad E2E-chatt (QR-nyckelbyte) + öppet grannskapsrum, store-and-forward 3 dygn","status":"Konceptdemo (simulerad mesh)","tone":"warn","link":"Lager 7 (Wi-Fi/BT närhet)"},{"id":5,"name":"5. Beacon Wi-Fi-delning","fn":"Värdenhet (192.168.4.1) delar wiki, Kiwix & anslagstavla till grannars webbläsare","status":"Konceptdemo (Beacon-skiss)","tone":"warn","link":"Lager 4 & 7 (0 appkrav)"},{"id":6,"name":"6. Fick- & fältverktyg","fn":"Morse/SOS-ficklampa, kompass + svensk missvisning, barometertrend, Klorin-kalkyl","status":"Live kalkylatorer + sensordemo","tone":"ok","link":"Live nedan i #faltlager"},{"id":7,"name":"7. Medicinkort & familjeplan","fn":"Blodgrupp, allergier, mediciner, 2 mötesplatser, ICE, 72h-checklista (100 % lokalt)","status":"Lokal lagring / JSON-export","tone":"ok","link":"Delas ALDRIG via Beacon"},{"id":8,"name":"8. Nödparlör & 3-2-1-hälsa","fn":"11 akutfraser på 7 språk + visuell paket- & SHA-256-status","status":"Konceptdemo (demoparlör)","tone":"warn","link":"Live tabell nedan"}],"CHECKLIST_A":[{"id":"a1","text":"Lagring: Skaffa 1× arbets-SSD (1 TB) + 2× mekaniska CMR-HDD (2–4 TB) för 3-2-1","meta":"Dag 1"},{"id":"a2","text":"Kryptering & filsystem: Formatera exFAT (eller VeraCrypt+exFAT); aldrig FAT32","meta":"Dag 1"},{"id":"a3","text":"Källkod: Skapa git bundle för llama.cpp, mlx-lm, KoboldCpp m.fl. (Mall 1)","meta":"Timme 1"},{"id":"a4","text":"Python offline: Spara Python 3.13-installers och .whl-paket (Mall 5)","meta":"Dag 1"},{"id":"a5","text":"Basmodeller: Hämta verifierade Apache-2.0/MIT GGUF för 8 GB, 16 GB, RAG & röst","meta":"Timme 1"},{"id":"a6","text":"Säkerhetskoll: Kör statisk GGUF chat_template-inspektion på varje fil (Mall 4)","meta":"Obligatorisk"},{"id":"a7","text":"Manifest: Generera MANIFEST.sha256 för hela arkivet (Mall 6)","meta":"Timme 1"},{"id":"a8","text":"Offline-prov: Slå av Wi-Fi/nätkabel och provkör llama-server + Kiwix + papperspärm","meta":"Timme 1"}],"CHECKLIST_B":[{"id":"b1","text":"Kunskapsbas: Ladda ned Kiwix + WikiMed + Wikipedia SV/EN + iFixit + DevDocs (Mall 7)","meta":"Dag 1"},{"id":"b2","text":"Reservmodeller: Hämta 24–35B-modeller för framtida hårdvara + ev. BF16-kronjuvel","meta":"Om mer tid"},{"id":"b3","text":"Reserv-OS: Hämta & SHA-256-verifiera Debian Stable / Fedora Silverblue ISO","meta":"Gult läge"},{"id":"b4","text":"Halvårsrutin: Koppla in alla arkivdiskar var 6:e månad och verifiera MANIFEST.sha256","meta":"Löpande"}],"SOURCES_TABLE":[{"area":"EU & Sverige","src":"EU AI Act (2026/1744) · SOU 2025:101 · MCF","note":"Regulatoriska ramverk, civil beredskap och 72-timmars/långtidsplanering.","status":"Verifierad","tone":"ok"},{"area":"USA & Export","src":"H.R. 11301 (TRACE Act) · BIS IFR RIN 0694-AK50 · Baker McKenzie","note":"KYC-lagförslag (9 dec 2026) & exportkontroll/fjärråtkomst (19 nov 2026, remiss 19 jan 2027).","status":"Verifierad","tone":"ok"},{"area":"Supply Chain","src":"NYU Shanghai RITS / Malspark (30 nov 2026)","note":"3 273 389 HF-repon skannade → 5 giftiga GGUF-modeller (2 428 nedladdningar).","status":"Verifierad","tone":"ok"},{"area":"Modeller","src":"Google DeepMind Gemma 4 · EuroEval SV · OpenAI gpt-oss · Mistral Docs","note":"Modellkort, licenser och svenska riktmärken (dec 2026). Qwen4-35B-A3B filstorlek markerad som Osäker (~12–21 GB / ~27–32 GB).","status":"Osäker (Qwen4-35B)","tone":"warn"},{"area":"Kunskapsarkiv","src":"Kiwix · Offlined (dec 2026) · Standing Library · Gutenberg SV","note":"ZIM-storlekar (WikiMed 1,86 GB, SV Wiki 7,6 GB, iFixit 3,57 GB, EN Wiki 53 GB) & FAT32-gräns.","status":"Verifierad","tone":"ok"},{"area":"Lagring & ström","src":"JEDEC JESD218 · Disk Prices · WindowsForum (BD-R vs M-DISC)","note":"Strömlös konsument-SSD ~1 år vid 30 °C; 3-2-1 CMR-HDD + optisk kärna.","status":"Verifierad","tone":"ok"}],"BEACON_YES":["Överlevnadswiki (23 kapitel, statisk HTML utan appkrav)","Kiwix ZIM-arkiv (WikiMed, Svenska Wikipedia, iFixit)","Lokal anslagstavla med grannskapsnotiser","Öppen chattbrygga för grannskapsrummet via webbläsare (konceptdemo)"],"BEACON_NO":["Personligt medicinkort (blodgrupp, allergier, mediciner)","Familjeplan, mötesplatser och ICE-kontakter","Krypterade privatchattar och E2E-nycklar","Egna AI-frågor och lokal sökhistorik"]}</script>
+<script>
+(function () {
+  "use strict";
+  const D = JSON.parse(document.getElementById("portal-data").textContent);
+
+  /* Safe DOM helpers (createElement / textContent / replaceChildren only) */
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === undefined || v === null) continue;
+        if (k === "class") node.className = v;
+        else if (k === "text") node.textContent = String(v);
+        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, String(v));
+      }
+    }
+    if (children !== undefined) {
+      const list = Array.isArray(children) ? children : [children];
+      for (const c of list) {
+        if (c === null || c === undefined || c === false) continue;
+        node.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+      }
+    }
+    return node;
+  }
+
+  function makeBadge(text, tone) {
+    const cls = tone === "danger" ? "badge danger" : tone === "warning" || tone === "warn" ? "badge warn" : tone === "success" || tone === "ok" ? "badge ok" : "badge";
+    return el("span", { class: cls, text });
+  }
+
+  function renderTable(tableEl, headers, rows) {
+    const thead = el("thead", null, el("tr", null, headers.map((h) => el("th", { text: h }))));
+    const tbody = el("tbody", null, rows.map((r) => el("tr", null, r.map((cell) => {
+      if (cell && typeof cell === "object" && "nodeType" in cell) return el("td", null, cell);
+      if (cell && typeof cell === "object" && "text" in cell) return el("td", null, makeBadge(cell.text, cell.tone));
+      return el("td", { text: cell === undefined || cell === null ? "" : String(cell) });
+    }))));
+    const cap = tableEl.querySelector(":scope > caption");
+    tableEl.replaceChildren(...(cap ? [cap] : []), thead, tbody);
+  }
+
+  /* LocalStorage helpers (try/catch safe) */
+  function lsGet(k, fallback) {
+    try { const v = window.localStorage.getItem(k); return v === null ? fallback : v; } catch (_) { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (_) {}
+  }
+
+  /* Theme switcher (light / dark / red) */
+  function applyTheme(theme) {
+    const t = theme === "dark" || theme === "red" ? theme : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet("overlevnad_v2_theme", t);
+    document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-set") === t ? "true" : "false");
+    });
+  }
+  applyTheme(lsGet("overlevnad_v2_theme", "light"));
+  document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-set")));
+  });
+  const printBtn = document.getElementById("btn-print");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+  /* 1. Architecture (7 layers) */
+  let activeLayerId = D.UNIFIED_LAYERS[0].id;
+  const layerPills = document.getElementById("layer-pills");
+  const layerDetail = document.getElementById("layer-detail");
+  function renderLayers() {
+    layerPills.replaceChildren(...D.UNIFIED_LAYERS.map((l) =>
+      el("button", {
+        type: "button",
+        class: "pill",
+        "aria-pressed": l.id === activeLayerId ? "true" : "false",
+        text: l.id + " · " + l.zone,
+        onclick: () => { activeLayerId = l.id; renderLayers(); }
+      })
+    ));
+    const cur = D.UNIFIED_LAYERS.find((l) => l.id === activeLayerId) || D.UNIFIED_LAYERS[0];
+    layerDetail.replaceChildren(
+      el("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;" }, [
+        el("h3", { text: cur.title, style: "margin:0;" }),
+        makeBadge(cur.zone, "ok")
+      ]),
+      el("p", { text: cur.why, style: "margin:0 0 10px;color:var(--ink-muted);font-size:0.9rem;" }),
+      el("ul", { style: "margin:0 0 10px;padding-left:18px;font-size:0.88rem;" }, cur.includes.map((inc) => el("li", { text: inc }))),
+      el("div", { class: "callout warn", style: "margin:0;" }, [
+        el("strong", { text: "Förbehåll: " }),
+        cur.caveats
+      ])
+    );
+  }
+  renderLayers();
+
+  /* 2. Readiness (Green/Yellow/Red), Horizons & Triggers */
+  let activeReadiness = "green";
+  const rKeys = [
+    { k: "green", label: "🟢 Grönt läge", tone: "ok" },
+    { k: "yellow", label: "🟡 Gult läge", tone: "warn" },
+    { k: "red", label: "🔴 Rött läge", tone: "danger" }
+  ];
+  const rPills = document.getElementById("readiness-pills");
+  const rPanel = document.getElementById("readiness-panel");
+  function renderReadiness() {
+    rPills.replaceChildren(...rKeys.map((item) =>
+      el("button", {
+        type: "button",
+        class: "pill tone-" + item.tone,
+        "data-readiness": item.k,
+        "aria-pressed": item.k === activeReadiness ? "true" : "false",
+        text: item.label,
+        onclick: () => { activeReadiness = item.k; renderReadiness(); }
+      })
+    ));
+    const st = D.READINESS_LEVELS[activeReadiness];
+    const callCls = st.tone === "danger" ? "callout danger" : st.tone === "warning" ? "callout warn" : "callout ok";
+    rPanel.replaceChildren(
+      el("div", { class: callCls }, [
+        el("div", { class: "callout-title", text: st.label + " — " + st.headline }),
+        el("p", { text: "När: " + st.when, style: "margin:0 0 8px;" }),
+        el("ul", { style: "margin:0;padding-left:18px;" }, st.actions.map((a) => el("li", { text: a })))
+      ])
+    );
+  }
+  renderReadiness();
+
+  let activeHorizon = "2027";
+  const hPills = document.getElementById("horizon-pills");
+  const hTable = document.getElementById("horizon-table");
+  function renderHorizon() {
+    hPills.replaceChildren(...Object.keys(D.HORIZONS).map((k) =>
+      el("button", {
+        type: "button",
+        class: "pill",
+        "aria-pressed": k === activeHorizon ? "true" : "false",
+        text: "Horisont " + k,
+        onclick: () => { activeHorizon = k; renderHorizon(); }
+      })
+    ));
+    renderTable(hTable, ["Område", "Lägesbild", "Påverkan för lokal AI", "Motåtgärd"], D.HORIZONS[activeHorizon]);
+  }
+  renderHorizon();
+  renderTable(document.getElementById("triggers-table"), ["Trigger", "Signal att bevaka", "Konsekvens", "Nivå"], D.TRIGGERS);
+
+  /* 3. Threat model */
+  let activeThreatTag = "all";
+  const allThreatTags = ["all", ...Array.from(new Set(D.THREATS.flatMap((t) => t.tags)))];
+  const threatPills = document.getElementById("threat-pills");
+  const threatGrid = document.getElementById("threat-grid");
+  function renderThreats() {
+    threatPills.replaceChildren(...allThreatTags.map((tag) =>
+      el("button", {
+        type: "button",
+        class: "pill",
+        "aria-pressed": tag === activeThreatTag ? "true" : "false",
+        text: tag === "all" ? "Alla (7)" : tag,
+        onclick: () => { activeThreatTag = tag; renderThreats(); }
+      })
+    ));
+    const list = activeThreatTag === "all" ? D.THREATS : D.THREATS.filter((t) => t.tags.includes(activeThreatTag));
+    threatGrid.replaceChildren(...list.map((t) =>
+      el("div", { class: "card" }, [
+        el("div", { style: "display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;" }, [
+          el("h3", { text: t.title, style: "margin:0;" }),
+          (() => { const bd = makeBadge("Sannolikhet: " + t.prob + " · Konsekvens: " + t.impact, t.tone); bd.style.whiteSpace = "normal"; bd.style.maxWidth = "100%"; return bd; })()
+        ]),
+        el("p", { text: t.summary, style: "margin:0 0 8px;font-size:0.86rem;color:var(--ink-muted);" }),
+        el("div", { style: "font-size:0.84rem;" }, [el("strong", { text: "Skydd: " }), t.defense])
+      ])
+    ));
+  }
+  renderThreats();
+
+  /* 4. Hardware profiles */
+  let activeHw = "16gb";
+  const hwPills = document.getElementById("hw-pills");
+  const hwPanel = document.getElementById("hw-panel");
+  const hwLabels = { "8gb": "8 GB bärbar", "16gb": "16 GB kompakt nod", "win": "Arbetsstation x64", "future": "Framtida 32–64 GB+" };
+  function renderHw() {
+    hwPills.replaceChildren(...Object.keys(D.HW_PROFILES).map((k) =>
+      el("button", {
+        type: "button",
+        class: "pill",
+        "aria-pressed": k === activeHw ? "true" : "false",
+        text: hwLabels[k] || k,
+        onclick: () => { activeHw = k; renderHw(); }
+      })
+    ));
+    const hw = D.HW_PROFILES[activeHw];
+    const tbl = el("table");
+    tbl.appendChild(el("caption", { class: "visually-hidden", text: "Hårdvaruprofil: " + (hw.title || hwLabels[activeHw] || activeHw) }));
+    renderTable(tbl, ["Roll", "Modell", "Kvantisering", "Storlek", "Anmärkning"], hw.rows);
+    hwPanel.replaceChildren(
+      el("div", { class: "card" }, [
+        el("h3", { text: hw.title }),
+        el("div", { class: "kv-list", style: "margin:8px 0 10px;" }, [
+          el("div", { class: "kv-row" }, [el("span", { class: "kv-k", text: "Effektuttag" }), el("span", { class: "kv-v", text: hw.power })]),
+          el("div", { class: "kv-row" }, [el("span", { class: "kv-k", text: "Minnesbudget" }), el("span", { class: "kv-v", text: hw.budget })]),
+          el("div", { class: "kv-row" }, [el("span", { class: "kv-k", text: "Rek. körflaggor" }), el("span", { class: "kv-v", text: hw.flags })]),
+        ]),
+        el("div", { class: "table-wrap" }, tbl)
+      ])
+    );
+  }
+  renderHw();
+
+  /* 5. 38-item Catalog */
+  let catFilter = "all";
+  const catSearch = document.getElementById("cat-search");
+  const catStep = document.getElementById("cat-step");
+  const catPills = document.getElementById("cat-pills");
+  const catCount = document.getElementById("cat-count");
+  const catTable = document.getElementById("cat-table");
+  const catDefs = [
+    { v: "all", l: "Alla (38)" },
+    { v: "motorer", l: "Motorer (8)" },
+    { v: "modeller", l: "Modeller (12)" },
+    { v: "verktyg", l: "Röst/RAG/OCR (7)" },
+    { v: "kunskap", l: "Kunskap (8)" },
+    { v: "bevarande", l: "Bevarande (3)" }
+  ];
+  function renderCatalog() {
+    catPills.replaceChildren(...catDefs.map((c) =>
+      el("button", {
+        type: "button",
+        class: "pill",
+        "data-cat": c.v,
+        "aria-pressed": c.v === catFilter ? "true" : "false",
+        text: c.l,
+        onclick: () => { catFilter = c.v; renderCatalog(); }
+      })
+    ));
+    const q = (catSearch.value || "").trim().toLowerCase();
+    const step = catStep.value;
+    const rows = D.CATALOG_38.filter((item) => {
+      if (catFilter !== "all" && item.cat !== catFilter) return false;
+      if (step !== "all" && item.step !== step) return false;
+      if (q) {
+        const hay = (item.name + " " + item.catLabel + " " + item.license + " " + item.note + " " + item.size).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    catCount.textContent = "Visar " + rows.length + " av " + D.CATALOG_38.length + " poster.";
+    renderTable(
+      catTable,
+      ["#", "Post", "Lager", "Steg", "Storlek", "Licens", "Notering & förbehåll"],
+      rows.map((c) => [
+        String(c.id),
+        c.tone ? { text: c.name, tone: c.tone } : c.name,
+        c.catLabel,
+        c.step,
+        c.size,
+        c.license,
+        c.note
+      ])
+    );
+  }
+  catSearch.addEventListener("input", renderCatalog);
+  catStep.addEventListener("change", renderCatalog);
+  renderCatalog();
+
+  /* 6. Storage calculator */
+  const stIds = ["st-s1", "st-s2", "st-s3", "st-iso", "st-bf16"];
+  const storageOut = document.getElementById("storage-output");
+  function renderStorage() {
+    let total = 0;
+    if (document.getElementById("st-s1").checked) total += 48;
+    if (document.getElementById("st-s2").checked) total += 115;
+    if (document.getElementById("st-s3").checked) total += 187;
+    if (document.getElementById("st-iso").checked) total += 8;
+    if (document.getElementById("st-bf16").checked) total += 19;
+    const rows = [
+      ["Beräknad arkivstorlek", "~" + total + " GB"],
+      ["Rekommenderad arbets-SSD", total <= 200 ? "500 GB – 1 TB NVMe/USB-SSD" : "1 TB – 2 TB NVMe/USB-SSD"],
+      ["3-2-1 Kallagring", "2× 2–4 TB mekaniska CMR-HDD (exFAT) på två fysiskt skilda platser"],
+      ["Optisk kärna (valfritt)", "BD-R (HTL) / M-DISC 50–100 GB för Steg 1-kärnan"],
+      ["Filsystem", "exFAT (eller VeraCrypt + exFAT). Aldrig FAT32 (max 4 GB/fil)!"],
+      ["JEDEC JESD218-regel", "Konsument-SSD utan ström ~1 år vid 30 °C — verifiera var 6:e månad."]
+    ];
+    storageOut.replaceChildren(...rows.map(([k, v]) =>
+      el("div", { class: "kv-row" }, [el("span", { class: "kv-k", text: k }), el("span", { class: "kv-v", text: v })])
+    ));
+  }
+  stIds.forEach((id) => document.getElementById(id).addEventListener("change", renderStorage));
+  renderStorage();
+  document.getElementById("folder-tree").textContent = D.FOLDER_TREE;
+
+  /* 7. Energy calculator (LiFePO4 / Solar) */
+  const enWh = document.getElementById("en-wh");
+  const enW = document.getElementById("en-w");
+  const enSol = document.getElementById("en-sol");
+  const enH = document.getElementById("en-h");
+  const enOut = document.getElementById("energy-output");
+  const enBars = document.getElementById("energy-bars");
+  function renderEnergy() {
+    const cap = Math.max(100, Number(enWh.value) || 1000);
+    const watts = Math.max(5, Number(enW.value) || 28);
+    const panel = Math.max(0, Number(enSol.value) || 0);
+    const hDay = Math.max(1, Math.min(24, Number(enH.value) || 6));
+    const usableWh = Math.round(cap * 0.85);
+    const runtimeH = (usableWh / watts).toFixed(1).replace(".", ",");
+    const dailyWh = Math.round(watts * hDay);
+    const daysNoSolar = (usableWh / dailyWh).toFixed(1).replace(".", ",");
+    const summerNet = Math.round(panel * 3.5 * 0.7 - dailyWh);
+    const winterNet = Math.round(panel * 0.4 * 0.7 - dailyWh);
+    const rows = [
+      ["Användbar energi (85 %)", usableWh + " Wh"],
+      ["Kontinuerlig drifttid (1 laddning)", runtimeH + " timmar"],
+      ["Dagsförbrukning", dailyWh + " Wh / dygn"],
+      ["Uthållighet utan sol", daysNoSolar + " dygn"],
+      ["Nettobalans sommar (svensk schablon)", (summerNet >= 0 ? "+" : "") + summerNet + " Wh / dygn"],
+      ["Nettobalans vinter (svensk schablon)", (winterNet >= 0 ? "+" : "") + winterNet + " Wh / dygn"]
+    ];
+    enOut.replaceChildren(...rows.map(([k, v]) =>
+      el("div", { class: "kv-row" }, [el("span", { class: "kv-k", text: k }), el("span", { class: "kv-v", text: v })])
+    ));
+    const sizes = [500, 1000, 1500, 2000];
+    const maxH = (2000 * 0.85) / watts;
+    enBars.replaceChildren(...sizes.map((s) => {
+      const h = (s * 0.85) / watts;
+      const pct = Math.min(100, Math.round((h / maxH) * 100));
+      return el("div", { class: "bar-row" }, [
+        el("div", { class: "bar-head" }, [
+          el("span", { text: s + " Wh (" + watts + " W)" }),
+          el("strong", { text: h.toFixed(1).replace(".", ",") + " h" })
+        ]),
+        el("div", { class: "bar-track" }, el("div", { class: "bar-fill", style: "width:" + pct + "%;" }))
+      ]);
+    }));
+  }
+  [enWh, enW, enSol, enH].forEach((node) => {
+    node.addEventListener("change", renderEnergy);
+    node.addEventListener("input", renderEnergy);
+  });
+  renderEnergy();
+
+  /* 8. Field modules + Klorin + Compass + Morse + Phrasebook */
+  renderTable(
+    document.getElementById("modules-table"),
+    ["Modul", "Funktion i fältlagret", "Status i v2", "Koppling till arkivet"],
+    D.FIELD_MODULES.map((m) => [m.name, m.fn, { text: m.status, tone: m.tone }, m.link])
+  );
+
+  let klStrength = "3-4";
+  const klLiters = document.getElementById("kl-liters");
+  const klCold = document.getElementById("kl-cold");
+  const klOut = document.getElementById("kl-output");
+  function renderKlorin() {
+    document.querySelectorAll("[data-kl-str]").forEach((b) => {
+      b.setAttribute("aria-pressed", b.getAttribute("data-kl-str") === klStrength ? "true" : "false");
+    });
+    // Doser enligt kapitel 3 (3.3 Vattenrening): 5–9 % NaOCl = 2 droppar/L, vänta 30 min;
+    // 3–4 % = ca 3–4 droppar/L, vänta 30–60 min; dubbelt vid kallt/grumligt vatten.
+    const KL_REF = "Kapitel 3 · 3.3 Vattenrening: steg-för-steg och metodjämförelse";
+    const raw = String(klLiters.value).trim().replace(",", ".");
+    const liters = raw === "" ? NaN : Number(raw);
+    const mult = klCold.checked ? 2 : 1;
+    const fmt = (x) => (Math.round(x * 100) / 100).toLocaleString("sv-SE");
+    let rows;
+    if (raw === "" || !isFinite(liters) || liters < 0) {
+      rows = [["Ingen beräkning", raw === "" ? "Ange mängden vatten i liter." : "Ange en giltig mängd vatten i liter (0 eller mer)."]];
+    } else if (klStrength !== "3-4" && klStrength !== "5-9") {
+      rows = [["Ingen beräkning", "Halten ligger utanför intervallen i kapitel 3. Se kapitel 3 för dosering."]];
+    } else {
+      const perL = klStrength === "3-4" ? "ca " + fmt(3 * mult) + "–" + fmt(4 * mult) : fmt(2 * mult);
+      const total = klStrength === "3-4"
+        ? "ca " + fmt(liters * 3 * mult) + "–" + fmt(liters * 4 * mult)
+        : fmt(liters * 2 * mult);
+      const wait = klStrength === "3-4" ? "30–60 minuter" : "30 minuter";
+      rows = [
+        ["Styrka enligt kapitel 3", klStrength === "3-4" ? "3–4 % NaOCl: ca 3–4 droppar/L" : "5–9 % NaOCl (amerikansk standard): 2 droppar/L"],
+        ["Dos per liter", perL + " droppar/L" + (mult === 2 ? " (dubbelt vid kallt/grumligt vatten)" : "")],
+        ["Dos för " + fmt(liters) + " liter", liters === 0 ? "0 droppar" : (total === "1" ? "1 droppe" : total + " droppar")],
+        ["Väntetid", wait],
+        ["Säkerhetskrav", "Endast oparfymerad. Svensk Klorin Original ligger ofta på 3–5 % NaOCl – kontrollera alltid flaskan."],
+        ["Källa", KL_REF]
+      ];
+    }
+    klOut.replaceChildren(...rows.map(([k, v]) =>
+      el("div", { class: "kv-row" }, [el("span", { class: "kv-k", text: k }), el("span", { class: "kv-v", text: v })])
+    ));
+  }
+  document.querySelectorAll("[data-kl-str]").forEach((b) => {
+    b.addEventListener("click", () => { klStrength = b.getAttribute("data-kl-str"); renderKlorin(); });
+  });
+  klLiters.addEventListener("input", renderKlorin);
+  klCold.addEventListener("change", renderKlorin);
+  renderKlorin();
+
+  function cardinalSv(deg) {
+    const dirs = ["N", "NO", "O", "SO", "S", "SV", "V", "NV"];
+    const norm = ((deg % 360) + 360) % 360;
+    return dirs[Math.round(norm / 45) % 8];
+  }
+  const cmpMag = document.getElementById("cmp-mag");
+  const cmpDec = document.getElementById("cmp-dec");
+  const cmpOut = document.getElementById("cmp-output");
+  function renderCompass() {
+    const mag = (((Number(cmpMag.value) || 0) % 360) + 360) % 360;
+    const dec = Number(cmpDec.value) || 0;
+    const tru = (((mag + dec) % 360) + 360) % 360;
+    const rows = [
+      ["Magnetisk bäring", mag + "° (" + cardinalSv(mag) + ")"],
+      ["Rättvisande bäring", tru + "° (" + cardinalSv(tru) + ") — magnetisk + missvisning"]
+    ];
+    cmpOut.replaceChildren(...rows.map(([k, v]) =>
+      el("div", { class: "kv-row" }, [el("span", { class: "kv-k", text: k }), el("span", { class: "kv-v", text: v })])
+    ));
+  }
+  cmpMag.addEventListener("input", renderCompass);
+  cmpDec.addEventListener("input", renderCompass);
+  renderCompass();
+
+  const morseIn = document.getElementById("morse-in");
+  const morseOut = document.getElementById("morse-out");
+  function toMorse(txt) {
+    return (txt || "SOS")
+      .toUpperCase()
+      .split("")
+      .map((ch) => (ch === " " ? "/" : D.MORSE_MAP[ch] || ""))
+      .filter(Boolean)
+      .join(" ");
+  }
+  function renderMorse() {
+    morseOut.textContent = toMorse(morseIn.value);
+  }
+  morseIn.addEventListener("input", renderMorse);
+  renderMorse();
+
+  document.getElementById("beacon-yes").replaceChildren(...D.BEACON_YES.map((t) => el("li", { text: t })));
+  document.getElementById("beacon-no").replaceChildren(...D.BEACON_NO.map((t) => el("li", { text: t })));
+
+  const phraseLang = document.getElementById("phrase-lang");
+  const phraseTable = document.getElementById("phrase-table");
+  Object.entries(D.PHRASE_LANG_LABELS).forEach(([k, label]) => {
+    phraseLang.appendChild(el("option", { value: k, text: "Svenska ↔ " + label }));
+  });
+  function renderPhrases() {
+    const k = phraseLang.value || "en";
+    renderTable(phraseTable, ["Svenska", D.PHRASE_LANG_LABELS[k] + " (demoparlör)"], D.PHRASES.map((p) => [p.sv, p[k]]));
+  }
+  phraseLang.addEventListener("change", renderPhrases);
+  renderPhrases();
+
+  /* 9. Checklists & 7 Script templates */
+  function renderChecklist(containerId, items) {
+    const box = document.getElementById(containerId);
+    let saved = {};
+    try { saved = JSON.parse(lsGet("overlevnad_v2_checks", "{}")) || {}; } catch (_) { saved = {}; }
+    box.replaceChildren(...items.map((it) => {
+      const cb = el("input", { type: "checkbox" });
+      cb.checked = !!saved[it.id];
+      cb.addEventListener("change", () => {
+        let cur = {};
+        try { cur = JSON.parse(lsGet("overlevnad_v2_checks", "{}")) || {}; } catch (_) {}
+        cur[it.id] = cb.checked;
+        lsSet("overlevnad_v2_checks", JSON.stringify(cur));
+      });
+      return el("label", { class: "check-row" }, [
+        cb,
+        el("span", null, [it.text + " ", makeBadge(it.meta)])
+      ]);
+    }));
+  }
+  renderChecklist("checklist-a", D.CHECKLIST_A);
+  renderChecklist("checklist-b", D.CHECKLIST_B);
+
+  let activeScriptId = D.SCRIPT_TEMPLATES[0].id;
+  let showAllScripts = false;
+  const scriptPills = document.getElementById("script-pills");
+  const scriptPanel = document.getElementById("script-panel");
+  function buildScriptCard(s) {
+    const copyBtn = el("button", { type: "button", class: "btn no-print", text: "📋 Kopiera" });
+    copyBtn.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(s.code).then(() => { copyBtn.textContent = "✅ Kopierad"; setTimeout(() => { copyBtn.textContent = "📋 Kopiera"; }, 1800); }).catch(() => {});
+      }
+    });
+    return el("div", { class: "card", style: "margin-bottom:10px;" }, [
+      el("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;" }, [
+        el("h3", { text: s.title, style: "margin:0;" }),
+        copyBtn
+      ]),
+      el("p", { text: s.note, style: "margin:0 0 8px;font-size:0.86rem;color:var(--ink-muted);" }),
+      el("pre", { class: "code", text: s.code })
+    ]);
+  }
+  function renderScripts() {
+    const btns = D.SCRIPT_TEMPLATES.map((s) =>
+      el("button", {
+        type: "button",
+        class: "pill",
+        "aria-pressed": !showAllScripts && s.id === activeScriptId ? "true" : "false",
+        text: s.short,
+        onclick: () => { showAllScripts = false; activeScriptId = s.id; renderScripts(); }
+      })
+    );
+    btns.push(el("button", {
+      type: "button",
+      class: "pill",
+      "aria-pressed": showAllScripts ? "true" : "false",
+      text: "Visa alla 7",
+      onclick: () => { showAllScripts = !showAllScripts; renderScripts(); }
+    }));
+    scriptPills.replaceChildren(...btns);
+    if (showAllScripts) {
+      scriptPanel.replaceChildren(...D.SCRIPT_TEMPLATES.map(buildScriptCard));
+    } else {
+      const cur = D.SCRIPT_TEMPLATES.find((s) => s.id === activeScriptId) || D.SCRIPT_TEMPLATES[0];
+      scriptPanel.replaceChildren(buildScriptCard(cur));
+    }
+  }
+  renderScripts();
+
+  /* 10. Sources & X-posts */
+  renderTable(
+    document.getElementById("sources-table"),
+    ["Område", "Källa", "Innehåll", "Status"],
+    D.SOURCES_TABLE.map((s) => [s.area, s.src, s.note, { text: s.status, tone: s.tone }])
+  );
+
+  let activeXTheme = "all";
+  const xThemes = ["all", ...Array.from(new Set(D.X_POSTS.map((p) => p.theme)))];
+  const xPills = document.getElementById("x-pills");
+  const xGrid = document.getElementById("x-grid");
+  function renderX() {
+    xPills.replaceChildren(...xThemes.map((t) =>
+      el("button", {
+        type: "button",
+        class: "pill",
+        "aria-pressed": t === activeXTheme ? "true" : "false",
+        text: t === "all" ? "Alla (" + D.X_POSTS.length + ")" : ((D.X_POSTS.find((p) => p.theme === t) || {}).themeLabel || t),
+        onclick: () => { activeXTheme = t; renderX(); }
+      })
+    ));
+    const list = activeXTheme === "all" ? D.X_POSTS : D.X_POSTS.filter((p) => p.theme === activeXTheme);
+    xGrid.replaceChildren(...list.map((p) =>
+      el("div", { class: "card" }, [
+        el("div", { style: "display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;" }, [
+          el("strong", { text: p.handle }),
+          makeBadge(p.theme)
+        ]),
+        el("p", { text: p.summary, style: "margin:0 0 6px;font-size:0.86rem;color:var(--ink-muted);" }),
+        el("div", { style: "font-size:0.78rem;color:var(--ink-muted);" }, [p.dateCet || "", p.url ? " · " : "", p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", text: "Referenslänk" }) : ""])
+      ])
+    ));
+  }
+  renderX();
+})();
+</script>
 </body>
 </html>

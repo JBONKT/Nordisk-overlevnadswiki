@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Startsida — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+<style id="pkg-backbar-style">
+  .pkg-backbar{position:relative;z-index:2147483000;display:flex;align-items:center;gap:10px;box-sizing:border-box;
+    min-height:34px;padding:5px 16px;margin:0;background:#1b2420;color:#e8efe9;border-bottom:1px solid #33413a;
+    font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+  .pkg-backbar a.pkg-backbar-link{display:inline-flex;align-items:center;gap:6px;color:#f2f7f3 !important;text-decoration:none !important;
+    padding:3px 10px;border:1px solid #4b5d53;border-radius:6px;background:#243029;font:inherit;letter-spacing:.01em;white-space:nowrap}
+  .pkg-backbar a.pkg-backbar-link:hover,.pkg-backbar a.pkg-backbar-link:focus-visible{background:#31413a;border-color:#8aa898;outline:2px solid #8aa898;outline-offset:1px}
+  .pkg-backbar .pkg-backbar-part{color:#b7c6bd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:480px){.pkg-backbar{padding:5px 10px}.pkg-backbar .pkg-backbar-part{display:none}}
+  @media print{.pkg-backbar{display:none !important}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <meta name="description" content="Startsida. Överlevnadswiki — Svenskt offline-uppslagsverk för beredskap, överlevnad och självförsörjning. 25 december 2026. Innehåller verifierade svenska…"/>
+  <meta name="theme-color" content="#1f5c48"/>
+  <link rel="manifest" href="../manifest.webmanifest"/>
+</head>
+<body>
+<a class="skip-link" href="#wiki-main">Hoppa till innehåll</a>
+<div class="pkg-backbar" role="navigation" aria-label="Paketnavigering"><a class="pkg-backbar-link" href="../index.html">← Tillbaka till start</a><span class="pkg-backbar-part">Överlevnadswiki (Offline)</span></div>
+
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 23 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search" aria-label="Sök i hela wikin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" aria-label="Sök i wikin" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-listbox" placeholder="Sök i alla 23 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan" aria-label="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan" aria-label="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown"><div id="search-listbox" role="listbox" aria-label="Sökförslag"></div></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#hur-du-laser-och-anvander-den-har-handboken">Hur du läser och använder den här handboken</a></li><li class="toc-item"><a class="toc-link" href="#grundlaggande-prioriteringsordning-och-nordisk-tidsklocka">Grundläggande prioriteringsordning och nordisk tidsklocka</a></li><li class="toc-item"><a class="toc-link" href="#alla-artiklar">Alla 23 artiklar</a></li></ul>
+      <div class="toc-personal no-print" id="toc-personal" role="group" aria-label="Bokmärken och senast läst"></div>
+      <div class="toc-section-label">Alla 23 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="current-article">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="19-bugout-bag.html" class="">19. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="20-bugout-sverige.html" class="">20. Bugout och utrymning i svenska förhållanden</a></li><li><a href="21-svenska-handbocker-offlinebibliotek.html" class="">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</a></li><li><a href="22-resurskartor-oppna-data.html" class="">22. Resurskartor, öppna databaser och lokal kartdata offline</a></li><li><a href="23-kallor.html" class="">23. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main" id="wiki-main">
+      <nav class="wiki-breadcrumbs" aria-label="Brödsmulor"><a href="../index.html">Portal</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Överlevnadswiki</span></nav>
+      
+    <div class="article-kicker">
+      <span class="kicker-pill">✓ 100 % Offline-Wikipedia</span>
+      <span>23 artiklar</span>
+      <span>·</span>
+      <span>33 628 ord</span>
+      <span>·</span>
+      <span>141 verifierade källor</span>
+    </div>
+    <h1 class="article-title">Överlevnad, självförsörjning och samhällsbyggnad efter en total kollaps</h1>
+    <p class="article-subtitle">Välkommen till den nordiska offline-uppslagsboken. Sök direkt över alla 23 artiklar i sökfältet ovan eller välj ett kapitel nedan.</p>
+    <article class="wiki-article" id="wiki-article">
+      
+    <aside class="infobox" aria-label="Faktaruta">
+      <div class="infobox-title">Överlevnadswiki</div>
+      <div class="infobox-sub">Nordisk uppslagsbok · 100 % Offline</div>
+      <table><caption class="visually-hidden">Kapitelfakta</caption>
+        <tr><th>Struktur</th><td>Startsida + 23 fristående artiklar</td></tr>
+        <tr><th>Total textmängd</th><td>33 628 ord (ca 160 min)</td></tr>
+        <tr><th>Verifierade källor</th><td><a href="23-kallor.html">141 unika primär- &amp; fackkällor</a></td></tr>
+        <tr><th>Klimatfokus</th><td>Sverige (SMHI zon 1–8, vinter −10 till −35 °C)</td></tr>
+        <tr><th>Vatten &amp; energi</th><td>3–5 L/dygn akut · 2 100–3 500 kcal/dygn</td></tr>
+        <tr><th>Interaktiva verktyg</th><td>Djurkalkylator, Årshjul, 3 grafer, 4 SVG-ritningar, Nödkort</td></tr>
+        <tr><th>Offline-stöd</th><td>Fungerar direkt via <code>file://</code> utan internet</td></tr>
+        <tr><th>Sammanställd</th><td>25 december 2026</td></tr>
+      </table>
+      <div class="infobox-jumps">
+        <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Djurkalkylator</a>
+        <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+        <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+        <a href="03-vatten-brunnar-sanitet.html#fig-terrang">🗺 Gårdsprofil</a>
+        <a href="23-kallor.html">📚 Källor (141)</a>
+        <a href="vagvisare.html">🧭 Vägvisare</a>
+        <a href="fraga-wikin.html">❓ Fråga wikin</a>
+        <a href="forradsplanerare.html">🥫 Förrådsplanerare</a>
+        <a href="forsta-hjalpen.html">🚑 Första hjälpen &amp; HLR</a>
+        <a href="offlinekarta.html">🗺️ Offlinekarta</a>
+        <a href="hemberedskap-vma.html">📢 Hemberedskap &amp; VMA</a>
+        <a href="radiokort.html">📻 Radiokort</a>
+      </div>
+    </aside>
+    
+      <p><em>Överlevnadswiki — Svenskt offline-uppslagsverk för beredskap, överlevnad och självförsörjning. 25 december 2026. Innehåller verifierade svenska uppgifter, året-runt-djurhållning med svenska lantraser, interaktiva kalkylatorer, grafer och tekniska ritningar.</em></p>
+<hr/>
+<h2 id="hur-du-laser-och-anvander-den-har-handboken">Hur du läser och använder den här handboken</h2>
+<p>Denna handbok är skriven för verklig överlevnad, självförsörjning och långsiktig återuppbyggnad i svenskt och nordiskt klimat om elnät, vatten- och avloppssystem, bränsleleveranser, sjukvård, telekommunikation och livsmedelskedjor slås ut permanent eller under många år. Den behandlar inte fiktiva hot utan de faktiska fysikaliska, biologiska, agrara, tekniska och sociala flaskhalsar som avgör om en familj eller en by klarar första vintern, första femårsperioden och övergången till nästa generation.</p>
+<p>Handboken skiljer konsekvent på tre nivåer av praktisk genomförbarhet:</p>
+<ol><li><strong>Det som fungerar direkt (timme 0–månad 3):</strong> Åtgärder med befintlig utrustning, hemberedskap och enkla verktyg.</li><li><strong>Det som kräver bärgade resurser och samordning (månad 3–år 3):</strong> "Urban mining", omställning av jordbruk, boskap, off-grid-energi och verkstäder.</li><li><strong>Det som fungerar över generationer (år 3–50+):</strong> Kretsloppsjordbruk utan konstgödsel, handverktyg, smide, träkol, kalkbruk, utsädesbevarande, rättsordning och analog kunskapsöverföring.</li></ol>
+<p><strong>Käll- och osäkerhetsmarkeringar:</strong></p>
+<ul><li>Inline-taggar i hakparentes som <code><sup class="fn-ref"><a href="23-kallor.html#src-cdc-vatten" data-ref-tag="CDC-vatten" title="[7] CDC-vatten">[7]</a></sup></code> och <code><sup class="fn-ref"><a href="23-kallor.html#src-jbv-slutlig-2025" data-ref-tag="JBV-slutlig-2025" title="[28] JBV-slutlig-2025">[28]</a></sup></code> hänvisar till verifierade primärkällor i Kapitel 23.</li><li><span class="ep-badge ep-gen">allmän kunskap</span> anger etablerad hantverks-, fysik- eller vardagskunskap som inte bundits till en enskild rapport.</li><li><span class="ep-badge ep-est">uppskattning</span> anger en sammanvägd dimensionering eller praktisk tumregel där exakta fältmätningar varierar stort mellan plats och hushåll.</li><li><span class="ep-badge ep-gen">osäkert</span> markerar områden där empirin är svag eller starkt platsberoende.</li><li><strong>Säkerhetsgräns:</strong> Handboken innehåller inga instruktioner för tillverkning av vapen, ammunition eller sprängämnen.</li></ul>
+<hr/>
+<h2 id="grundlaggande-prioriteringsordning-och-nordisk-tidsklocka">Grundläggande prioriteringsordning och nordisk tidsklocka</h2>
+<p>I akuta lägen används ofta den klassiska <em>treregeln</em> <span class="ep-badge ep-gen">allmän kunskap</span>: cirka 3 minuter utan syre, 3 timmar utan skydd i hård kyla/blåst, 3 dygn utan vatten och 3 veckor utan mat. I svenskt klimat mellan oktober och april är dock <strong>kyla, väta och kolmonoxid</strong> ofta mer omedelbart dödliga än både törst och hunger.</p>
+<div class="table-wrap"><table class="wiki-table"><caption class="visually-hidden">Grundläggande prioriteringsordning och nordisk tidsklocka</caption><thead><tr><th>Tidshorisont</th><th>Primär dödsorsak om man misslyckas</th><th>Högsta prioritet</th></tr></thead><tbody><tr><td><strong>Minuter–timmar</strong></td><td>Stora blödningar, luftvägsstopp, kyla/blåst, bränder, kemikalie-/strålningsmoln</td><td>Stoppa blödning, ta skydd inomhus, bedöm vindriktning och lokala faror</td></tr><tr><td><strong>Timmar–dygn 3</strong></td><td>Hypotermi, uttorkning, kolmonoxid från nöduppvärmning, förorenat vatten</td><td>Tappa upp vatten innan trycket faller, isolera ett varmt rum, säkra ventilation och släckutrustning</td></tr><tr><td><strong>Dygn 3–30</strong></td><td>Diarrésjukdomar (bristande sanitet), sårinfektioner, bränsle-/matbrist, konflikter</td><td>Gräv latrin korrekt, koka/desinficera allt dricksvatten, organisera grannskap och vakthållning</td></tr><tr><td><strong>Månad 1–12</strong></td><td>Vinterkyla, skördemisslyckande, bristsjukdomar (C/D-vitamin, jod), tandinfektioner</td><td>Vedförsörjning för nästa vinter, utsäde, jordkällare, bärgning av nyckelresurser, läkemedelsinventering</td></tr><tr><td><strong>År 1–5</strong></td><td>Slut på bränsle/reservdelar/batterier, djurfoderbrist, jordutarmning, gruppsplittring</td><td>Kretsloppsodling, vinterfoderareal, smide/hantverk, lokal vattenförsörjning utan el, skrivna regler</td></tr><tr><td><strong>År 5–50+</strong></td><td>Kunskapsförlust, barnsängs-/infektionsdödlighet, utslitna verktyg, inre maktkamper</td><td>Lärlingskap, dubbla analoga bibliotek, förlossnings- och hygienrutiner, institutioner (Ostrom)</td></tr></tbody></table></div>
+<hr/>
+      
+      <div id="wiki-personal-home" class="wiki-personal-home no-print" aria-label="Bokmärken och senast läst"></div>
+      <div class="ep-legend" role="note" aria-label="Förklaring av käll- och faktamärkningar">
+        <strong>Käll- och faktamärkningar i wikin:</strong>
+        <span class="ep-badge ep-verified">Verifierad</span> Bekräftad primär- eller myndighetskälla ·
+        <span class="ep-badge ep-uncertain">Osäker</span> Kräver lokal kontroll eller har osäkerhetsintervall ·
+        <span class="ep-badge ep-unverified">Ej verifierad</span> Ej bekräftad mot primärkälla ·
+        <span class="ep-badge ep-est">uppskattning</span> Praktiskt riktvärde ·
+        <span class="ep-badge ep-gen">allmän kunskap</span> Etablerad fackkunskap
+      </div>
+      <h2 id="alla-artiklar">Uppslagsverkets 23 artiklar</h2>
+      <div class="portal-grid">
+        <a class="chapter-card" href="01-forsta-72-timmarna.html"><div class="cc-top"><span class="cc-num">Kapitel 01</span><span class="cc-words">~1 159 ord</span></div><div class="cc-title">1. Första 72 timmarna</div><div class="cc-desc">Omedelbar överlevnad, beslutsmatris stanna/evakuera, vinter- vs sommarprioritering.</div><div class="cc-tags"><span class="cc-tag">Checklista</span><span class="cc-tag">Beslutsmatris</span></div></a><a class="chapter-card" href="02-skydd-boende-vinter.html"><div class="cc-top"><span class="cc-num">Kapitel 02</span><span class="cc-words">~1 420 ord</span></div><div class="cc-title">2. Skydd, boende &amp; vinter</div><div class="cc-desc">Hypotermi, klädsel, varmzon-teknik, SMHI:s klimatzoner och långsiktig boplats.</div><div class="cc-tags"><span class="cc-tag">SMHI-zoner</span></div></a><a class="chapter-card" href="03-vatten-brunnar-sanitet.html"><div class="cc-top"><span class="cc-num">Kapitel 03</span><span class="cc-words">~2 079 ord</span></div><div class="cc-title">3. Vatten, brunnar &amp; sanitet</div><div class="cc-desc">Brunnar, sughöjd (7–8 m), tjäle, svensk Klorin (3–5 %), biosandfilter och latriner.</div><div class="cc-tags"><span class="cc-tag">SVG: Gårdsprofil</span><span class="cc-tag">SVG: Biosandfilter</span></div></a><a class="chapter-card" href="04-nordisk-kost-lagring.html"><div class="cc-top"><span class="cc-num">Kapitel 04</span><span class="cc-words">~1 184 ord</span></div><div class="cc-title">4. Nordisk kost &amp; lagring</div><div class="cc-desc">Kaloribudget, svensk salt-/jodförsörjning, D-/C-vitamin vintertid, torrvaror och jordkällare.</div><div class="cc-tags"><span class="cc-tag">SVG: Jordkällare</span></div></a><a class="chapter-card" href="05-odling-jordbruk-utsade.html"><div class="cc-top"><span class="cc-num">Kapitel 05</span><span class="cc-words">~1 328 ord</span></div><div class="cc-title">5. Odling, jordbruk &amp; utsäde</div><div class="cc-desc">Slutliga 2025-skördar (konv./eko), 6- och 4-årig växtföljd, bladmögel och fröodling.</div><div class="cc-tags"><span class="cc-tag">Växtföljd</span><span class="cc-tag">Frötabell</span></div></a><a class="chapter-card" href="06-boskap-fiske-jakt-konservering.html"><div class="cc-top"><span class="cc-num">Kapitel 06</span><span class="cc-words">~5 119 ord</span></div><div class="cc-title">6. Boskap, fiske, jakt &amp; konservering</div><div class="cc-desc">Svenska lantraser, exakt djurantal (1/4/10–15 pers), vinterhö, trikiner +68 °C och botulism.</div><div class="cc-tags"><span class="cc-tag">Interaktiv kalkylator</span></div></a><a class="chapter-card" href="07-akutmedicin-sarvard-psykisk-halsa.html"><div class="cc-top"><span class="cc-num">Kapitel 07</span><span class="cc-words">~1 499 ord</span></div><div class="cc-title">7. Akutmedicin &amp; psykisk uthållighet</div><div class="cc-desc">C-ABCDE, sårvård, sepsis, stelkramp, WHO ORS (245 mOsm/L), PFA Se–Lyssna–Länka.</div><div class="cc-tags"><span class="cc-tag">WHO ORS-formel</span></div></a><a class="chapter-card" href="08-tandvard-forlossning-lakemedel-hygien.html"><div class="cc-top"><span class="cc-num">Kapitel 08</span><span class="cc-words">~1 416 ord</span></div><div class="cc-title">8. Tandvård, förlossning &amp; läkemedel</div><div class="cc-desc">Tandabscesser, förlossning (Hesperian), Cochrane insulin, FDA SLEP, glasögon och tvål.</div><div class="cc-tags"><span class="cc-tag">Cochrane insulin</span></div></a><a class="chapter-card" href="09-energi-ved-solceller-batterier.html"><div class="cc-top"><span class="cc-num">Kapitel 09</span><span class="cc-words">~1 742 ord</span></div><div class="cc-title">9. Energi: ved, sol &amp; batterier</div><div class="cc-desc">Vedslag (kWh/m³t), kakelugn/massugn, NREL solceller, LiFePO4 &lt;0 °C-förbud och vattenkraft.</div><div class="cc-tags"><span class="cc-tag">Interaktiv vedgraf</span><span class="cc-tag">Graf: Solel &amp; batteri</span></div></a><a class="chapter-card" href="10-bransle-gengas-etanol-biodiesel.html"><div class="cc-top"><span class="cc-num">Kapitel 10</span><span class="cc-words">~1 265 ord</span></div><div class="cc-title">10. Bränsle, gengas &amp; kolning</div><div class="cc-desc">Diesel B7 vs B0/HVO100, E10/alkylat/gasol, gengas i praktiken, etanol, biodiesel och träkol.</div><div class="cc-tags"><span class="cc-tag">Graf: Bränslelagring</span><span class="cc-tag">SVG: Gengas</span></div></a><a class="chapter-card" href="11-brandskydd-seveso-karnkraft.html"><div class="cc-top"><span class="cc-num">Kapitel 11</span><span class="cc-words">~792 ord</span></div><div class="cc-title">11. Brandskydd, Seveso &amp; kärnkraft</div><div class="cc-desc">Brandsläckning utan vattenledningsnät, soteld, Seveso-anläggningar och SSM strålskydd.</div><div class="cc-tags"><span class="cc-tag">SSM-råd</span></div></a><a class="chapter-card" href="12-hantverk-smide-urban-mining.html"><div class="cc-top"><span class="cc-num">Kapitel 12</span><span class="cc-words">~1 397 ord</span></div><div class="cc-title">12. Hantverk, smide &amp; urban mining</div><div class="cc-desc">Vad som måste bärgas år 0–3, smide/härdning, timring, garvning, ull, lin och kalkbruk.</div><div class="cc-tags"><span class="cc-tag">Urban mining</span></div></a><a class="chapter-card" href="13-kommunikation-navigation.html"><div class="cc-top"><span class="cc-num">Kapitel 13</span><span class="cc-words">~997 ord</span></div><div class="cc-title">13. Kommunikation &amp; navigation</div><div class="cc-desc">PMR446, jaktradio, CB, Meshtastic 868 MHz, HF NVIS-kortvåg, kartor och missvisning.</div><div class="cc-tags"><span class="cc-tag">Radiojämförelse</span></div></a><a class="chapter-card" href="14-transporter-logistik.html"><div class="cc-top"><span class="cc-num">Kapitel 14</span><span class="cc-words">~458 ord</span></div><div class="cc-title">14. Nordiska transporter &amp; logistik</div><div class="cc-desc">Cyklar utan reservdelsbutik, vintertransporter, kälkar, dragkärror, båtar och arbetshästar.</div><div class="cc-tags"><span class="cc-tag">Vinterlogistik</span></div></a><a class="chapter-card" href="15-sakerhet-vakt-begravning.html"><div class="cc-top"><span class="cc-num">Kapitel 15</span><span class="cc-words">~585 ord</span></div><div class="cc-title">15. Säkerhet, vakt &amp; begravning</div><div class="cc-desc">Skiktat skydd, vaktschema utan utbrändhet, besökarprotokoll och smittsäker begravning.</div><div class="cc-tags"><span class="cc-tag">Vaktschema</span></div></a><a class="chapter-card" href="16-samhallsbyggnad-styre-ekonomi.html"><div class="cc-top"><span class="cc-num">Kapitel 16</span><span class="cc-words">~1 170 ord</span></div><div class="cc-title">16. Samhällsbyggnad, styre &amp; ekonomi</div><div class="cc-desc">Ostroms 8 principer, rättskipning, bokförd byteshandel, samhällsmodell 15–50 pers och arkiv.</div><div class="cc-tags"><span class="cc-tag">Ostroms 8 principer</span></div></a><a class="chapter-card" href="17-arshjul-fasplan-checklistor.html"><div class="cc-top"><span class="cc-num">Kapitel 17</span><span class="cc-words">~1 344 ord</span></div><div class="cc-title">17. Svenskt årshjul, fasplan &amp; checklistor</div><div class="cc-desc">12-månaders nordiskt årshjul med arbetstoppar, fasplan timme 0 till gen 3 och checklistor.</div><div class="cc-tags"><span class="cc-tag">Interaktivt årshjul</span><span class="cc-tag">Checklistor</span></div></a><a class="chapter-card" href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html"><div class="cc-top"><span class="cc-num">Kapitel 18</span><span class="cc-words">~1 550 ord</span></div><div class="cc-title">18. Lagerlistor, dödsfällor &amp; nödkort</div><div class="cc-desc">Skalade baslager (1/10/50 pers), tryckt bibliotek, topp 15 dödsfällor och utskriftsvänligt nödkort.</div><div class="cc-tags"><span class="cc-tag">Utskriftsvänligt nödkort</span></div></a><a class="chapter-card" href="19-bugout-bag.html"><div class="cc-top"><span class="cc-num">Kapitel 19</span><span class="cc-words">~763 ord</span></div><div class="cc-title">19. Nödryggsäck (Bug-Out Bag)</div><div class="cc-desc">Interaktiv packningskonfigurator för säsong, tid och färdsätt, viktmätare, vad som inte ska packas och packningsprinciper.</div><div class="cc-tags"><span class="cc-tag">Packningsverktyg</span><span class="cc-tag">Viktmätare</span></div></a><a class="chapter-card" href="20-bugout-sverige.html"><div class="cc-top"><span class="cc-num">Kapitel 20</span><span class="cc-words">~902 ord</span></div><div class="cc-title">20. Bugout och utrymning i svenska förhållanden</div><div class="cc-desc">Stanna hemma kontra lämna, familjeplan och mötesplatser, fordon kontra till fots eller cykel, husdjur, allemansrätt och nödbivack.</div><div class="cc-tags"><span class="cc-tag">Familjeplan</span><span class="cc-tag">Allemansrätt</span></div></a><a class="chapter-card" href="21-svenska-handbocker-offlinebibliotek.html"><div class="cc-top"><span class="cc-num">Kapitel 21</span><span class="cc-words">~713 ord</span></div><div class="cc-title">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</div><div class="cc-desc">Fritt nedladdningsbara svenska myndighetspublikationer, svenska referensböcker på papper och mappstruktur för ett lagligt 3-2-1 offline-bibliotek.</div><div class="cc-tags"><span class="cc-tag">Myndighets-PDF</span><span class="cc-tag">3-2-1-bibliotek</span></div></a><a class="chapter-card" href="22-resurskartor-oppna-data.html"><div class="cc-top"><span class="cc-num">Kapitel 22</span><span class="cc-words">~708 ord</span></div><div class="cc-title">22. Resurskartor, öppna databaser och lokal kartdata offline</div><div class="cc-desc">Öppna datakällor i Sverige, kommunala nödvattenplaner, färdiga Overpass-frågor och offline-arbetsflöde en gång per halvår.</div><div class="cc-tags"><span class="cc-tag">Öppna data</span><span class="cc-tag">Overpass</span></div></a><a class="chapter-card" href="23-kallor.html"><div class="cc-top"><span class="cc-num">Kapitel 23</span><span class="cc-words">~1 525 ord</span></div><div class="cc-title">23. Källor (verifierad källförteckning)</div><div class="cc-desc">Samtliga dedublicerade primär- och fackkällor från båda handböckerna med snabbfilter.</div><div class="cc-tags"><span class="cc-tag">141 källor</span></div></a>
+      </div>
+    </article>
+    
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script defer src="assets/sources.js"></script>
+  <script defer src="assets/wiki.js"></script>
+</body>
+</html>

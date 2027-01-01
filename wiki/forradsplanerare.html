@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Förrådsplanerare för mat och vatten — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+<style id="pkg-backbar-style">
+  .pkg-backbar{position:relative;z-index:2147483000;display:flex;align-items:center;gap:10px;box-sizing:border-box;
+    min-height:34px;padding:5px 16px;margin:0;background:#1b2420;color:#e8efe9;border-bottom:1px solid #33413a;
+    font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+  .pkg-backbar a.pkg-backbar-link{display:inline-flex;align-items:center;gap:6px;color:#f2f7f3 !important;text-decoration:none !important;
+    padding:3px 10px;border:1px solid #4b5d53;border-radius:6px;background:#243029;font:inherit;letter-spacing:.01em;white-space:nowrap}
+  .pkg-backbar a.pkg-backbar-link:hover,.pkg-backbar a.pkg-backbar-link:focus-visible{background:#31413a;border-color:#8aa898;outline:2px solid #8aa898;outline-offset:1px}
+  .pkg-backbar .pkg-backbar-part{color:#b7c6bd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:480px){.pkg-backbar{padding:5px 10px}.pkg-backbar .pkg-backbar-part{display:none}}
+  @media print{.pkg-backbar{display:none !important}}
+</style>
+  <link rel="stylesheet" href="assets/verktyg-v4.css"/>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <meta name="description" content="Förrådsplanerare för mat och vatten. Riktvärden: 3–5 L vatten/person/dygn för minst en vecka (Krisinformation.se); överlevnadsminimum 2,5–3 L eller 7,5–15 L…"/>
+  <meta name="theme-color" content="#1f5c48"/>
+  <link rel="manifest" href="../manifest.webmanifest"/>
+</head>
+<body>
+<a class="skip-link" href="#wiki-main">Hoppa till innehåll</a>
+<div class="pkg-backbar" role="navigation" aria-label="Paketnavigering"><a class="pkg-backbar-link" href="../index.html">← Tillbaka till start</a><span class="pkg-backbar-part">Överlevnadswiki (Offline)</span></div>
+
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 23 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search" aria-label="Sök i hela wikin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" aria-label="Sök i wikin" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-listbox" placeholder="Sök i alla 23 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan" aria-label="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan" aria-label="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown"><div id="search-listbox" role="listbox" aria-label="Sökförslag"></div></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#hushall">Hushåll & mål</a></li><li class="toc-item"><a class="toc-link" href="#forrad">Befintligt förråd</a></li><li class="toc-item"><a class="toc-link" href="#prioritet">Ät först & inköpslista</a></li><li class="toc-item"><a class="toc-link" href="#kyltimer">Kylskåpstimer vid strömavbrott</a></li><li class="toc-item"><a class="toc-link" href="#kallor">Källor & begränsningar</a></li></ul>
+      <div class="toc-personal no-print" id="toc-personal" role="group" aria-label="Bokmärken och senast läst"></div>
+      <div class="toc-section-label">Alla 23 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="19-bugout-bag.html" class="">19. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="20-bugout-sverige.html" class="">20. Bugout och utrymning i svenska förhållanden</a></li><li><a href="21-svenska-handbocker-offlinebibliotek.html" class="">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</a></li><li><a href="22-resurskartor-oppna-data.html" class="">22. Resurskartor, öppna databaser och lokal kartdata offline</a></li><li><a href="23-kallor.html" class="">23. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main" id="wiki-main">
+      <nav class="wiki-breadcrumbs" aria-label="Brödsmulor"><a href="../index.html">Portal</a><span class="bc-sep" aria-hidden="true">›</span><a href="index.html">Överlevnadswiki</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Förrådsplanerare för mat och vatten</span></nav>
+
+    <div class="article-kicker">
+      <span class="kicker-pill">Verktyg v4</span>
+      <span>Mat, kalorier &amp; vatten</span>
+      <span>·</span>
+      <span>100 % offline</span>
+    </div>
+    <h1 class="article-title">Förrådsplanerare för mat och vatten</h1>
+    <p class="article-subtitle">Räkna ut hur många dygn hushållets mat och vatten räcker, vad som behöver kompletteras och i vilken ordning varor bör användas. Data kan sparas i webbläsaren och exporteras som JSON eller CSV.</p>
+        <div class="article-tools-bar no-print" role="toolbar" aria-label="Sidverktyg"><button type="button" class="art-tool-btn" id="btn-bookmark" aria-pressed="false">☆ Bokmärk</button><button type="button" class="art-tool-btn" id="btn-print-chapter">🖨 Skriv ut sida</button></div>
+    <article class="wiki-article v4-tool" id="fp-app">
+      <div class="v4-banner v4-warn">
+        <strong>Viktigt om energibehov:</strong> Kaloribehovet är ungefärligt. Ta särskild hänsyn till spädbarn, allergier, sjukdomar och specialkost. För husdjur (hund/katt) anger du eget vatten- och foderbehov.
+      </div>
+
+      <h2 id="hushall">1. Hushåll och mål</h2>
+      <div class="v4-card">
+        <div class="v4-form-row">
+          <div class="v4-field"><label for="fp-adults">Antal vuxna</label><input type="number" id="fp-adults" min="0" step="1" value="2"/></div>
+          <div class="v4-field"><label for="fp-adult-kcal">Vuxen kcal/dygn (1 800–2 800)</label><input type="number" id="fp-adult-kcal" min="0" step="50" value="2200"/></div>
+          <div class="v4-field"><label for="fp-children">Antal barn/unga</label><input type="number" id="fp-children" min="0" step="1" value="0"/></div>
+          <div class="v4-field"><label for="fp-child-kcal">Barn kcal/dygn (1 100–3 000)</label><input type="number" id="fp-child-kcal" min="0" step="50" value="1700"/></div>
+        </div>
+        <div class="v4-form-row">
+          <div class="v4-field"><label for="fp-days">Mål (antal dygn, minst 7)</label><input type="number" id="fp-days" min="1" step="1" value="7"/></div>
+          <div class="v4-field"><label for="fp-water-pp">Vatten L/person/dygn (3–5 L)</label><input type="number" id="fp-water-pp" min="0.5" step="0.5" value="4"/></div>
+          <div class="v4-field"><label for="fp-water-have">Vatten i förråd (liter)</label><input type="number" id="fp-water-have" min="0" step="1" value="28"/></div>
+        </div>
+        <div class="v4-form-row">
+          <div class="v4-field"><label for="fp-pets">Husdjur (antal)</label><input type="number" id="fp-pets" min="0" step="1" value="0"/></div>
+          <div class="v4-field"><label for="fp-pet-water">Husdjur vatten (L/dygn totalt)</label><input type="number" id="fp-pet-water" min="0" step="0.5" value="0"/></div>
+          <div class="v4-field"><label for="fp-pet-food">Husdjursfoder i förråd (dygn)</label><input type="number" id="fp-pet-food" min="0" step="1" value="0"/></div>
+        </div>
+        <p class="v4-status">Riktvärden: 3–5 L vatten/person/dygn för minst en vecka (Krisinformation.se); överlevnadsminimum 2,5–3 L eller 7,5–15 L inkl. hygien och matlagning (<a href="03-vatten-brunnar-sanitet.html#3-1-mangdbehov-och-prioritering">kapitel 3.1</a>). Energi: vuxen 1 800–2 800 kcal/dag, barn/unga 1 100–3 000 kcal/dag (Livsmedelsverket); vid tungt manuellt arbete 3 000–4 200 kcal/dygn (<a href="04-nordisk-kost-lagring.html#4-1-kaloribudget-per-arstid-och-arbetsbelastning">kapitel 4.1</a>).</p>
+      </div>
+
+      <div class="v4-kpi-row" id="fp-kpis" aria-live="polite"></div>
+
+      <h2 id="forrad">2. Befintligt matförråd</h2>
+      <div class="v4-card no-print">
+        <div class="v4-form-row">
+          <div class="v4-field">
+            <label for="fp-preset">Välj basvara belagd i kapitel 5.1 (valfritt)</label>
+            <select id="fp-preset"></select>
+          </div>
+          <button type="button" class="v4-btn" id="fp-fill-preset">Fyll i värden</button>
+        </div>
+        <div class="v4-form-row">
+          <div class="v4-field"><label for="fp-item-name">Livsmedel</label><input type="text" id="fp-item-name" placeholder="t.ex. Havregryn eller egen vara"/></div>
+          <div class="v4-field"><label for="fp-item-kg">Mängd (kg)</label><input type="number" id="fp-item-kg" min="0" step="0.1" placeholder="1"/></div>
+          <div class="v4-field"><label for="fp-item-kcal">Energi (kcal per 100 g, läs på förpackning)</label><input type="number" id="fp-item-kcal" min="0" step="10" placeholder="370"/></div>
+          <div class="v4-field">
+            <label for="fp-item-cat">Ordning</label>
+            <select id="fp-item-cat">
+              <option value="kyl">1. Kyl-/färskvara (ät först)</option>
+              <option value="kort">2. Kort hållbarhet / rotfrukt</option>
+              <option value="torr" selected>3. Torrvara / konserv / olja</option>
+            </select>
+          </div>
+          <div class="v4-field"><label for="fp-item-date">Bäst före (valfritt)</label><input type="date" id="fp-item-date"/></div>
+        </div>
+        <div class="v4-actions">
+          <button type="button" class="v4-btn v4-btn-primary" id="fp-add-item">Lägg till vara</button>
+          <button type="button" class="v4-btn" id="fp-export-json">Exportera JSON</button>
+          <button type="button" class="v4-btn" id="fp-export-csv">Exportera CSV</button>
+          <label class="v4-file-label">Importera JSON<input type="file" id="fp-import-json" accept=".json,application/json"/></label>
+          <button type="button" class="v4-btn" id="fp-print">Skriv ut</button>
+        </div>
+        <p class="v4-status" id="fp-io-status" aria-live="polite"></p>
+      </div>
+
+      <div class="v4-table-wrap">
+        <table class="v4-table"><caption class="visually-hidden">2. Befintligt matförråd</caption>
+          <thead><tr><th>Livsmedel</th><th>Ordning</th><th>Mängd</th><th>Energi</th><th>Bäst före</th><th class="no-print">Åtgärd</th></tr></thead>
+          <tbody id="fp-items-body"></tbody>
+        </table>
+      </div>
+
+      <h2 id="prioritet">3. Använd först och kompletteringslista</h2>
+      <div class="v4-grid-2">
+        <div class="v4-card">
+          <h3>Komplettering / inköpslista</h3>
+          <div id="fp-shop"></div>
+        </div>
+        <div class="v4-card">
+          <h3>Använd i denna ordning</h3>
+          <div id="fp-priority"></div>
+        </div>
+      </div>
+
+      <h2 id="kyltimer">4. Kylskåpstimer vid strömavbrott</h2>
+      <div class="v4-card">
+        <div class="v4-actions no-print">
+          <button type="button" class="v4-btn v4-btn-primary" id="fp-outage-start">Starta timer nu</button>
+          <button type="button" class="v4-btn" id="fp-outage-clear">Nollställ timer</button>
+        </div>
+        <div id="fp-outage-status" aria-live="polite"></div>
+      </div>
+
+      <h2 id="kallor">Källor och avgränsning</h2>
+      <div class="v4-sources">
+        <ul>
+          <li><strong>Krisinformation.se (Hemberedskap):</strong> Hushåll bör klara minst en vecka utan el, vatten eller inköp; 3–5 liter vatten per person och dygn.</li>
+          <li><strong>Livsmedelsverket (Matförråd &amp; strömavbrott):</strong> Vuxen med låg–medelhög aktivitet ca 1 800–2 800 kcal/dag; barn och unga 1 100–3 000 kcal/dag. Vid elavbrott: notera starttid och håll kylen stängd; bedömningen beror på tid och starttemperatur.</li>
+          <li><strong>Överlevnadswikin:</strong> <a href="01-forsta-72-timmarna.html#1-1-det-som-fungerar-direkt-med-befintlig-utrustning">Kapitel 1.1</a> (full frys håller kylan 24–48 timmar), <a href="03-vatten-brunnar-sanitet.html#3-1-mangdbehov-och-prioritering">kapitel 3.1</a> (Sphere-standard och vattenbehov för gårdens djur), <a href="04-nordisk-kost-lagring.html#4-1-kaloribudget-per-arstid-och-arbetsbelastning">kapitel 4.1</a> (energibehov per aktivitetsnivå) och <a href="05-odling-jordbruk-utsade.html#5-1-svenska-skordenivaer-2025-konventionellt-kontra-ekologis">kapitel 5.1</a> (energiinnehåll för de 7 inbyggda basvarorna). För övriga livsmedel anges kcal/100 g från förpackningen.</li>
+        </ul>
+      </div>
+    </article>
+    <nav class="article-pager" aria-label="Fler verktyg">
+      <a class="pager-link" href="vagvisare.html"><span class="pager-dir">← Tillbaka</span><span class="pager-title">Vägvisare</span></a>
+      <a class="pager-link pager-next" href="forsta-hjalpen.html"><span class="pager-dir">Nästa verktyg →</span><span class="pager-title">Första hjälpen &amp; HLR</span></a>
+    </nav>
+    
+  </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script defer src="assets/sources.js"></script>
+  <script defer src="assets/wiki.js"></script>
+  <script defer src="assets/forradsplanerare.js"></script>
+
+</body>
+</html>

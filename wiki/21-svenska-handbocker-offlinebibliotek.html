@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>21. Svenska överlevnadshandböcker och lagligt offline-bibliotek — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+<style id="pkg-backbar-style">
+  .pkg-backbar{position:relative;z-index:2147483000;display:flex;align-items:center;gap:10px;box-sizing:border-box;
+    min-height:34px;padding:5px 16px;margin:0;background:#1b2420;color:#e8efe9;border-bottom:1px solid #33413a;
+    font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+  .pkg-backbar a.pkg-backbar-link{display:inline-flex;align-items:center;gap:6px;color:#f2f7f3 !important;text-decoration:none !important;
+    padding:3px 10px;border:1px solid #4b5d53;border-radius:6px;background:#243029;font:inherit;letter-spacing:.01em;white-space:nowrap}
+  .pkg-backbar a.pkg-backbar-link:hover,.pkg-backbar a.pkg-backbar-link:focus-visible{background:#31413a;border-color:#8aa898;outline:2px solid #8aa898;outline-offset:1px}
+  .pkg-backbar .pkg-backbar-part{color:#b7c6bd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:480px){.pkg-backbar{padding:5px 10px}.pkg-backbar .pkg-backbar-part{display:none}}
+  @media print{.pkg-backbar{display:none !important}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <meta name="description" content="21. Svenska överlevnadshandböcker och lagligt offline-bibliotek. Dessa publikationer ges ut av svenska myndigheter och kan laddas ned kostnadsfritt för eget…"/>
+  <meta name="theme-color" content="#1f5c48"/>
+  <link rel="manifest" href="../manifest.webmanifest"/>
+</head>
+<body>
+<a class="skip-link" href="#wiki-main">Hoppa till innehåll</a>
+<div class="pkg-backbar" role="navigation" aria-label="Paketnavigering"><a class="pkg-backbar-link" href="../index.html">← Tillbaka till start</a><span class="pkg-backbar-part">Överlevnadswiki (Offline)</span></div>
+
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 23 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search" aria-label="Sök i hela wikin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" aria-label="Sök i wikin" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-listbox" placeholder="Sök i alla 23 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan" aria-label="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan" aria-label="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown"><div id="search-listbox" role="listbox" aria-label="Sökförslag"></div></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#21-1-fritt-nedladdningsbara-svenska-myndighetspublikatione">21.1 Fritt nedladdningsbara svenska myndighetspublikationer (PDF för offline-arkiv)</a></li><li class="toc-item"><a class="toc-link" href="#21-2-frivilliga-forsvarsorganisationer-och-historiska-bros">21.2 Frivilliga försvarsorganisationer och historiska broschyrer</a></li><li class="toc-item"><a class="toc-link" href="#21-3-svenska-referensbocker-att-aga-pa-papper-kopebocker">21.3 Svenska referensböcker att äga på papper (köpeböcker)</a></li><li class="toc-item"><a class="toc-link" href="#21-4-sa-bygger-du-ett-lagligt-3-2-1-offline-bibliotek">21.4 Så bygger du ett lagligt 3-2-1 offline-bibliotek</a></li><li class="toc-item"><a class="toc-link" href="#kallor-kapitel-21">Källor</a></li></ul>
+      <div class="toc-personal no-print" id="toc-personal" role="group" aria-label="Bokmärken och senast läst"></div>
+      <div class="toc-section-label">Alla 23 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="19-bugout-bag.html" class="">19. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="20-bugout-sverige.html" class="">20. Bugout och utrymning i svenska förhållanden</a></li><li><a href="21-svenska-handbocker-offlinebibliotek.html" class="current-article">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</a></li><li><a href="22-resurskartor-oppna-data.html" class="">22. Resurskartor, öppna databaser och lokal kartdata offline</a></li><li><a href="23-kallor.html" class="">23. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main" id="wiki-main">
+      <nav class="wiki-breadcrumbs" aria-label="Brödsmulor"><a href="../index.html">Portal</a><span class="bc-sep" aria-hidden="true">›</span><a href="index.html">Överlevnadswiki</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">21. Svenska överlevnadshandböcker och lagligt offline-b…</span></nav>
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 21 / 23</span>
+          <span>~713 ord</span>
+          <span>·</span>
+          <span>ca 3 min läsning</span>
+        </div>
+        <h1 class="article-title">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</h1>
+        <p class="article-subtitle">Svenska överlevnadshandböcker och lagligt offline-bibliotek</p>
+        <div class="article-tools-bar no-print" role="toolbar" aria-label="Sidverktyg"><button type="button" class="art-tool-btn" id="btn-bookmark" aria-pressed="false">☆ Bokmärk</button><button type="button" class="art-tool-btn" id="btn-print-chapter">🖨 Skriv ut kapitel</button></div>
+        <article class="wiki-article" id="wiki-article">
+          <div class="callout info" role="note"><strong>Relaterat offlineverktyg (v4):</strong> <a href="forradsplanerare.html">Förrådsplanerare</a> · <a href="forsta-hjalpen.html">Första hjälpen &amp; HLR</a> · <a href="offlinekarta.html">Offlinekarta</a> · <a href="hemberedskap-vma.html">Hemberedskap &amp; VMA</a> · <a href="radiokort.html">Radiokort</a></div>
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 21 av 23</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table><caption class="visually-hidden">Kapitelfakta</caption>
+            <tr><th>Omfattning</th><td>~713 ord (ca 3 min)</td></tr>
+            <tr><th>Avsnitt</th><td>5 underrubriker</td></tr>
+            <tr><th>Källregister</th><td><a href="23-kallor.html">141 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        <blockquote><strong>Sammanfattning:</strong> Ett starkt svenskt beredskapsbibliotek kombinerar fritt nedladdningsbara svenska myndighetspublikationer (som du lagligt kan spara som PDF på dator, mobil och USB) med ett urval tryckta svenska referensböcker på papper. Det här kapitlet bygger ut kapitel 18.2 med fokus på svenska källor.</blockquote>
+<h2 id="21-1-fritt-nedladdningsbara-svenska-myndighetspublikatione"><span id="22-1-fritt-nedladdningsbara-svenska-myndighetspublikatione" class="legacy-anchor" aria-hidden="true"></span>21.1 Fritt nedladdningsbara svenska myndighetspublikationer (PDF för offline-arkiv)</h2>
+<p>Dessa publikationer ges ut av svenska myndigheter och kan laddas ned kostnadsfritt för eget offline-bibliotek:</p>
+<div class="table-wrap"><table class="wiki-table"><caption class="visually-hidden">21.1 Fritt nedladdningsbara svenska myndighetspublikationer (PDF för offline-arkiv)</caption><thead><tr><th>Publikation</th><th>Utgivare</th><th>År / Status</th><th>Vad den täcker</th><th>Länk</th></tr></thead><tbody><tr><td><em>Om krisen eller kriget kommer</em></td><td>Myndigheten för civilt försvar (MCF, f.d. MSB)</td><td>2024 (fortsatt gällande efter namnbytet till MCF)</td><td>Grundläggande hemberedskap, vatten, mat, värme, kommunikation, skyddsrum, VMA och höjd beredskap. Finns på svenska och flera språk.</td><td><a href="https://www.mcf.se/sv/rad-till-privatpersoner/broschyren-om-krisen-eller-kriget-kommer/ladda-ner-broschyren-om-krisen-eller-kriget-kommer/" target="_blank" rel="noopener">MCF – Ladda ner broschyren</a></td></tr><tr><td><em>Beredskap för företag: Om krisen eller kriget kommer</em></td><td>MCF</td><td>2025–2026</td><td>Kontinuitetsplanering och krisberedskap för mindre verksamheter.</td><td><a href="https://www.mcf.se/sv/publikationer/beredskap-for-foretag--om-krisen-eller-kriget-kommer/" target="_blank" rel="noopener">MCF – Beredskap för företag</a></td></tr><tr><td><em>Svensk Soldat 2023</em></td><td>Försvarsmakten</td><td>2023 (PDF 18,65 MB)</td><td>Modern efterföljare till <em>Soldaten i fält (SoldF)</em>: fältliv, hygien, kyla, orientering, sjukvård och uppträdande i fält.</td><td><a href="https://www.forsvarsmakten.se/globalassets/02-om-forsvarsmakten/myndighetsinformation/dokument/publikationer/sv-sold-2023.pdf" target="_blank" rel="noopener">Försvarsmakten – sv-sold-2023.pdf</a></td></tr><tr><td><em>Handbok Vintersoldat</em></td><td>Försvarsmakten</td><td>Aktiv (PDF 10,10 MB)</td><td>Praktisk svensk vintertjänst: klädsel, förläggning, köldskador, förflyttning och värmehållning i sträng kyla.</td><td><a href="https://www.forsvarsmakten.se/globalassets/02-om-forsvarsmakten/myndighetsinformation/dokument/handbocker/msh-vintersold.pdf" target="_blank" rel="noopener">Försvarsmakten – msh-vintersold.pdf</a></td></tr><tr><td><em>Guide för planering av nödvattenförsörjning</em></td><td>Livsmedelsverket</td><td>2017 (PDF 2,97 MB)</td><td>Hur kommunal nödvattenförsörjning fungerar, hygienkrav, tankar och distribution vid vattenavbrott.</td><td><a href="https://www.livsmedelsverket.se/4a6e8d/globalassets/publikationsdatabas/handbocker-verktyg/guide_for_planering_av_nodvatten.pdf" target="_blank" rel="noopener">Livsmedelsverket – PDF</a></td></tr><tr><td><em>Handbok i krisberedskap och civilt försvar för dricksvatten</em></td><td>Livsmedelsverket</td><td>Aktiv</td><td>Fördjupning kring dricksvattenberedskap i Sverige.</td><td><a href="https://www.livsmedelsverket.se/beredskap/beredskap-inom-dricksvattenforsorjning/guider-handbocker-och-rad-i-dricksvattenberedskap/handbok-krisberedskap-civilt-forsvar-dricksvatten/" target="_blank" rel="noopener">Livsmedelsverket – Handbok</a></td></tr><tr><td><em>Säkerhet i fjällen – sex tips för vinterfjällturen</em></td><td>Fjällsäkerhetsrådet</td><td>Aktiv (PDF)</td><td>Kompakt utskriftsblad om vinterfjäll, väder, vindsäck och nödbivack.</td><td><a href="https://www.fjallsakerhetsradet.se/49de2b/globalassets/mikrosajter/fjallsakerhetsradet/dokument/sakerhet-i-fjallen-sex-tips-vinterfjalltur.pdf" target="_blank" rel="noopener">Fjällsäkerhetsrådet – PDF</a></td></tr><tr><td><em>Krisberedskap (vägledningar)</em></td><td>Socialstyrelsen</td><td>Aktiv</td><td>Vägledningar om hälso- och sjukvård samt omsorg vid kris och höjd beredskap.</td><td><a href="https://www.socialstyrelsen.se/om-socialstyrelsen/krisberedskap/" target="_blank" rel="noopener">Socialstyrelsen – Krisberedskap</a></td></tr></tbody></table></div>
+<h2 id="21-2-frivilliga-forsvarsorganisationer-och-historiska-bros"><span id="22-2-frivilliga-forsvarsorganisationer-och-historiska-bros" class="legacy-anchor" aria-hidden="true"></span>21.2 Frivilliga försvarsorganisationer och historiska broschyrer</h2>
+<ul><li><strong>Civilförsvarsförbundet:</strong> Erbjuder kostnadsfria grundutbildningar i hemberedskap (<em>Din trygghet</em>) och informationsblad kring mat, vatten, värme och information (<a href="https://civil.se/hemberedskap/" target="_blank" rel="noopener">civil.se/hemberedskap</a>).</li><li><strong>Svenska Lottakåren:</strong> Kurser, studiematerial och praktiska övningar i hemberedskap (<a href="https://www.svenskalottakaren.se/hemberedskap" target="_blank" rel="noopener">svenskalottakaren.se/hemberedskap</a>).</li><li><strong>Historiska civilförsvarsbroschyrer (<em>Om kriget kommer</em>, 1943–1987):</strong> Intressanta som historisk bakgrund (dokumenterade bl.a. hos <a href="https://armemuseum.se/radd-eller-beredd/laromaterial_radd_eller_beredd/om-kriget-eller-krisen-kommer/" target="_blank" rel="noopener">Armémuseum</a>), men använd alltid <strong>2024 års upplaga</strong> för aktuella varningssignaler, nödnummer och myndighetsråd.</li><li><strong>Äldre militära handböcker (<em>SoldF 2001</em>, <em>Handbok Överlevnad 1988</em>):</strong> Klassiska uppslagsverk i svensk överlevnadslitteratur, men ersatta av nyare utgåvor som <em>Svensk Soldat 2023</em> och <em>Handbok Vintersoldat</em>. Kontrollera alltid upphovsrätt före eventuell vidarepublicering.</li></ul>
+<h2 id="21-3-svenska-referensbocker-att-aga-pa-papper-kopebocker"><span id="22-3-svenska-referensbocker-att-aga-pa-papper-kopebocker" class="legacy-anchor" aria-hidden="true"></span>21.3 Svenska referensböcker att äga på papper (köpeböcker)</h2>
+<p>Kommersiella böcker omfattas av full upphovsrätt och ska <strong>köpas i tryckt form</strong> eller lånas på bibliotek — aldrig spridas som otillåtna PDF-kopior. För ett svenskt pappersbibliotek rekommenderas särskilt:</p>
+<ol><li><strong>Lars Fält — <em>Uteliv och överlevnad</em></strong> (2021, ISBN 978-91-86433-81-9): Praktisk svensk handbok om överlevnad, klädsel, eld, vatten, läger och vinterkunskap.</li><li><strong>Stefan Källman &amp; Harry Sepp — <em>Överleva på naturens villkor – Handbok om friluftssäkerhet</em></strong> (ICA bokförlag, 1987, ISBN 978-91-534-1977-8; finns även i senare upplagor): Klassiskt svenskt standardverk om friluftssäkerhet och överlevnad.</li><li><strong>Stefan Källman — <em>Vilda växter som mat och medicin</em></strong> (ISBN 978-91-534-2639-4): Biologiskt förankrad svensk fältbok om nordiska vilda växter, näringsinnehåll och användning.</li><li><strong>Lars Fält — <em>Uteliv med yxan</em></strong> (ISBN 978-91-86433-62-8): Säker hantering och underhåll av yxa och kniv i skogsbruk och lägerliv.</li><li><strong>Komplettera med tryckt svensk svamp- och växtflora med tydliga foton</strong>, tryckta topografiska kartor (1:50 000) över ditt närområde samt de internationella grundverken i kapitel 18.2 (t.ex. Hesperian Health Guides).</li></ol>
+<h2 id="21-4-sa-bygger-du-ett-lagligt-3-2-1-offline-bibliotek"><span id="22-4-sa-bygger-du-ett-lagligt-3-2-1-offline-bibliotek" class="legacy-anchor" aria-hidden="true"></span>21.4 Så bygger du ett lagligt 3-2-1 offline-bibliotek</h2>
+<p>Följ 3-2-1-principen (3 kopior, 2 olika medier som USB/SD + extern disk, 1 förvarad separat eller i brandskild byggnad):</p>
+<pre><code>beredskapsarkiv/
+├── 01-myndigheter-pdf/        # MCF-broschyren, SvSold 2023, Vintersoldat, Livsmedelsverket
+├── 02-kommun-lokalt/          # Din kommuns nödvattenplan, familjekort, egna checklistor
+├── 03-kartor-och-poi/         # Lantmäteriet CC0, OSM-utdrag, SGU Källor/Brunnar, MCF skyddsrum
+├── 04-kiwix-zim/              # Svenska Wikipedia (CC BY-SA), medicin/uppslagsverk i ZIM-format
+└── SHA256SUMS.txt             # Kontrollsummor så du märker bitröta vid halvårskoll</code></pre>
+<p><strong>Tips:</strong> Skriv ut det viktigaste (familjekort, nödkort, telefonlista, papperskarta, korta doserings- och HLR-blad) och förvara i vattentät plastficka — papper fungerar även utan batteri.</p>
+<h2 id="kallor-kapitel-21"><span id="kallor-kapitel-22" class="legacy-anchor" aria-hidden="true"></span>Källor</h2>
+<ul>
+<li>Myndigheten för civilt försvar (MCF) — Ladda ner eller beställ broschyren Om krisen eller kriget kommer <sup class="fn-ref"><a href="23-kallor.html#src-mcf-ladda-ner" data-ref-tag="MCF-ladda-ner" title="[114] MCF-ladda-ner">[114]</a></sup></li>
+<li>MCF — Beredskap för företag <sup class="fn-ref"><a href="23-kallor.html#src-mcf-foretag" data-ref-tag="MCF-foretag" title="[115] MCF-foretag">[115]</a></sup></li>
+<li>Försvarsmakten — Svensk Soldat 2023 (PDF) <sup class="fn-ref"><a href="23-kallor.html#src-fm-svensk-soldat-2023" data-ref-tag="FM-svensk-soldat-2023" title="[116] FM-svensk-soldat-2023">[116]</a></sup></li>
+<li>Försvarsmakten — Handbok Vintersoldat (PDF) <sup class="fn-ref"><a href="23-kallor.html#src-fm-vintersoldat" data-ref-tag="FM-vintersoldat" title="[117] FM-vintersoldat">[117]</a></sup></li>
+<li>Livsmedelsverket — Guide för planering av nödvattenförsörjning (PDF) <sup class="fn-ref"><a href="23-kallor.html#src-slv-nodvatten-pdf" data-ref-tag="SLV-nodvatten-pdf" title="[118] SLV-nodvatten-pdf">[118]</a></sup></li>
+<li>Fjällsäkerhetsrådet — Säkerhet i fjällen – sex tips för vinterfjällturen (PDF) <sup class="fn-ref"><a href="23-kallor.html#src-fjallsakerhet-vinter" data-ref-tag="Fjallsakerhet-vinter" title="[119] Fjallsakerhet-vinter">[119]</a></sup></li>
+<li>Civilförsvarsförbundet — Om Hemberedskap <sup class="fn-ref"><a href="23-kallor.html#src-cff-hemberedskap" data-ref-tag="CFF-hemberedskap" title="[120] CFF-hemberedskap">[120]</a></sup></li>
+<li>Svenska Lottakåren — Hemberedskap <sup class="fn-ref"><a href="23-kallor.html#src-lottakaren-hemberedskap" data-ref-tag="Lottakaren-hemberedskap" title="[121] Lottakaren-hemberedskap">[121]</a></sup></li>
+<li>Armémuseum — Om kriget (eller krisen) kommer <sup class="fn-ref"><a href="23-kallor.html#src-armemuseum-broschyrer" data-ref-tag="Armemuseum-broschyrer" title="[122] Armemuseum-broschyrer">[122]</a></sup></li>
+<li>Socialstyrelsen — Krisberedskap <sup class="fn-ref"><a href="23-kallor.html#src-sos-krisberedskap" data-ref-tag="SoS-krisberedskap" title="[123] SoS-krisberedskap">[123]</a></sup></li>
+</ul>
+
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan kapitel">
+          <a class="pager-link" href="20-bugout-sverige.html"><span class="pager-dir">← Föregående kapitel</span><span class="pager-title">20. Bugout och utrymning i svenska förhållanden</span></a>
+          <a class="pager-link pager-next" href="22-resurskartor-oppna-data.html"><span class="pager-dir">Nästa kapitel →</span><span class="pager-title">22. Resurskartor, öppna databaser och lokal kartdata offline</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script defer src="assets/sources.js"></script>
+  <script defer src="assets/wiki.js"></script>
+</body>
+</html>

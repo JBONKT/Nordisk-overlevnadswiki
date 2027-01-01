@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>20. Bugout och utrymning i svenska förhållanden — Överlevnadswiki (Offline)</title>
+  <link rel="stylesheet" href="assets/wiki.css"/>
+<style id="pkg-backbar-style">
+  .pkg-backbar{position:relative;z-index:2147483000;display:flex;align-items:center;gap:10px;box-sizing:border-box;
+    min-height:34px;padding:5px 16px;margin:0;background:#1b2420;color:#e8efe9;border-bottom:1px solid #33413a;
+    font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+  .pkg-backbar a.pkg-backbar-link{display:inline-flex;align-items:center;gap:6px;color:#f2f7f3 !important;text-decoration:none !important;
+    padding:3px 10px;border:1px solid #4b5d53;border-radius:6px;background:#243029;font:inherit;letter-spacing:.01em;white-space:nowrap}
+  .pkg-backbar a.pkg-backbar-link:hover,.pkg-backbar a.pkg-backbar-link:focus-visible{background:#31413a;border-color:#8aa898;outline:2px solid #8aa898;outline-offset:1px}
+  .pkg-backbar .pkg-backbar-part{color:#b7c6bd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:480px){.pkg-backbar{padding:5px 10px}.pkg-backbar .pkg-backbar-part{display:none}}
+  @media print{.pkg-backbar{display:none !important}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <meta name="description" content="20. Bugout och utrymning i svenska förhållanden. Att lämna bostaden i panik utan mål är ofta farligare än att stanna. Samtidigt kan en sen evakuering på…"/>
+  <meta name="theme-color" content="#1f5c48"/>
+  <link rel="manifest" href="../manifest.webmanifest"/>
+</head>
+<body>
+<a class="skip-link" href="#wiki-main">Hoppa till innehåll</a>
+<div class="pkg-backbar" role="navigation" aria-label="Paketnavigering"><a class="pkg-backbar-link" href="../index.html">← Tillbaka till start</a><span class="pkg-backbar-part">Överlevnadswiki (Offline)</span></div>
+
+  
+  <div id="progress-bar" aria-hidden="true"></div>
+  <header class="wiki-header">
+    <button type="button" id="btn-toc-open" class="toc-mobile-btn" aria-label="Öppna meny">☰</button>
+    <a class="header-brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" stroke="var(--accent)" stroke-width="2" fill="var(--accent-soft)"/>
+        <path d="M18 4 C23 10 23 26 18 32 M18 4 C13 10 13 26 18 32 M4 18 H32 M6.5 11.5 H29.5 M6.5 24.5 H29.5" stroke="var(--accent)" stroke-width="1.35" opacity="0.85"/>
+        <polygon points="18,8 20.5,18 18,21 15.5,18" fill="var(--accent)"/>
+      </svg>
+      <div class="header-brand-text">
+        <span class="header-brand-title">Överlevnadswiki</span>
+        <span class="header-brand-sub">Nordisk uppslagsbok · 23 artiklar</span>
+      </div>
+    </a>
+
+    <div class="header-search" role="search" aria-label="Sök i hela wikin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="wiki-search" aria-label="Sök i wikin" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-listbox" placeholder="Sök i alla 23 artiklar (klorin, fjällko, gengas)..." autocomplete="off"/>
+      <span class="search-meta" id="search-meta"></span>
+      <button type="button" class="search-nav-btn" id="search-prev" title="Föregående träff på sidan" aria-label="Föregående träff på sidan">▲</button>
+      <button type="button" class="search-nav-btn" id="search-next" title="Nästa träff på sidan" aria-label="Nästa träff på sidan">▼</button>
+      <button type="button" class="search-nav-btn" id="search-clear" title="Rensa sökning">✕</button>
+      <div class="search-dropdown" id="search-dropdown"><div id="search-listbox" role="listbox" aria-label="Sökförslag"></div></div>
+    </div>
+
+    <div class="header-tools">
+      <div class="font-group" role="group" aria-label="Textstorlek">
+        <button type="button" data-fsize="sm" title="Mindre text">A−</button>
+        <button type="button" data-fsize="md" class="active" title="Normal text">A</button>
+        <button type="button" data-fsize="lg" title="Större text">A+</button>
+      </div>
+      <button type="button" id="btn-theme" class="tool-btn" title="Växla ljust/mörkt tema">🌙 <span class="btn-label">Mörkt</span></button>
+      <button type="button" id="btn-print" class="tool-btn" title="Skriv ut artikeln">🖨 <span class="btn-label">Skriv ut</span></button>
+    </div>
+  </header>
+
+  <div class="wiki-shell" id="top">
+    
+    <nav class="wiki-toc" id="wiki-toc" aria-label="Innehåll och artiklar">
+      <div class="toc-header">
+        <span>I denna artikel</span>
+        <button type="button" id="btn-toc-close" class="toc-close-btn" aria-label="Stäng meny">✕</button>
+      </div>
+      <ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#20-1-stanna-hemma-kontra-lamna-svenskt-beslutsramverk">20.1 Stanna hemma kontra lämna — svenskt beslutsramverk</a></li><li class="toc-item"><a class="toc-link" href="#20-2-familjeplan-rutter-och-motesplatser">20.2 Familjeplan, rutter och mötesplatser</a></li><li class="toc-item"><a class="toc-link" href="#20-3-fordon-kontra-till-fots-eller-cykel">20.3 Fordon kontra till fots eller cykel</a></li><li class="toc-item"><a class="toc-link" href="#20-4-husdjur-vid-utrymning">20.4 Husdjur vid utrymning</a></li><li class="toc-item"><a class="toc-link" href="#20-5-allemansrattens-granser-eldning-och-eldningsforbud">20.5 Allemansrättens gränser, eldning och eldningsförbud</a></li><li class="toc-item"><a class="toc-link" href="#20-6-vinter-nodbivack-och-sommarens-risker-fastingar-och-m">20.6 Vinter, nödbivack och sommarens risker (fästingar och mygg)</a></li><li class="toc-item"><a class="toc-link" href="#kallor-kapitel-20">Källor</a></li></ul>
+      <div class="toc-personal no-print" id="toc-personal" role="group" aria-label="Bokmärken och senast läst"></div>
+      <div class="toc-section-label">Alla 23 artiklar</div>
+      <ul class="wiki-nav-articles"><li><a href="index.html" class="">🏠 Startsida (Portal)</a></li><li><a href="01-forsta-72-timmarna.html" class="">1. Första 72 timmarna</a></li><li><a href="02-skydd-boende-vinter.html" class="">2. Skydd, boende &amp; vinter</a></li><li><a href="03-vatten-brunnar-sanitet.html" class="">3. Vatten, brunnar &amp; sanitet</a></li><li><a href="04-nordisk-kost-lagring.html" class="">4. Nordisk kost &amp; lagring</a></li><li><a href="05-odling-jordbruk-utsade.html" class="">5. Odling, jordbruk &amp; utsäde</a></li><li><a href="06-boskap-fiske-jakt-konservering.html" class="">6. Boskap, fiske, jakt &amp; konservering</a></li><li><a href="07-akutmedicin-sarvard-psykisk-halsa.html" class="">7. Akutmedicin &amp; psykisk uthållighet</a></li><li><a href="08-tandvard-forlossning-lakemedel-hygien.html" class="">8. Tandvård, förlossning &amp; läkemedel</a></li><li><a href="09-energi-ved-solceller-batterier.html" class="">9. Energi: ved, sol &amp; batterier</a></li><li><a href="10-bransle-gengas-etanol-biodiesel.html" class="">10. Bränsle, gengas &amp; kolning</a></li><li><a href="11-brandskydd-seveso-karnkraft.html" class="">11. Brandskydd, Seveso &amp; kärnkraft</a></li><li><a href="12-hantverk-smide-urban-mining.html" class="">12. Hantverk, smide &amp; urban mining</a></li><li><a href="13-kommunikation-navigation.html" class="">13. Kommunikation &amp; navigation</a></li><li><a href="14-transporter-logistik.html" class="">14. Nordiska transporter &amp; logistik</a></li><li><a href="15-sakerhet-vakt-begravning.html" class="">15. Säkerhet, vakt &amp; begravning</a></li><li><a href="16-samhallsbyggnad-styre-ekonomi.html" class="">16. Samhällsbyggnad, styre &amp; ekonomi</a></li><li><a href="17-arshjul-fasplan-checklistor.html" class="">17. Svenskt årshjul, fasplan &amp; checklistor</a></li><li><a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html" class="">18. Lagerlistor, dödsfällor &amp; nödkort</a></li><li><a href="19-bugout-bag.html" class="">19. Nödryggsäck (Bug-Out Bag)</a></li><li><a href="20-bugout-sverige.html" class="current-article">20. Bugout och utrymning i svenska förhållanden</a></li><li><a href="21-svenska-handbocker-offlinebibliotek.html" class="">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</a></li><li><a href="22-resurskartor-oppna-data.html" class="">22. Resurskartor, öppna databaser och lokal kartdata offline</a></li><li><a href="23-kallor.html" class="">23. Källor (verifierad källförteckning)</a></li></ul>
+    </nav>
+
+    <main class="wiki-main" id="wiki-main">
+      <nav class="wiki-breadcrumbs" aria-label="Brödsmulor"><a href="../index.html">Portal</a><span class="bc-sep" aria-hidden="true">›</span><a href="index.html">Överlevnadswiki</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">20. Bugout och utrymning i svenska förhållanden</span></nav>
+      
+        <div class="article-kicker">
+          <span class="kicker-pill">Kapitel 20 / 23</span>
+          <span>~902 ord</span>
+          <span>·</span>
+          <span>ca 4 min läsning</span>
+        </div>
+        <h1 class="article-title">20. Bugout och utrymning i svenska förhållanden</h1>
+        <p class="article-subtitle">Bugout och utrymning i svenska förhållanden</p>
+        <div class="article-tools-bar no-print" role="toolbar" aria-label="Sidverktyg"><button type="button" class="art-tool-btn" id="btn-bookmark" aria-pressed="false">☆ Bokmärk</button><button type="button" class="art-tool-btn" id="btn-print-chapter">🖨 Skriv ut kapitel</button></div>
+        <article class="wiki-article" id="wiki-article">
+          <div class="callout info" role="note"><strong>Relaterat offlineverktyg (v4):</strong> <a href="forradsplanerare.html">Förrådsplanerare</a> · <a href="forsta-hjalpen.html">Första hjälpen &amp; HLR</a> · <a href="offlinekarta.html">Offlinekarta</a> · <a href="hemberedskap-vma.html">Hemberedskap &amp; VMA</a> · <a href="radiokort.html">Radiokort</a></div>
+          
+        <aside class="infobox" aria-label="Kapitelfakta">
+          <div class="infobox-title">Kapitel 20 av 23</div>
+          <div class="infobox-sub">Överlevnadswiki · Offline</div>
+          <table><caption class="visually-hidden">Kapitelfakta</caption>
+            <tr><th>Omfattning</th><td>~902 ord (ca 4 min)</td></tr>
+            <tr><th>Avsnitt</th><td>7 underrubriker</td></tr>
+            <tr><th>Källregister</th><td><a href="23-kallor.html">141 verifierade källor</a></td></tr>
+          </table>
+          <div class="infobox-jumps">
+            <a href="index.html">🏠 Startsida</a>
+            <a href="06-boskap-fiske-jakt-konservering.html#widget-livestock">🐄 Kalkylator</a>
+            <a href="17-arshjul-fasplan-checklistor.html#widget-arshjul">📅 Årshjul</a>
+            <a href="18-lagerlistor-bibliotek-dodsfalor-nodkort.html#sec-nodkort">🚨 Nödkort</a>
+          </div>
+        </aside>
+        <blockquote><strong>Sammanfattning:</strong> I Sverige är huvudregeln att stanna hemma så länge bostaden är säker. När brand, kemikalieutsläpp, strålning, översvämning, krigsfara eller total värmeförlust i vinterkyla gör bostaden obeboelig krävs en förberedd plan för hur hushållet tar sig ut, vart ni ska, hur ni möts om mobilnätet ligger nere och hur ni klarar er lagligt och säkert i svensk natur.</blockquote>
+<h2 id="20-1-stanna-hemma-kontra-lamna-svenskt-beslutsramverk"><span id="21-1-stanna-hemma-kontra-lamna-svenskt-beslutsramverk" class="legacy-anchor" aria-hidden="true"></span>20.1 Stanna hemma kontra lämna — svenskt beslutsramverk</h2>
+<p>Att lämna bostaden i panik utan mål är ofta farligare än att stanna. Samtidigt kan en sen evakuering på igensnöade eller igenkorkade vägar bli livshotande. Följ därför en tydlig ordning:</p>
+<ol><li><strong>Myndighetsbesked går först:</strong> Vid akut fara sänder myndigheterna <strong>Viktigt meddelande till allmänheten (VMA)</strong> och information via <strong>Sveriges Radio P4</strong>, kommunens webbplats och <strong>Krisinformation.se</strong>.</li><li><strong>Lagstöd i Sverige:</strong><ul><li>Vid fredstida olyckor, bränder och utsläpp beslutar normalt <strong>räddningstjänsten</strong> om utrymning (stöd i lagen om skydd mot olyckor, SFS 2003:778) eller <strong>polisen</strong> vid ordnings- och säkerhetshot.</li><li>Vid höjd beredskap och krig gäller <strong>Lag (2006:546) om utrymning och inkvartering m.m. under höjd beredskap</strong>.</li></ul></li><li><strong>Eget beslut (när bostaden inte längre håller):</strong> Lämna planerat om byggnaden skadats, om värmen försvinner mitt i vintern i en tätortslägenhet utan eldstad och du har en förberedd destination (släkting, stuga, kommunal trygghetspunkt), eller om vatten och sanitet kollapsar i höghus.</li></ol>
+<h2 id="20-2-familjeplan-rutter-och-motesplatser"><span id="21-2-familjeplan-rutter-och-motesplatser" class="legacy-anchor" aria-hidden="true"></span>20.2 Familjeplan, rutter och mötesplatser</h2>
+<p>Mobilnät och internet slutar ofta fungera eller överbelastas först. Skriv ned planen på papper och förvara en kopia i varje familjemedlems väska och i bilen:</p>
+<ul><li><strong>Tre nivåer av mötesplatser:</strong><ol><li><strong>Nära bostaden</strong> (t.ex. en tydlig punkt 200–500 m bort) vid brand eller lokal avspärrning.</li><li><strong>I kommunen</strong> (t.ex. kommunens angivna trygghetspunkt eller en släktings adress).</li><li><strong>Utanför länet</strong> (förberedd destination vid större regional händelse).</li></ol></li><li><strong>Kontaktperson i annan landsända:</strong> Om lokala samtal inte går fram fungerar ibland SMS eller samtal till en släkting i en annan del av Sverige som samlar in status från alla.</li><li><strong>Två rutter på papperskarta:</strong> Rita in en huvudrutt och en alternativ rutt (mindre vägar) i förväg på tryckt vägkarta eller topografisk karta (1:50 000). Lita aldrig enbart på mobil-GPS.</li></ul>
+<h2 id="20-3-fordon-kontra-till-fots-eller-cykel"><span id="21-3-fordon-kontra-till-fots-eller-cykel" class="legacy-anchor" aria-hidden="true"></span>20.3 Fordon kontra till fots eller cykel</h2>
+<div class="table-wrap"><table class="wiki-table"><caption class="visually-hidden">20.3 Fordon kontra till fots eller cykel</caption><thead><tr><th>Färdsätt</th><th>Styrkor</th><th>Risker i Sverige</th><th>Grundutrustning</th></tr></thead><tbody><tr><td><strong>Bil</strong></td><td>Hög lastkapacitet, väderskydd, räckvidd.</td><td>Köer, vägspärrar, snödrev, bränslebrist.</td><td>Minst halv tank i vardagen, papperskarta, bogserlina, startkablar, snöskyffel, varma filtar, reflexvästar, vatten (minst 5 l), reservlampa, kontanter.</td></tr><tr><td><strong>Cykel / lastcykel</strong></td><td>Tar sig förbi bilköer, bär mer än ryggsäck.</td><td>Halt väglag vintertid, punktering, väderutsatt.</td><td>Dubbdäck vintertid, slang/lagningskit, pump, packväskor, belysning.</td></tr><tr><td><strong>Till fots</strong></td><td>Fungerar överallt i terräng och stad.</td><td>Låg räckvidd (ofta 10–20 km/dygn med packning, ännu mindre i snö), viktgräns ca 15–20 % av kroppsvikten.</td><td>Ingnodda kängor, ullstrumpor, nödryggsäck (se kap. 19), stavar eller pulka vintertid.</td></tr></tbody></table></div>
+<h2 id="20-4-husdjur-vid-utrymning"><span id="21-4-husdjur-vid-utrymning" class="legacy-anchor" aria-hidden="true"></span>20.4 Husdjur vid utrymning</h2>
+<p>Enligt Jordbruksverket ansvarar du som djurägare för att dina djur inte utsätts för onödigt lidande även i kris och krig. Djurskyddsreglerna gäller fortfarande och eventuella undantag kan aldrig beslutas av djurägaren själv utan prövas av länsstyrelsen.</p>
+<ul><li><strong>Packa en egen djurväska:</strong> Torrfoder för minst 3–7 dygn, extra dricksvatten och hopfällbar skål, extra koppel/sele eller transportbur, ID-/vaccinationshandlingar, eventuella läkemedel, bajspåsar och filt.</li><li><strong>Planera boende i förväg:</strong> Alla skyddsrum och kommunala evakueringsboenden tar inte emot husdjur. Avtala i förväg med släktingar eller bekanta utanför närområdet.</li></ul>
+<h2 id="20-5-allemansrattens-granser-eldning-och-eldningsforbud"><span id="21-5-allemansrattens-granser-eldning-och-eldningsforbud" class="legacy-anchor" aria-hidden="true"></span>20.5 Allemansrättens gränser, eldning och eldningsförbud</h2>
+<p>Om en evakuering eller nödsituation tvingar dig att övernatta i naturen gäller allemansrätten med tydliga gränser:</p>
+<ul><li><strong>Tältning:</strong> Du får tälta något enstaka dygn (1–2 nätter är en bra tumregel) på tålig mark, långt från bostadshus och aldrig på åkermark med grödor eller betesmark med djur. Flera tält tillsammans kräver markägarens tillstånd.</li><li><strong>Eldning:</strong> Allemansrätten ger <strong>ingen självklar rätt att elda</strong>. Använd fast grillplats, grus eller sand. Elda aldrig på mossa, torvmark, jordig skogsmark, nära stubbar/myrstackar eller på berghällar (sten spricker). Släck alltid med vatten och känn efter i askan.</li><li><strong>Eldningsförbud:</strong> Vid torka beslutar kommun eller länsstyrelse om eldningsförbud (ibland skärpt eldningsförbud). Ha alltid ett friluftskök (sprit- eller gaskök) och kall mat som inte kräver öppen eld.</li><li><strong>Avfall och sanitet:</strong> Gräv ned avföring långt från vattendrag, stigar och tältplatser, täck med jord/sten och ta alltid med allt skräp.</li></ul>
+<h2 id="20-6-vinter-nodbivack-och-sommarens-risker-fastingar-och-m"><span id="21-6-vinter-nodbivack-och-sommarens-risker-fastingar-och-m" class="legacy-anchor" aria-hidden="true"></span>20.6 Vinter, nödbivack och sommarens risker (fästingar och mygg)</h2>
+<ul><li><strong>Vinter och nödbivack:</strong> Vid hårt väder eller plötsligt väderomslag gäller Fjällsäkerhetsrådets princip: börja bygga skydd <strong>i god tid</strong> innan utmattning och kyla gör dig oförmögen att arbeta. En <strong>vindsäck</strong> går mycket snabbare att sätta upp än att gräva snöbivack. Markera alltid en nödbivack tydligt med skidor, stavar och färgstarkt tyg så räddningspersonal ser den — och öva uppsättning hemma i förväg.</li><li><strong>Fästingar (TBE och borrelia):</strong> Under vår, sommar och höst är fästingar en konkret hälsorisk i stora delar av Sverige.<ul><li><strong>TBE</strong> är ett virus som kan ge hjärninflammation; det finns ingen botande medicin utan skyddet är vaccination i förväg.</li><li><strong>Borrelia</strong> är en bakterieinfektion (ofta med växande rodnad runt bettstället) som behandlas med antibiotika.</li><li>Kontrollera hela kroppen dagligen, ta bort fästingar så snart som möjligt med pincett eller fästingplockare och anteckna datum och plats på kroppen.</li></ul></li><li><strong>Mygg och knott:</strong> Täckande kläder, myggnät över huvud/sovplats och myggmedel förebygger sömnbrist och rivsår som lätt infekteras i fält.</li></ul>
+<h2 id="kallor-kapitel-20"><span id="kallor-kapitel-21" class="legacy-anchor" aria-hidden="true"></span>Källor</h2>
+<ul>
+<li>Krisinformation.se — Utrymning <sup class="fn-ref"><a href="23-kallor.html#src-krisinfo-utrymning" data-ref-tag="Krisinfo-utrymning" title="[104] Krisinfo-utrymning">[104]</a></sup></li>
+<li>Sveriges riksdag — Lag (2006:546) om utrymning och inkvartering m.m. under höjd beredskap <sup class="fn-ref"><a href="23-kallor.html#src-sfs-2006-546" data-ref-tag="SFS-2006-546" title="[105] SFS-2006-546">[105]</a></sup></li>
+<li>Myndigheten för civilt försvar (MCF, f.d. MSB) — Om krisen eller kriget kommer <sup class="fn-ref"><a href="23-kallor.html#src-mcf-broschyr" data-ref-tag="MCF-broschyr" title="[106] MCF-broschyr">[106]</a></sup></li>
+<li>Jordbruksverket — Beredskap för dig som har djur <sup class="fn-ref"><a href="23-kallor.html#src-jbv-djur" data-ref-tag="JBV-djur" title="[107] JBV-djur">[107]</a></sup></li>
+<li>Krisinformation.se — Husdjur vid kris <sup class="fn-ref"><a href="23-kallor.html#src-krisinfo-husdjur" data-ref-tag="Krisinfo-husdjur" title="[108] Krisinfo-husdjur">[108]</a></sup></li>
+<li>Naturvårdsverket — Tältning <sup class="fn-ref"><a href="23-kallor.html#src-nv-taltning" data-ref-tag="NV-taltning" title="[109] NV-taltning">[109]</a></sup></li>
+<li>Naturvårdsverket — Eldning <sup class="fn-ref"><a href="23-kallor.html#src-nv-eldning" data-ref-tag="NV-eldning" title="[110] NV-eldning">[110]</a></sup></li>
+<li>Fjällsäkerhetsrådet — Nödbivack – skydd vid hårt väder <sup class="fn-ref"><a href="23-kallor.html#src-fjallsakerhet-nodbivack" data-ref-tag="Fjallsakerhet-nodbivack" title="[111] Fjallsakerhet-nodbivack">[111]</a></sup></li>
+<li>Folkhälsomyndigheten — Frågor och svar om TBE <sup class="fn-ref"><a href="23-kallor.html#src-fohm-tbe" data-ref-tag="FoHM-TBE" title="[112] FoHM-TBE">[112]</a></sup></li>
+<li>Folkhälsomyndigheten — Sjukdomsinformation om borreliainfektion <sup class="fn-ref"><a href="23-kallor.html#src-fohm-borrelia" data-ref-tag="FoHM-borrelia" title="[113] FoHM-borrelia">[113]</a></sup></li>
+</ul>
+
+        </article>
+        <nav class="article-pager" aria-label="Bläddra mellan kapitel">
+          <a class="pager-link" href="19-bugout-bag.html"><span class="pager-dir">← Föregående kapitel</span><span class="pager-title">19. Nödryggsäck (Bug-Out Bag)</span></a>
+          <a class="pager-link pager-next" href="21-svenska-handbocker-offlinebibliotek.html"><span class="pager-dir">Nästa kapitel →</span><span class="pager-title">21. Svenska överlevnadshandböcker och lagligt offline-bibliotek</span></a>
+        </nav>
+        
+    </main>
+  </div>
+  <div id="fn-tooltip" role="tooltip" aria-hidden="true"></div>
+  <button type="button" id="back-to-top" title="Tillbaka till toppen" aria-label="Tillbaka till toppen">↑</button>
+  <script defer src="assets/sources.js"></script>
+  <script defer src="assets/wiki.js"></script>
+</body>
+</html>

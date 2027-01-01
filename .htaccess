@@ -1,0 +1,22 @@
+RewriteEngine On
+RewriteBase /overlevnad/
+
+# 301-redirects fran tidigare delsidor till respektive ankare i sammanslagna portalen
+RewriteRule ^offline-ai(?:/(?:index\.html)?)?$ /overlevnad/#katalog [R=301,L,NE]
+RewriteRule ^wiki-v2(?:/(?:index\.html)?)?$ /overlevnad/#faltlager [R=301,L,NE]
+RewriteRule ^masterplan(?:/(?:index\.html)?)?$ /overlevnad/#prognos [R=301,L,NE]
+
+# 301-redirects fran omnumrerade wikikapitel (v4 -> v5, direkta utan kedjor)
+RewriteRule ^wiki/19-kallor\.html$ /overlevnad/wiki/23-kallor.html [R=301,L]
+RewriteRule ^wiki/20-bugout-bag\.html$ /overlevnad/wiki/19-bugout-bag.html [R=301,L]
+RewriteRule ^wiki/21-bugout-sverige\.html$ /overlevnad/wiki/20-bugout-sverige.html [R=301,L]
+RewriteRule ^wiki/22-svenska-handbocker-offlinebibliotek\.html$ /overlevnad/wiki/21-svenska-handbocker-offlinebibliotek.html [R=301,L]
+RewriteRule ^wiki/23-resurskartor-oppna-data\.html$ /overlevnad/wiki/22-resurskartor-oppna-data.html [R=301,L]
+
+# v7: komprimering av text, CSS, JavaScript, JSON, manifest och SVG (bara om modulen finns)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
